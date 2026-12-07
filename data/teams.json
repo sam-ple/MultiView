@@ -1,0 +1,59 @@
+{
+  "event": "じんたっち — 同時視聴テスト",
+  "teams": [
+    {
+      "id": "jintouch",
+      "name": "じんたっち",
+      "color": "#55cbe8",
+      "members": [
+        {
+          "id": "gutitubo",
+          "name": "ぐちつぼ",
+          "x": "gutituvo",
+          "url": "https://www.youtube.com/live/6x_xxx2AoP0",
+          "channelUrl": "https://www.youtube.com/channel/UCXUSu88rDnrMVWoMTakt_7g",
+          "channelLiveUrl": "https://www.youtube.com/channel/UCXUSu88rDnrMVWoMTakt_7g/live",
+          "youtubeChannelId": "UCXUSu88rDnrMVWoMTakt_7g"
+        },
+        {
+          "id": "utu",
+          "name": "鬱先生",
+          "x": "utu072",
+          "url": "https://www.youtube.com/live/gNf9CGeB5CI",
+          "channelUrl": "https://www.youtube.com/@maziyaba",
+          "channelLiveUrl": "https://www.youtube.com/@maziyaba/live",
+          "youtubeHandle": "maziyaba",
+          "channelNote": "グループチャンネル候補。個人YouTube未確認。Twitch候補: https://www.twitch.tv/utu_twich"
+        },
+        {
+          "id": "shoppi",
+          "name": "ショッピ",
+          "x": "",
+          "url": "https://www.youtube.com/live/eqiFdNpy0Rg"
+        },
+        {
+          "id": "tonton",
+          "name": "トントン",
+          "x": "TonTon_mzyb",
+          "url": "https://www.youtube.com/live/8cI1q4s9rxQ",
+          "channelUrl": "https://www.youtube.com/channel/UC5a_yLHIlZDhemXTN1vKraQ",
+          "channelLiveUrl": "https://www.youtube.com/channel/UC5a_yLHIlZDhemXTN1vKraQ/live",
+          "youtubeChannelId": "UC5a_yLHIlZDhemXTN1vKraQ",
+          "channelNote": "Twitchも利用"
+        },
+        {
+          "id": "hyotaro",
+          "name": "ひょう太朗",
+          "x": "",
+          "url": "https://www.youtube.com/live/8UT0OMSiQjQ"
+        },
+        {
+          "id": "pict",
+          "name": "ぴくと",
+          "x": "",
+          "url": "https://www.youtube.com/live/eYx3w0E6wq0"
+        }
+      ]
+    }
+  ]
+}
