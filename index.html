@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>MultiView | YouTube Preview</title>
+  <title>MultiView | Audio Preview</title>
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
@@ -13,14 +13,14 @@
       <button class="icon-button menu-toggle" id="toggle-sidebar" aria-label="メニューを閉じる" aria-controls="sidebar" aria-expanded="true" title="メニューを開閉 (M)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
       <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Multi<span class="brand-accent">View</span></span></div>
       <span class="top-separator"></span><div class="event-title" id="event-title">大鉄千大会2026冬</div>
-      <div class="top-spacer"></div><span class="preview-label"><span></span> YOUTUBE PREVIEW</span>
+      <div class="top-spacer"></div><span class="preview-label"><span></span> AUDIO PREVIEW</span>
       <div class="counter" aria-label="選択人数"><strong id="count">0</strong><span> / 9</span></div>
     </header>
     <aside class="sidebar" id="sidebar" aria-label="参加者一覧">
-      <div class="sidebar-heading"><div class="eyebrow">PARTICIPANTS</div><h1>参加者 <span>25名 + 配信枠</span></h1><p>視点を選んで追加</p><p class="privacy-notice">URL設定済みの視点を追加すると、YouTubeに接続します。再生は手動です。 <a href="./privacy.html" target="_blank" rel="noopener">プライバシー</a></p></div>
+      <div class="sidebar-heading"><div class="eyebrow">PARTICIPANTS</div><h1>参加者 <span>25名 + 配信枠</span></h1><p>視点を選んで追加</p><p class="privacy-notice">URL設定済みの視点を追加すると、YouTubeに接続します。再生は手動・初期ミュートです。 <a href="./privacy.html" target="_blank" rel="noopener">プライバシー</a></p></div>
       <div class="search-wrap"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="実況者を検索" aria-label="実況者を検索" autocomplete="off"></div>
       <div id="team-list" class="team-list"></div>
-      <div class="sidebar-footer"><span class="status-dot"></span> YouTube再生試作版 <span>v0.2</span></div>
+      <div class="sidebar-footer"><span class="status-dot"></span> YouTube音量試作版 <span>v0.3</span></div>
     </aside>
     <main class="workspace" aria-label="視聴エリア">
       <div class="toolbar">
@@ -28,6 +28,7 @@
         <div class="toolbar-actions">
           <span id="layout-label" class="layout-label">自動レイアウト</span>
           <button id="restore" class="action-button" hidden>全体表示 <kbd>Esc</kbd></button>
+          <button id="mute-all" class="action-button" disabled><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9l6 6m0-6-6 6"/></svg><span>全ミュート</span></button>
           <button id="clear" class="action-button" disabled><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/></svg><span>全削除</span></button>
         </div>
       </div>

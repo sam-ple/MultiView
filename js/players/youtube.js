@@ -18,9 +18,39 @@ export function createYouTubeFrame(id, name) {
   if (!/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error('Invalid video ID');
   const frame = document.createElement('iframe');
   frame.title = `${name} — YouTube`;
-  frame.src = `https://www.youtube.com/embed/${id}?autoplay=0&playsinline=1`;
+  const params = new URLSearchParams({autoplay: "0", playsinline: "1", enablejsapi: "1", origin: location.origin});
+  frame.src = `https://www.youtube.com/embed/${id}?${params}`;
   frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
   frame.allowFullscreen = true;
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   return frame;
+}
+
+// Load the official IFrame API lazily; no Data API or API key.
+let apiPromise;
+export function loadPlayerAPI() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (apiPromise) return apiPromise;
+  apiPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    const old = window.onYouTubeIframeAPIReady;
+    const finish = () => {
+      clearTimeout(timer);
+      window.onYouTubeIframeAPIReady = old;
+      resolve(window.YT);
+    };
+    const fail = () => {
+      clearTimeout(timer);
+      window.onYouTubeIframeAPIReady = old;
+      script.remove();
+      apiPromise = undefined;
+      reject(new Error('YouTube IFrame API unavailable'));
+    };
+    const timer = setTimeout(fail, 15000);
+    window.onYouTubeIframeAPIReady = finish;
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.onerror = fail;
+    document.head.append(script);
+  });
+  return apiPromise;
 }
