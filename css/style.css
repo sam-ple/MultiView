@@ -5,3 +5,12 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Compact participant list keeps more of the 25-person roster in view. */
 .sidebar-heading{padding-top:13px;padding-bottom:8px}.team{margin-bottom:5px}.team-header{min-height:28px;padding-top:1px;padding-bottom:1px}.team-toggle{padding-top:2px;padding-bottom:2px}.team-add{height:24px}.team-members{padding-bottom:3px}.member{height:23px}.search-wrap{margin-bottom:8px}.sidebar-footer{padding-top:8px;padding-bottom:8px}
+
+/* v0.2: keep official player controls unobstructed. */
+.tile-screen.has-player{background:#000;background-image:none;border-top:0}
+.tile-screen.has-player::before,.tile-screen.has-player .placeholder,.tile-screen.has-player .team-tag{display:none}
+.tile-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.member-url-state{font-size:9px;color:#8995ab;flex-shrink:0}.member-url-state[title^="YouTube"]{color:#b0c5f9}
+.youtube-link{display:inline-flex;align-items:center;justify-content:center;width:25px;height:26px;color:#aab3c2;text-decoration:none;border-radius:6px;font-size:15px;flex-shrink:0}.youtube-link:hover{background:#303744;color:white}
+.sidebar-heading .privacy-notice{font-size:10px;line-height:1.5;margin-top:5px}.privacy-notice a{color:#a7baff}
+.stage{justify-content:flex-start}.tiles{margin:auto}.tile{min-width:358px}

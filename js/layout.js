@@ -4,7 +4,9 @@ export function calculateLayout(count, width, height, gap = 10, header = 40) {
   if (!count) return { columns: 1, tileWidth: 0, gridWidth: 0 };
   width = Math.max(1, width); height = Math.max(1, height);
   const preferred = count === 1 ? 1 : count <= 4 ? 2 : 3;
-  const minTile = Math.min(240, width);
+  // 356px video width + 2px card borders guarantees at least 200px video height.
+  const minTile = 358;
+  width = Math.max(minTile, width);
   const columns = Math.min(preferred, Math.max(1, Math.floor((width + gap) / (minTile + gap))));
   const rows = Math.ceil(count / columns);
   const byWidth = (width - gap * (columns - 1)) / columns;

@@ -6,7 +6,7 @@
       {"id":"tomo","name":"赤髪のとも","x":"tomo0723sw","url":""},
       {"id":"donuku","name":"どぬく","x":"DnQ_cp","url":""},
       {"id":"rosec","name":"ろぜっくぴん","x":"rosec_pin","url":""},
-      {"id":"hinata","name":"日向まる","x":"Hinataa8_","url":""}]},
+      {"id":"hinata","name":"日向まる","x":"Hinataa8_","url":"https://www.youtube.com/watch?v=zBl7413ZHMI"}]},
     {"id":"yellow","name":"黄色チーム","color":"#ebc454","members":[
       {"id":"only","name":"おんりー","x":"QnlyQ","url":""},
       {"id":"aroma","name":"あろまほっと","x":"aromahotExtreme","url":""},
@@ -30,6 +30,10 @@
       {"id":"kikkun","name":"KIKKUN-MK-II","x":"KIKKUNmk2","url":""},
       {"id":"kome","name":"米将軍","x":"okome_show","url":""},
       {"id":"siva","name":"シヴァ","x":"sivao1225","url":""},
-      {"id":"ritsuki","name":"桜 凛月","x":"SAKURA_RITSUKI","url":""}]}
+      {"id":"ritsuki","name":"桜 凛月","x":"SAKURA_RITSUKI","url":""}]},
+    {"id":"god","name":"神視点","color":"#d3d9e5","members":[
+      {"id":"god-view","name":"神視点（未定）","url":""}]},
+    {"id":"official","name":"公式配信","color":"#aeb9c8","members":[
+      {"id":"official-view","name":"公式配信（未定）","url":""}]}
   ]
 }
