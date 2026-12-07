@@ -1,0 +1,35 @@
+{
+  "event": "大鉄千大会2026冬",
+  "teams": [
+    {"id":"red","name":"赤チーム","color":"#f16b73","members":[
+      {"id":"dozle","name":"ドズル","x":"kurakurachannel","url":""},
+      {"id":"tomo","name":"赤髪のとも","x":"tomo0723sw","url":""},
+      {"id":"donuku","name":"どぬく","x":"DnQ_cp","url":""},
+      {"id":"rosec","name":"ろぜっくぴん","x":"rosec_pin","url":""},
+      {"id":"hinata","name":"日向まる","x":"Hinataa8_","url":""}]},
+    {"id":"yellow","name":"黄色チーム","color":"#ebc454","members":[
+      {"id":"only","name":"おんりー","x":"QnlyQ","url":""},
+      {"id":"aroma","name":"あろまほっと","x":"aromahotExtreme","url":""},
+      {"id":"eoheoh","name":"eoheoh","x":"eoheoh_out","url":""},
+      {"id":"tonton","name":"トントン","x":"TonTon_mzyb","url":""},
+      {"id":"noa","name":"のあ","x":"mumu_mumu09","url":""}]},
+    {"id":"cyan","name":"水色チーム","color":"#55cbe8","members":[
+      {"id":"oraf","name":"おらふくん","x":"yukiorajp","url":""},
+      {"id":"fb777","name":"FB777","x":"FB77777","url":""},
+      {"id":"torazo","name":"トラゾー","x":"torazo52nips79","url":""},
+      {"id":"shiruko","name":"しるこ","x":"bintrollZ","url":""},
+      {"id":"eto","name":"えと","x":"eto_cp","url":""}]},
+    {"id":"pink","name":"ピンクチーム","color":"#ed92bd","members":[
+      {"id":"men","name":"おおはらMEN","x":"oohara0013","url":""},
+      {"id":"utu","name":"鬱先生","x":"utu072","url":""},
+      {"id":"zuzu","name":"ズズ","x":"zetyou2","url":""},
+      {"id":"gutitubo","name":"ぐちつぼ","x":"gutituvo","url":""},
+      {"id":"charlotte","name":"島村シャルロット","x":"Charlotte_Smmr","url":""}]},
+    {"id":"purple","name":"紫チーム","color":"#b398f3","members":[
+      {"id":"bon","name":"ぼんじゅうる","x":"bonj5555","url":""},
+      {"id":"kikkun","name":"KIKKUN-MK-II","x":"KIKKUNmk2","url":""},
+      {"id":"kome","name":"米将軍","x":"okome_show","url":""},
+      {"id":"siva","name":"シヴァ","x":"sivao1225","url":""},
+      {"id":"ritsuki","name":"桜 凛月","x":"SAKURA_RITSUKI","url":""}]}
+  ]
+}

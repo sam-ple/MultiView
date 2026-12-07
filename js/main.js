@@ -1,0 +1,60 @@
+import { calculateLayout } from './layout.js';
+const MAX=9, $=id=>document.getElementById(id);
+const app=$('app'), stage=$('stage'), tiles=$('tiles'), teamList=$('team-list');
+const state={selected:[],focused:null,sidebarOpen:!matchMedia('(max-width:540px)').matches,collapsed:new Set(),query:''};
+let teams=[], members=new Map(), memberButtons=new Map(), teamViews=new Map(), tileViews=new Map(), dragId=null;
+const paths={plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="m5 12 4 4L19 6"/>',chevron:'<path d="m6 9 6 6 6-6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',grip:'<circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/>',left:'<path d="m14 6-6 6 6 6"/>',right:'<path d="m10 6 6 6-6 6"/>',expand:'<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',shrink:'<path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/>',play:'<path d="m9 5 11 7-11 7z"/>'};
+const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
+const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
+function iconButton(name,label,callback,cls=''){const b=el('button',`icon-button ${cls}`.trim());b.type='button';b.innerHTML=icon(name);b.title=label;b.setAttribute('aria-label',label);if(callback)b.addEventListener('click',callback);return b;}
+function announce(text){$('status').textContent=text;}
+function setSidebar(open){state.sidebarOpen=open;app.classList.toggle('sidebar-hidden',!open);$('toggle-sidebar').setAttribute('aria-expanded',String(open));$('toggle-sidebar').setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');$('empty-menu').hidden=open;requestAnimationFrame(updateLayout);}
+function add(id){if(state.selected.includes(id)||state.selected.length>=MAX)return;state.selected.push(id);state.focused=null;refresh(`${members.get(id).name}を追加しました`);}
+function remove(id){if(!state.selected.includes(id))return;state.selected=state.selected.filter(x=>x!==id);if(state.focused===id)state.focused=null;refresh(`${members.get(id).name}を削除しました`);}
+function toggle(id){state.selected.includes(id)?remove(id):add(id);}
+function addTeam(team){const missing=team.members.filter(m=>!state.selected.includes(m.id)),added=missing.slice(0,MAX-state.selected.length);if(!added.length)return;state.selected.push(...added.map(m=>m.id));state.focused=null;refresh(`${team.name}から${added.length}人追加${added.length<missing.length?'（9画面の上限）':'しました'}`);}
+function swap(a,b){if(a===b)return;const i=state.selected.indexOf(a),j=state.selected.indexOf(b);if(i<0||j<0)return;[state.selected[i],state.selected[j]]=[state.selected[j],state.selected[i]];refresh('視点の位置を入れ替えました');}
+function move(id,delta){const target=state.selected[state.selected.indexOf(id)+delta];if(target)swap(id,target);}
+function focus(id){state.focused=state.focused===id?null:id;refresh(state.focused?`${members.get(id).name}を拡大表示`:'全体表示に戻しました');}
+function restore(){if(!state.focused)return;state.focused=null;refresh('全体表示に戻しました');}
+function clear(){state.selected=[];state.focused=null;refresh('すべての視点を削除しました');}
+function buildSidebar(){
+ for(const team of teams){
+  const section=el('section','team');section.style.setProperty('--team-color',team.color);
+  const header=el('div','team-header'), toggleBtn=el('button','team-toggle'),dot=el('span','team-dot'),name=el('span','',team.name),count=el('span','team-count','0/5'),chevron=el('span','chevron');chevron.innerHTML=icon('chevron');
+  toggleBtn.append(dot,name,count,chevron);toggleBtn.setAttribute('aria-expanded','true');toggleBtn.setAttribute('aria-controls',`members-${team.id}`);toggleBtn.addEventListener('click',()=>{state.collapsed.has(team.id)?state.collapsed.delete(team.id):state.collapsed.add(team.id);updateSidebar();});
+  const addBtn=iconButton('plus',`${team.name}を一括追加`,()=>addTeam(team),'team-add');header.append(toggleBtn,addBtn);const list=el('div','team-members');list.id=`members-${team.id}`;
+  for(const m of team.members){const b=el('button','member');b.type='button';b.dataset.member=m.id;const mark=el('span','member-mark'),label=el('span','member-name',m.name),glyph=el('span','member-glyph');glyph.innerHTML=icon('plus');b.append(mark,label,glyph);b.addEventListener('click',()=>toggle(m.id));list.append(b);memberButtons.set(m.id,{b,glyph});}
+  section.append(header,list);teamList.append(section);teamViews.set(team.id,{section,toggleBtn,count,addBtn,list});
+ }
+ const noResults=el('p','no-results','該当する実況者がいません');noResults.id='no-results';noResults.hidden=true;teamList.append(noResults);
+}
+function updateSidebar(){
+ const q=state.query.trim().toLocaleLowerCase();let matches=0;
+ for(const team of teams){const v=teamViews.get(team.id),count=team.members.filter(m=>state.selected.includes(m.id)).length;v.count.textContent=`${count}/${team.members.length}`;v.addBtn.disabled=count===team.members.length||state.selected.length===MAX;
+ const collapsed=state.collapsed.has(team.id)&&!q;v.section.classList.toggle('collapsed',collapsed);v.toggleBtn.setAttribute('aria-expanded',String(!collapsed));v.list.hidden=collapsed;let visible=0;
+ for(const m of team.members){const {b,glyph}=memberButtons.get(m.id),selected=state.selected.includes(m.id),show=!q||`${m.name} ${m.x||''} ${team.name}`.toLocaleLowerCase().includes(q);b.hidden=!show;if(show)visible++;b.setAttribute('aria-pressed',String(selected));b.setAttribute('aria-label',`${m.name}を${selected?'削除':'追加'}`);b.title=selected?'削除':state.selected.length===MAX?'9画面の上限':'追加';b.disabled=!selected&&state.selected.length===MAX;glyph.innerHTML=icon(selected?'check':'plus');}v.section.hidden=!visible;matches+=visible;}
+ if($('no-results'))$('no-results').hidden=matches>0;
+}
+function resetDrag(){dragId=null;for(const {tile} of tileViews.values())tile.classList.remove('dragging','drop-target');}
+function makeTile(id){
+ const m=members.get(id),tile=el('article','tile');tile.dataset.id=id;tile.style.setProperty('--team-color',m.color);tile.setAttribute('aria-label',m.name+'の視点');
+ const header=el('div','tile-header'),handle=iconButton('grip','ドラッグして位置を入れ替え',null,'drag-handle');handle.draggable=true;
+ const index=el('span','tile-index'),label=el('span','tile-name',m.name);label.title=m.name;
+ const controls=el('div','tile-controls'),prev=iconButton('left',`${m.name}を前へ`,()=>move(id,-1)),next=iconButton('right',`${m.name}を後ろへ`,()=>move(id,1)),zoom=iconButton('expand',`${m.name}を拡大`,()=>focus(id)),close=iconButton('close',`${m.name}を削除`,()=>remove(id));controls.append(prev,next,zoom,close);header.append(handle,index,label,controls);
+ const screen=el('div','tile-screen'),placeholder=el('div','placeholder'),play=el('div','placeholder-icon');play.innerHTML=icon('play');placeholder.append(play,el('span','','LAYOUT PREVIEW'));screen.append(placeholder,el('span','team-tag',m.teamName));tile.append(header,screen);
+ handle.addEventListener('dragstart',e=>{dragId=id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',id);if(e.dataTransfer.setDragImage)e.dataTransfer.setDragImage(tile,20,20);tile.classList.add('dragging');});handle.addEventListener('dragend',resetDrag);
+ tile.addEventListener('dragover',e=>{if(!dragId||dragId===id)return;e.preventDefault();e.dataTransfer.dropEffect='move';tile.classList.add('drop-target');});tile.addEventListener('dragleave',e=>{if(!tile.contains(e.relatedTarget))tile.classList.remove('drop-target');});tile.addEventListener('drop',e=>{if(!dragId)return;e.preventDefault();const from=dragId;resetDrag();swap(from,id);});
+ tiles.append(tile);const view={tile,index,prev,next,zoom,handle};tileViews.set(id,view);return view;
+}
+function updateTiles(){
+ for(const [id,view] of tileViews)if(!state.selected.includes(id)){view.tile.remove();tileViews.delete(id);}
+ state.selected.forEach((id,i)=>{const v=tileViews.get(id)||makeTile(id),focused=state.focused===id;v.tile.hidden=!!state.focused&&!focused;v.tile.style.setProperty('--order',i);v.index.textContent=String(i+1).padStart(2,'0');v.prev.disabled=i===0||!!state.focused;v.next.disabled=i===state.selected.length-1||!!state.focused;v.handle.disabled=!!state.focused||state.selected.length<2;v.handle.draggable=!v.handle.disabled;v.zoom.innerHTML=icon(focused?'shrink':'expand');v.zoom.title=focused?'全体表示':`${members.get(id).name}を拡大`;v.zoom.setAttribute('aria-label',v.zoom.title);});
+ $('empty').hidden=state.selected.length>0;tiles.hidden=state.selected.length===0;$('count').textContent=state.selected.length;$('clear').disabled=!state.selected.length;$('restore').hidden=!state.focused;updateLayout();
+}
+function updateLayout(){const count=state.focused?1:state.selected.length;if(!count){$('layout-label').textContent='自動レイアウト';stage.style.alignItems='center';return;}const s=getComputedStyle(stage),w=stage.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),h=stage.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom),header=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tile-head'))+2;const layout=calculateLayout(count,w,h,10,header);tiles.style.setProperty('--tile-width',`${layout.tileWidth}px`);tiles.style.setProperty('--grid-width',`${layout.gridWidth}px`);const overflow=Math.ceil(count/layout.columns)*(layout.tileWidth*9/16+header)+(Math.ceil(count/layout.columns)-1)*10>h;stage.style.alignItems=overflow?'flex-start':'center';$('layout-label').textContent=state.focused?'拡大表示':`${layout.columns}列 × ${Math.ceil(count/layout.columns)}行 · 自動`;}
+function refresh(message){updateSidebar();updateTiles();if(message)announce(message);}
+$('toggle-sidebar').addEventListener('click',()=>setSidebar(!state.sidebarOpen));$('empty-menu').addEventListener('click',()=>setSidebar(true));$('clear').addEventListener('click',clear);$('restore').addEventListener('click',restore);$('search').addEventListener('input',e=>{state.query=e.target.value;updateSidebar();});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')restore();if(e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))setSidebar(!state.sidebarOpen);});
+new ResizeObserver(updateLayout).observe(stage);setSidebar(state.sidebarOpen);
+try{const response=await fetch(new URL('../data/teams.json',import.meta.url));if(!response.ok)throw new Error(`HTTP ${response.status}`);const data=await response.json();teams=data.teams;$('event-title').textContent=data.event;for(const team of teams)for(const m of team.members)members.set(m.id,{...m,color:team.color,teamName:team.name});buildSidebar();refresh();}catch(error){console.error(error);teamList.textContent='参加者データを読み込めませんでした。HTTPサーバーまたはGitHub Pagesから開いてください。';announce('参加者データの読み込みに失敗しました');}
