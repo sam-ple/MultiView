@@ -1,5 +1,13 @@
 # MultiView
 
+## 企画作成ツール（試験版）
+
+- [setup.html](./setup.html)：従来どおり、既存企画のURLを更新。
+- [setup2.html](./setup2.html)：新規企画を作成。企画名・参加者・配信URL・任意のチーム名/色を設定し、`data/events/<ID>.json` と既存企画を保持した `data/events.json` を生成。両方をそれぞれのパスへ手動で配置してください。
+- [creators.md](./creators.md) / [data/creators.json](./data/creators.json)：既存2企画から抽出した31名の共通配信者資料。未確認候補を含む。プレーヤーはこの一覧に依存せず、企画JSON単体で視聴できます。
+- YouTube URLの一括oEmbed取得は、利用者が実行したときのみ行います。候補は確認して個別または一括で追加してください。チャンネルURLの一致のみ登録済み候補に使用し、未確認の候補や名前だけで自動統合しません。Twitch VODの所有者は手動選択。失敗時も手動で登録できます。
+- APIキー・バックエンド・GitHubへの自動書き込みは不要。チーム分け不要の場合は「参加者」1グループのまま。既存の視聴ページや企画JSONは変更しません。ローカルでsetup2.htmlを開く場合、JSON自動読込はブラウザによって制限されるためファイル読み込みを利用してください。視聴ページの利用はHTTP(S)配信環境を推奨（Twitchは公式HTTPS要件に従う）。
+
 ## 技術資料・仕様・制限事項
 
 開発時・一般公開前に確認する技術資料。公式仕様、MultiViewの方針、実機検証、未実装機能を区別して記録します。
@@ -27,7 +35,7 @@
 ## 独立した技術検証（2026年12月8日）
 
 - [oembed-test.html](./oembed-test.html)：個別動画URLのoEmbed取得はGitHub Pages上で成功（HTTP 200）。固定ハンドル・チャンネルのLIVE URLはHTTP 404。詳細は [youtube.md](./youtube.md#oembed-lab-の検証記録2026年12月8日)。
-- [rss-test.html](./rss-test.html)：チャンネルフィードの直接取得・比較動画IDの掲載を検証するページ。実機結果は未確認。APIキー・プロキシ不要。通常版には未採用。
+- [rss-test.html](./rss-test.html)：GitHub Pagesからの直接取得は通信エラー（90ms）、手動XML解析も失敗。ライブIDの掲載有無は判定不能。通常版への採用は見送り。詳細は [youtube.md](./youtube.md#rss-lab-の検証記録2026年12月8日)。
 - 通常の視聴ページ・JSON・設定ツールは変更なし。無料・静的ファイルだけで利用可能な構成を維持する。
 
 ## v0.6 — YouTube / Twitch 混在対応

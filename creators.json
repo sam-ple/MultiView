@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-08",
+  "creators": [
+    {
+      "id": "dozle",
+      "name": "ドズル",
+      "x": "kurakurachannel",
+      "channelUrl": "https://www.youtube.com/@dozle",
+      "channelLiveUrl": "https://www.youtube.com/@dozle/live",
+      "youtubeHandle": "dozle",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "tomo",
+      "name": "赤髪のとも",
+      "x": "tomo0723sw",
+      "channelUrl": "https://www.youtube.com/channel/UCEIMvzf3R9d3_2A3IAajvHg",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCEIMvzf3R9d3_2A3IAajvHg/live",
+      "youtubeChannelId": "UCEIMvzf3R9d3_2A3IAajvHg",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "donuku",
+      "name": "どぬく",
+      "x": "DnQ_cp",
+      "channelUrl": "https://www.youtube.com/channel/UC96WCBstZCHkY5Y-f0yXb_Q",
+      "channelLiveUrl": "https://www.youtube.com/channel/UC96WCBstZCHkY5Y-f0yXb_Q/live",
+      "youtubeChannelId": "UC96WCBstZCHkY5Y-f0yXb_Q",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "rosec",
+      "name": "ろぜっくぴん",
+      "x": "rosec_pin",
+      "channelUrl": "https://www.youtube.com/channel/UCWIuRhTlxLn9x1L7nMLZxVw",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCWIuRhTlxLn9x1L7nMLZxVw/live",
+      "youtubeChannelId": "UCWIuRhTlxLn9x1L7nMLZxVw",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "hinata",
+      "name": "日向まる",
+      "x": "Hinataa8_",
+      "channelUrl": "https://www.youtube.com/@MaruHinataa",
+      "channelLiveUrl": "https://www.youtube.com/@MaruHinataa/live",
+      "youtubeHandle": "MaruHinataa",
+      "youtubeChannelId": "UChfW-zJZsd2_UXPkCy68W0Q",
+      "channelNote": "固定URLはユーザー確認済み。個別URLの再生テスト成功・配信終了済み。大会用URLは未設定。",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "partially-confirmed"
+    },
+    {
+      "id": "only",
+      "name": "おんりー",
+      "x": "QnlyQ",
+      "channelUrl": "https://www.youtube.com/@QnlyQ",
+      "channelLiveUrl": "https://www.youtube.com/@QnlyQ/live",
+      "youtubeHandle": "QnlyQ",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "aroma",
+      "name": "あろまほっと",
+      "x": "aromahotExtreme",
+      "channelUrl": "https://www.youtube.com/channel/UCgybC92vUKqJXK33fpMBD_w",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCgybC92vUKqJXK33fpMBD_w/live",
+      "youtubeChannelId": "UCgybC92vUKqJXK33fpMBD_w",
+      "channelNote": "個人チャンネル候補・当日の配信先未確定",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "candidate"
+    },
+    {
+      "id": "eoheoh",
+      "name": "eoheoh",
+      "x": "eoheoh_out",
+      "channelUrl": "https://www.youtube.com/channel/UCVOX6XT2vczMXaKKVBrCvbg",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCVOX6XT2vczMXaKKVBrCvbg/live",
+      "youtubeChannelId": "UCVOX6XT2vczMXaKKVBrCvbg",
+      "channelNote": "旧チャンネルも存在",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "tonton",
+      "name": "トントン",
+      "x": "TonTon_mzyb",
+      "channelUrl": "https://www.youtube.com/channel/UC5a_yLHIlZDhemXTN1vKraQ",
+      "channelLiveUrl": "https://www.youtube.com/channel/UC5a_yLHIlZDhemXTN1vKraQ/live",
+      "youtubeChannelId": "UC5a_yLHIlZDhemXTN1vKraQ",
+      "channelNote": "Twitchも利用",
+      "sourceEvents": [
+        "daitetsusen-2026-winter",
+        "jintatchi-2026-12-07"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "noa",
+      "name": "のあ",
+      "x": "mumu_mumu09",
+      "channelUrl": "https://www.youtube.com/channel/UCadU7CHDiaTD-YJTsFx-MvQ",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCadU7CHDiaTD-YJTsFx-MvQ/live",
+      "youtubeChannelId": "UCadU7CHDiaTD-YJTsFx-MvQ",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "oraf",
+      "name": "おらふくん",
+      "x": "yukiorajp",
+      "channelUrl": "https://www.youtube.com/@ORAFKUN",
+      "channelLiveUrl": "https://www.youtube.com/@ORAFKUN/live",
+      "youtubeHandle": "ORAFKUN",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "fb777",
+      "name": "FB777",
+      "x": "FB77777",
+      "channelUrl": "https://www.youtube.com/channel/UCyIBR1geALl-YdUor2TRggg",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCyIBR1geALl-YdUor2TRggg/live",
+      "youtubeChannelId": "UCyIBR1geALl-YdUor2TRggg",
+      "channelNote": "複数チャンネルあり",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "torazo",
+      "name": "トラゾー",
+      "x": "torazo52nips79",
+      "channelUrl": "https://www.youtube.com/channel/UC3aT6KnZ_LuewG3WRZn9O-A",
+      "channelLiveUrl": "https://www.youtube.com/channel/UC3aT6KnZ_LuewG3WRZn9O-A/live",
+      "youtubeChannelId": "UC3aT6KnZ_LuewG3WRZn9O-A",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "shiruko",
+      "name": "しるこ",
+      "x": "bintrollZ",
+      "channelUrl": "https://www.youtube.com/channel/UCDX5PcGdh73bnrVMgdQ_DoA",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCDX5PcGdh73bnrVMgdQ_DoA/live",
+      "youtubeChannelId": "UCDX5PcGdh73bnrVMgdQ_DoA",
+      "channelNote": "BinTRoLLのグループチャンネル候補",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "candidate"
+    },
+    {
+      "id": "eto",
+      "name": "えと",
+      "x": "eto_cp",
+      "channelUrl": "https://www.youtube.com/channel/UCnkcSSZaJR65oidklgCbr_Q",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCnkcSSZaJR65oidklgCbr_Q/live",
+      "youtubeChannelId": "UCnkcSSZaJR65oidklgCbr_Q",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "men",
+      "name": "おおはらMEN",
+      "x": "oohara0013",
+      "channelUrl": "https://www.youtube.com/@ooharaMEN",
+      "channelLiveUrl": "https://www.youtube.com/@ooharaMEN/live",
+      "youtubeHandle": "ooharaMEN",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "utu",
+      "name": "鬱先生",
+      "x": "utu072",
+      "channelUrl": "https://www.youtube.com/@maziyaba",
+      "channelLiveUrl": "https://www.youtube.com/@maziyaba/live",
+      "youtubeHandle": "maziyaba",
+      "channelNote": "グループチャンネル候補。個人YouTube未確認。Twitch候補: https://www.twitch.tv/utu_twich",
+      "sourceEvents": [
+        "daitetsusen-2026-winter",
+        "jintatchi-2026-12-07"
+      ],
+      "twitchChannelCandidate": "utu_twich",
+      "channelStatus": "candidate"
+    },
+    {
+      "id": "zuzu",
+      "name": "ズズ",
+      "x": "zetyou2",
+      "channelUrl": "https://www.youtube.com/channel/UCGHaxlZ9ixHeGt7eRtxWUBA",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCGHaxlZ9ixHeGt7eRtxWUBA/live",
+      "youtubeChannelId": "UCGHaxlZ9ixHeGt7eRtxWUBA",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "gutitubo",
+      "name": "ぐちつぼ",
+      "x": "gutituvo",
+      "channelUrl": "https://www.youtube.com/channel/UCXUSu88rDnrMVWoMTakt_7g",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCXUSu88rDnrMVWoMTakt_7g/live",
+      "youtubeChannelId": "UCXUSu88rDnrMVWoMTakt_7g",
+      "sourceEvents": [
+        "daitetsusen-2026-winter",
+        "jintatchi-2026-12-07"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "charlotte",
+      "name": "島村シャルロット",
+      "x": "Charlotte_Smmr",
+      "channelUrl": "https://www.youtube.com/channel/UCYTz3uIgwVY3ZU-IQJS8r3A",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCYTz3uIgwVY3ZU-IQJS8r3A/live",
+      "youtubeChannelId": "UCYTz3uIgwVY3ZU-IQJS8r3A",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "bon",
+      "name": "ぼんじゅうる",
+      "x": "bonj5555",
+      "channelUrl": "https://www.youtube.com/@bonj55",
+      "channelLiveUrl": "https://www.youtube.com/@bonj55/live",
+      "youtubeHandle": "bonj55",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "kikkun",
+      "name": "KIKKUN-MK-II",
+      "x": "KIKKUNmk2",
+      "channelUrl": "https://www.youtube.com/channel/UCm9hOXGuWyYvkG1ip-aLieQ",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCm9hOXGuWyYvkG1ip-aLieQ/live",
+      "youtubeChannelId": "UCm9hOXGuWyYvkG1ip-aLieQ",
+      "channelNote": "旧チャンネルも存在",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "kome",
+      "name": "米将軍",
+      "x": "okome_show",
+      "channelUrl": "https://www.youtube.com/channel/UC_apF_oTeeGUT_81EVD1oRw",
+      "channelLiveUrl": "https://www.youtube.com/channel/UC_apF_oTeeGUT_81EVD1oRw/live",
+      "youtubeChannelId": "UC_apF_oTeeGUT_81EVD1oRw",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "siva",
+      "name": "シヴァ",
+      "x": "sivao1225",
+      "channelUrl": "https://www.youtube.com/channel/UC9HBwBir6RSzRJ4SZ7xhCVg",
+      "channelLiveUrl": "https://www.youtube.com/channel/UC9HBwBir6RSzRJ4SZ7xhCVg/live",
+      "youtubeChannelId": "UC9HBwBir6RSzRJ4SZ7xhCVg",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "ritsuki",
+      "name": "桜 凛月",
+      "x": "SAKURA_RITSUKI",
+      "channelUrl": "https://www.youtube.com/channel/UCfQVs_KuXeNAlGa3fb8rlnQ",
+      "channelLiveUrl": "https://www.youtube.com/channel/UCfQVs_KuXeNAlGa3fb8rlnQ/live",
+      "youtubeChannelId": "UCfQVs_KuXeNAlGa3fb8rlnQ",
+      "sourceEvents": [
+        "daitetsusen-2026-winter"
+      ],
+      "channelStatus": "unverified"
+    },
+    {
+      "id": "shoppi",
+      "name": "ショッピ",
+      "sourceEvents": [
+        "jintatchi-2026-12-07"
+      ],
+      "channelStatus": "unknown"
+    },
+    {
+      "id": "hyotaro",
+      "name": "ひょう太朗",
+      "sourceEvents": [
+        "jintatchi-2026-12-07"
+      ],
+      "channelStatus": "unknown"
+    },
+    {
+      "id": "pict",
+      "name": "ぴくと",
+      "sourceEvents": [
+        "jintatchi-2026-12-07"
+      ],
+      "channelStatus": "unknown"
+    },
+    {
+      "id": "sharken",
+      "name": "シャークん",
+      "channelUrl": "https://www.twitch.tv/sharkenwt",
+      "channelLiveUrl": "https://www.twitch.tv/sharkenwt",
+      "twitchChannel": "sharkenwt",
+      "sourceEvents": [
+        "jintatchi-2026-12-07"
+      ],
+      "channelStatus": "user-provided"
+    },
+    {
+      "id": "chino",
+      "name": "ちーの",
+      "channelUrl": "https://www.twitch.tv/cinotmagopono",
+      "channelLiveUrl": "https://www.twitch.tv/cinotmagopono",
+      "twitchChannel": "cinotmagopono",
+      "sourceEvents": [
+        "jintatchi-2026-12-07"
+      ],
+      "channelStatus": "user-provided"
+    },
+    {
+      "id": "zom",
+      "name": "ゾム",
+      "channelUrl": "https://www.twitch.tv/zozomuzomu",
+      "channelLiveUrl": "https://www.twitch.tv/zozomuzomu",
+      "twitchChannel": "zozomuzomu",
+      "sourceEvents": [
+        "jintatchi-2026-12-07"
+      ],
+      "channelStatus": "user-provided"
+    }
+  ]
+}
