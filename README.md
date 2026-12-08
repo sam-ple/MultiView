@@ -4,7 +4,7 @@
 
 開発時・一般公開前に確認する技術資料。公式仕様、MultiViewの方針、実機検証、未実装機能を区別して記録します。
 
-- [youtube.md](./youtube.md) — YouTubeの埋め込み、固定ライブURL検証、サイズ、自動再生、音量、時間指定、チャット、規約
+- [youtube.md](./youtube.md) — YouTubeの埋め込み、固定ライブURL・oEmbed・RSS検証、サイズ、自動再生、音量、時間指定、チャット、規約
 - [twitch.md](./twitch.md) — Twitchの埋め込み、parent、サイズ、ライブとVOD、保存期限、時間指定、チャット、規約
 - [github-pages.md](./github-pages.md) — GitHub Pagesの容量・転送量・閲覧制限・負荷対策・運用方針
 - [channel.md](./channel.md) — 大鉄千大会の参加者・チャンネル調査記録
@@ -23,6 +23,12 @@
 | 通常の過去配信の保存 | 公開・保存状態による | 原則7・14・60日（区分による） |
 
 共通方針：初期ミュート・手動再生。広告や公式UIを妨げない。最大9視点はアプリ側の上限で、安定再生を保証しない。ライブとアーカイブは同じ企画ページを使い、高度な自動同期などは必要になってから検討する。
+
+## 独立した技術検証（2026年12月8日）
+
+- [oembed-test.html](./oembed-test.html)：個別動画URLのoEmbed取得はGitHub Pages上で成功（HTTP 200）。固定ハンドル・チャンネルのLIVE URLはHTTP 404。詳細は [youtube.md](./youtube.md#oembed-lab-の検証記録2026年12月8日)。
+- [rss-test.html](./rss-test.html)：チャンネルフィードの直接取得・比較動画IDの掲載を検証するページ。実機結果は未確認。APIキー・プロキシ不要。通常版には未採用。
+- 通常の視聴ページ・JSON・設定ツールは変更なし。無料・静的ファイルだけで利用可能な構成を維持する。
 
 ## v0.6 — YouTube / Twitch 混在対応
 

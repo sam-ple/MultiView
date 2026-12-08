@@ -62,6 +62,54 @@
 
 B・Cの結果は当該テスト条件での結果であり、すべての環境を調べたものではない。固定URLは公式サイトへの外部リンクとして利用する。一般利用者に動画URL入力を求めず、管理者が企画別JSONを更新する。
 
+## oEmbed Lab の検証記録（2026年12月8日）
+
+[oembed-test.html](./oembed-test.html) を利用者のGitHub Pages環境で実行。YouTube Data APIキー、バックエンド、外部プロキシは使用していない。
+
+- 実行時刻：2026-12-08T08:44:16.372Z（日本時間17:44:16.372）
+- 実行元：`https://sam-ple.github.io`
+- 対象：Lofi Girl（ライブ候補）
+- エンドポイント：`https://www.youtube.com/oembed?url=...&format=json`
+
+| 方式 | 入力URL | HTTP / 所要時間 | 結果 |
+| --- | --- | --- | --- |
+| A：個別動画URL | `https://www.youtube.com/live/4t4AQ15yj1M` | 200 / 72ms | 動画ID取得成功 |
+| B：固定ハンドルLIVE URL | `https://www.youtube.com/@LofiGirl/live` | 404 / 61ms | Not Found |
+| C：固定チャンネルLIVE URL | `https://www.youtube.com/channel/UCSJ4gkVC6NrvII8umztf0Ow/live` | 404 / 63ms | Not Found |
+
+Aの取得内容（利用者提供の実測ログ）：
+
+- 動画ID：`4t4AQ15yj1M`
+- タイトル：christmas lofi radio 🎄 cozy ambience to relax to
+- 配信者名：Lofi Girl
+- 配信者URL：`https://www.youtube.com/@LofiGirl`
+
+**確認できたこと：** この条件ではGitHub PagesからoEmbedへのクロスオリジン通信が成功し、個別動画URLから動画情報を取得できた。B・CはHTTP 404を読み取れており、CORSで応答が読めない場合とは異なる。固定URLから現在の動画IDを解決できなかった。ただし1チャンネルでの実測であり、すべての動画・環境への対応を保証しない。oEmbedは配信状態判定APIではない。
+
+**今後の活用候補（未実装・未検証）：** setup.htmlで複数の個別動画URLをまとめて入力し、oEmbedの配信者情報で既存参加者との照合候補を表示する。チャンネルIDとハンドルの違い、同名・別名、取得失敗は手動確認する。自動上書きは行わない。新規企画JSON生成への活用も候補。通常視聴者にURL入力を必須にしない。
+
+## RSS Lab（未検証）
+
+[rss-test.html](./rss-test.html) はチャンネルフィードの直接取得と、確認済み動画IDの掲載有無を別々に調べる独立ページ。Google公式の[プッシュ通知の説明](https://developers.google.com/youtube/data/guides/push_notifications?hl=ja)に登場するチャンネルフィードURLとAtomの要素を参照する。プッシュ通知登録は行わない。
+
+```text
+https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID
+```
+
+- APIキー・外部プロキシ・バックエンドなし。ブラウザから直接 `fetch` し、HTTPステータス、所要時間、Atomの `yt:videoId`、タイトル、公開・更新日時を表示する。
+- 現在のライブを別タブで確認し、個別動画URLを入力して掲載有無を比較する。Lofi Girlの既知のIDは2026年12月8日のoEmbed検証値であり、現在も配信中とは限らない。
+- 通信エラーはCORS、回線等を区別できない場合がある。RSSを別タブで開くか、取得できたXMLを手動で貼り付ける補助検証を用意する。手動解析成功は直接通信成功とは区別する。
+- RSSにIDがあっても、現在ライブ中・予約・終了の判定はできない。掲載されない場合も反映遅延、フィード仕様等の可能性がある。最新1件を自動採用しない。
+- チャンネルIDは既存調査の候補。RSS内のチャンネルIDが異なる場合は判定保留。
+- テスト結果が出るまでは通常版に採用しない。スクレイピング、非公式プロキシ、YouTube Data APIの導入は行わない。
+
+| 検証項目 | 状態 |
+| --- | --- |
+| GitHub PagesからRSSを直接取得 | 未検証 |
+| ライブ中の動画IDの掲載有無 | 未検証 |
+| 予約枠・終了済み配信の掲載有無 | 未検証 |
+| 反映速度・安定性 | 未検証 |
+
 ## 音量・再生操作（開発用リファレンス）
 
 | 操作 | IFrame Player API | v0.6 |
