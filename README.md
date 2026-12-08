@@ -1,5 +1,16 @@
 # MultiView
 
+## v0.6 — YouTube / Twitch 混在対応
+
+- じんたっち（2026-12-07）のYouTube 6視点にシャークん・ちーの・ゾムのTwitch VOD 3視点を追加。計9視点。大鉄千JSONは変更なし。
+- Twitch公式インタラクティブ埋め込みを使用。VOD URLとチャンネルURL（ライブ）に対応。両者の自動切替・アーカイブ自動取得は行いません。VODは配信者の設定・保存期間により視聴不能になる場合があります。
+- URLからサービスを自動判別し、個別音量・ミュート・全ミュート・拡大時の一時停止・並べ替えを共通化。初期ミュート、手動再生。
+- Twitchの公式最小サイズ400×300pxに合わせ、Twitchを含む表示は16:9の動画領域を最低534×300pxにする（カード幅536px）。列数を減らし、狭い画面ではスクロール。9画面が常に1画面内に収まるわけではありません。
+- HTTPSのGitHub Pagesで現在のホスト名をparentに指定。APIキー、バックエンド不要。setup.htmlも両サービスのURLに対応。
+- 公式仕様: https://dev.twitch.tv/docs/embed/video-and-clips/ および https://dev.twitch.tv/docs/embed/ 。チャット・時間指定・一括再生は今後対応。
+- 実配信の再生可否・音量制御は公開先で確認してください。
+
+
 ## v0.5 — 企画一覧・共通プレーヤー
 
 - `index.html` は企画一覧。`player.html?event=daitetsusen-2026-winter` と `player.html?event=jintatchi-2026-12-07` は同じプレーヤーを利用します。

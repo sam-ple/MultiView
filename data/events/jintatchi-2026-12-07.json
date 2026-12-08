@@ -52,6 +52,33 @@
           "name": "ぴくと",
           "x": "",
           "url": "https://www.youtube.com/live/eYx3w0E6wq0"
+        },
+        {
+          "id": "sharken",
+          "name": "シャークん",
+          "x": "",
+          "url": "https://www.twitch.tv/videos/2951908927",
+          "channelUrl": "https://www.twitch.tv/sharkenwt",
+          "channelLiveUrl": "https://www.twitch.tv/sharkenwt",
+          "twitchChannel": "sharkenwt"
+        },
+        {
+          "id": "chino",
+          "name": "ちーの",
+          "x": "",
+          "url": "https://www.twitch.tv/videos/2951909025",
+          "channelUrl": "https://www.twitch.tv/cinotmagopono",
+          "channelLiveUrl": "https://www.twitch.tv/cinotmagopono",
+          "twitchChannel": "cinotmagopono"
+        },
+        {
+          "id": "zom",
+          "name": "ゾム",
+          "x": "",
+          "url": "https://www.twitch.tv/videos/2951908889",
+          "channelUrl": "https://www.twitch.tv/zozomuzomu",
+          "channelLiveUrl": "https://www.twitch.tv/zozomuzomu",
+          "twitchChannel": "zozomuzomu"
         }
       ]
     }
