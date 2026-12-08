@@ -1,11 +1,12 @@
 # MultiView
 
-## 配信サービス別の仕様・制限事項
+## 技術資料・仕様・制限事項
 
 開発時・一般公開前に確認する技術資料。公式仕様、MultiViewの方針、実機検証、未実装機能を区別して記録します。
 
 - [youtube.md](./youtube.md) — YouTubeの埋め込み、固定ライブURL検証、サイズ、自動再生、音量、時間指定、チャット、規約
 - [twitch.md](./twitch.md) — Twitchの埋め込み、parent、サイズ、ライブとVOD、保存期限、時間指定、チャット、規約
+- [github-pages.md](./github-pages.md) — GitHub Pagesの容量・転送量・閲覧制限・負荷対策・運用方針
 - [channel.md](./channel.md) — 大鉄千大会の参加者・チャンネル調査記録
 
 | 項目 | YouTube | Twitch |
@@ -114,6 +115,7 @@ multiview/
 ├── README.md
 ├── youtube.md          # YouTube技術資料
 ├── twitch.md           # Twitch技術資料
+├── github-pages.md     # ホスティング技術資料
 ├── channel.md          # チャンネル調査
 ├── css/
 ├── js/
