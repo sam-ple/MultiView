@@ -1,5 +1,28 @@
 # MultiView
 
+## 配信サービス別の仕様・制限事項
+
+開発時・一般公開前に確認する技術資料。公式仕様、MultiViewの方針、実機検証、未実装機能を区別して記録します。
+
+- [youtube.md](./youtube.md) — YouTubeの埋め込み、固定ライブURL検証、サイズ、自動再生、音量、時間指定、チャット、規約
+- [twitch.md](./twitch.md) — Twitchの埋め込み、parent、サイズ、ライブとVOD、保存期限、時間指定、チャット、規約
+- [channel.md](./channel.md) — 大鉄千大会の参加者・チャンネル調査記録
+
+| 項目 | YouTube | Twitch |
+| --- | --- | --- |
+| 公式埋め込みAPI | IFrame Player API | Twitch.Player |
+| APIキー | 不要 | 不要 |
+| ライブ指定 | 動画固有ID | チャンネル名 |
+| アーカイブへの移行 | 同じ動画IDで利用できる場合あり | チャンネルURLからVOD URLに更新 |
+| 公式最小サイズ | 200×200 CSS px | 400×300 CSS px |
+| MultiViewの16:9映像領域 | 最低356×200 | 最低534×300（混在時も適用） |
+| 音量APIの範囲 | 0〜100 | 0〜1 |
+| 時間指定（今後） | `seekTo(seconds, true)` | VODのみ `seek(seconds)` |
+| ライブチャット（今後） | 動画ID + `embed_domain`、モバイルWeb非対応 | チャンネル名 + `parent` |
+| 通常の過去配信の保存 | 公開・保存状態による | 原則7・14・60日（区分による） |
+
+共通方針：初期ミュート・手動再生。広告や公式UIを妨げない。最大9視点はアプリ側の上限で、安定再生を保証しない。ライブとアーカイブは同じ企画ページを使い、高度な自動同期などは必要になってから検討する。
+
 ## v0.6 — YouTube / Twitch 混在対応
 
 - じんたっち（2026-12-07）のYouTube 6視点にシャークん・ちーの・ゾムのTwitch VOD 3視点を追加。計9視点。大鉄千JSONは変更なし。
@@ -37,7 +60,7 @@
 - 大会参加者の候補に加え、Lofi Girl（チャンネルID `UCSJ4gkVC6NrvII8umztf0Ow`）を比較用として登録。配信状態・個別URLが現在も有効かは利用者が確認する。複数のライブがある場合はBの選択先がAと異なる可能性もある。
 - まず別タブでLIVE中であることを確認し、現在の動画URLをAで再生。その後Bを試す。配信終了・Aも再生不可なら判定保留。Cは参考。自動取得・自動再生は行わない。
 - 同時に表示する検証iframeは1つ。切り替え・停止で破棄する。テストページの音量操作はYouTube標準操作を使用する。
-- 実際のYouTube再生結果は未確認。成功した場合でも、非保証の方式を本番に採用するかは別途判断する。
+- 当初は実機未確認。後日の検証結果（A成功、B・C失敗）は [youtube.md](./youtube.md) に記録。
 
 ## v0.3 — Audio Preview
 
@@ -63,7 +86,7 @@
 ## 公開方法（GitHub Pages）
 
 1. GitHubで `multiview` という空のリポジトリを作成します。
-2. このフォルダの**中身**（`index.html`、`privacy.html`、`css`、`js`、`data`、`README.md`、`channel.md`）をリポジトリ直下にアップロードします。
+2. このフォルダの**中身**（`index.html`、`player.html`、`setup.html`、`live-test.html`、`privacy.html`、`css`、`js`、`data`、各Markdownファイル）をリポジトリ直下にアップロードします。
 3. **Settings → Pages → Build and deployment** を開き、Source を **Deploy from a branch**、Branch を **main / (root)** に設定して保存します。
 4. 公開されたURL `https://<GitHubユーザー名>.github.io/multiview/` を開きます。
 
@@ -79,24 +102,31 @@ python3 -m http.server 8000
 
 ブラウザで `http://localhost:8000/` を開きます。ES ModulesとJSONの読み込みを使用するため、`index.html` をダブルクリックする `file://` ではなくHTTP経由で開いてください。
 
-## ファイル構成
+## ファイル構成（v0.6）
 
 ```text
 multiview/
-├── index.html
-├── README.md
-├── channel.md
+├── index.html          # 企画一覧
+├── player.html         # 共通視聴ページ
+├── setup.html          # URL登録ツール
+├── live-test.html      # YouTube検証ページ
 ├── privacy.html
-├── css/style.css
-├── js/main.js
-├── js/layout.js
-├── js/players/youtube.js
-└── data/teams.json
+├── README.md
+├── youtube.md          # YouTube技術資料
+├── twitch.md           # Twitch技術資料
+├── channel.md          # チャンネル調査
+├── css/
+├── js/
+│   └── players/        # YouTube / Twitch
+└── data/
+    ├── events.json
+    ├── events/         # 企画別JSON
+    └── teams.json      # 旧データ（未参照）
 ```
 
 ## 配信URLの設定
 
-`data/teams.json` の各メンバーの `url` に動画固有のライブURLを設定します。配信枠が未定なら空文字 `""` のままにします。神視点・公式配信も同じ形式です。`channelUrl` / `channelLiveUrl` は外部リンク専用で、`url` とは独立して管理します。
+現在は `data/events/<ID>.json` の各メンバーの `url` に配信URLを設定します。旧版の `data/teams.json` は新しいページから参照しません。配信枠が未定なら空文字 `""` のままにします。神視点・公式配信も同じ形式です。`channelUrl` / `channelLiveUrl` は外部リンク専用で、`url` とは独立して管理します。
 
 ```json
 {"id":"hinata","name":"日向まる","x":"Hinataa8_","url":"https://www.youtube.com/watch?v=zBl7413ZHMI"}
@@ -104,178 +134,12 @@ multiview/
 
 GitHub Pagesでは変更を公開対象ブランチに反映すると再デプロイされます。テスト用URLは大会当日のURLに差し替えてください。
 
-## 今後の予定（未実装）
+## 過去バージョンの開発予定（当時の記録）
 
 - v0.3の実際の音量操作・複数画面の負荷・一時停止と再生維持を検証
 - 固定 `/live` URLの実験ページで実機検証（通常版は非対応）
 - Twitch対応
 - MiLuNeでは大会前にも参加者の現在の配信が表示されたというユーザー確認あり。取得方法は未確認。MultiViewでは自動取得は実装しない。
-
-## YouTubeの仕様・制限事項（再生機能の実装前に確認）
-
-以下は2026年12月7日に確認した公式仕様と、MultiViewの設計方針です。v0.2の直接URLによる再生はユーザー環境で確認済み。v0.3の音量管理・一時停止は実プレイヤーで要検証です。
-
-### 同時視聴と自動再生
-
-- 複数の動画を利用者が個別に再生して同時視聴することと、複数プレイヤーを自動再生することは区別する。
-- YouTubeの公式要件では、同一ページ・画面で複数のプレイヤーを同時に自動再生させることは禁止されている。自動再生を行う場合にも表示範囲の条件がある。
-- MultiViewでは `autoplay=0` を基本とし、各プレイヤーの再生ボタンを利用者が押す方式とする。チーム一括追加は画面の追加のみで、一括再生はしない。
-- 最大9画面はMultiView独自の目標であり、YouTubeが9画面の同時再生を保証しているわけではない。実際の再生可能数はブラウザ・端末・回線などに依存する。
-
-### プレイヤーのサイズ
-
-| 項目 | サイズ |
-| --- | --- |
-| YouTubeの必須最小ビューポート | 200 × 200 CSS px |
-| 16:9で高さ200pxを満たす最小の目安 | 356 × 200 CSS px（端数は切り上げ） |
-| YouTube推奨の16:9サイズ | 480 × 270 CSS px |
-| 3×3配置に必要な映像領域の目安 | 1068 × 600 CSS px以上（余白・操作バー・左メニューを除く） |
-
-- 上記は映像プレイヤー自体のサイズであり、外側のカードや操作バーは含まない。標準操作ボタンが十分に表示できることも必要。
-- 画面が狭い場合は、プレイヤーを規定サイズ未満に縮めず、列数を減らす・スクロールを許可するなどの方法を検討する。
-- v0.3ではカード幅を最低358px（左右の枠線2pxを含む）とし、映像領域の高さ200px以上を確保する。狭い場合は横スクロールも許可する。
-
-### ライブURLとAPIを使用しない理由
-
-| URL形式 | 対応方針 |
-| --- | --- |
-| `https://www.youtube.com/watch?v=VIDEO_ID` | 対応 |
-| `https://www.youtube.com/live/VIDEO_ID` | 対応 |
-| `https://youtu.be/VIDEO_ID` | 対応 |
-| `https://www.youtube.com/@HANDLE/live` | 対象外 |
-| `https://www.youtube.com/channel/CHANNEL_ID/live` | 対象外 |
-
-- 公式埋め込みは `https://www.youtube.com/embed/VIDEO_ID` を使用する。動画固有のURLから動画IDを取り出せば、YouTube Data APIのキーは不要。
-- チャンネル固定の `/live` は視聴ページへの誘導用であり、URL自体に現在の動画IDが含まれない。GitHub Pages上のJavaScriptから別オリジンのページやリダイレクト先を自由に読み取ることはできず、公式の動画ID指定方式にそのまま渡せない。
-- `embed/live_stream?channel=CHANNEL_ID` は現行の公式プレイヤー仕様で安定動作が保証された方式として確認できていないため採用しない。固定URLからのスクレイピングや非公式APIによる取得も行わない。
-- 大会当日の個別ライブURLを `data/teams.json` の `url` に手動登録する。配信枠が変わった場合は更新が必要。未設定の参加者は再生できないダミー枠として扱う。
-- 配信中・配信終了などの自動判定や検索は実装しない。YouTube Data APIは使用しないが、音量・再生状態などの操作にはAPIキー不要の公式 IFrame Player API を使用する。
-
-### 埋め込み・操作・公開時の注意
-
-- 配信者が埋め込みを許可していない動画、非公開動画、地域・年齢等の制限がある動画は再生できない場合がある。制限を回避せず、YouTube本体で開くリンクを用意する。
-- YouTubeの広告・標準操作・ロゴ等を妨げない。削除、移動、拡大などの独自UIはプレイヤーの外側に置く。
-- `Referer` を抑制しない。IFrame Player API利用時には `origin` も適切に設定し、GitHub Pagesで動作確認する。エラー101/150（埋め込み不可）、153（識別情報不足）等を考慮する。
-- 映像を再配信・ダウンロードせず、公式プレイヤーで視聴する。再生数を人為的に増やす用途には使用しない。
-- 個別拡大で他の映像を非表示にする場合は、IFrame Player APIで一時停止し、iframeを保持する。非表示のプレイヤーでのバックグラウンド再生は行わず、復帰時に自動再開もしない。実際の停止・再生維持は要検証。
-- 配信ごとの遅延差や画質、CPU/GPU・通信負荷があるため、完全な同期や9画面での安定再生は保証しない。
-- YouTube対応の一般公開前に、最新の規約・ブランド表示・利用規約へのリンク・プライバシーポリシーと同意要件（埋め込みによるGoogle/YouTubeへのデータ送信を含む）を確認し、必要な対応を行う。
-
-### 公式参考資料
-
-- [YouTube API Services — Required Minimum Functionality](https://developers.google.com/youtube/terms/required-minimum-functionality?hl=ja) — サイズ、自動再生、プレイヤーの表示、識別情報
-- [YouTube Embedded Players and Player Parameters](https://developers.google.com/youtube/player_parameters?hl=ja) — 埋め込みURL、パラメータ
-- [YouTube IFrame Player API Reference](https://developers.google.com/youtube/iframe_api_reference?hl=ja) — プレイヤー操作、エラー
-- [YouTube API Services — Developer Policies](https://developers.google.com/youtube/terms/developer-policies?hl=ja) — 利用条件、広告、プライバシー等
-- [YouTube 利用規約](https://www.youtube.com/t/terms)
-
-## Twitchの仕様・制限事項（v0.6）
-
-2026年12月8日確認。以下ではTwitch公式の要件と、MultiViewの実装・運用方針を区別します。公式埋め込みを使用していても、個々の配信の再生や規約適合が保証されるわけではありません。
-
-### 埋め込み方式とURL
-
-| URL形式 | v0.6の対応 |
-| --- | --- |
-| `https://www.twitch.tv/CHANNEL` | ライブ（チャンネル指定） |
-| `https://www.twitch.tv/videos/VIDEO_ID` | VOD（動画指定） |
-| Twitchクリップ・コレクション | 対象外 |
-
-- `js/players/twitch.js` は公式の `https://player.twitch.tv/js/embed/v1.js` を必要時に読み込み、`Twitch.Player` を生成します。ライブは `channel`、VODは `video: "vVIDEO_ID"` を指定します。
-- Twitch Helix API、Client ID、OAuthトークン、独自のバックエンドは使用しません。ライブ状態の検索や過去配信の自動取得も行いません。
-- 公開環境はHTTPSを使用し、`parent: [location.hostname]` を指定します。例：`username.github.io`（スキームや `/multiview/` は含めない）。別サイトのiframe内で運用する場合は、関連する親ドメインの指定を別途確認します。公式要件に反すると再生できない場合があります。ローカルHTTPは画面・JSON等の開発確認用とし、Twitch再生はHTTPSの公開先で検証します。
-
-### プレイヤーサイズと画面配置
-
-| 項目 | サイズ |
-| --- | --- |
-| Twitch公式の最低幅・高さ | 400 × 300 CSS px |
-| MultiViewの16:9映像領域の最低目安 | 534 × 300 CSS px |
-| MultiViewのカード最低幅（枠線込み） | 536 CSS px |
-| 3列配置の最低幅（カード間10px込み） | 1628 CSS px |
-
-- Twitchを含む表示では、映像領域を最低534×300pxとする設計です。左メニュー、操作バー、余白は別途必要です。YouTubeのみの場合は従来の最低カード幅358pxを使用します。
-- 利用可能な領域が狭いときは列数を減らし、縦・横スクロールを許容します。スマホや小型ウィンドウで9画面を一度に見渡せるとは限りません。
-- 公式プレイヤーの操作・ロゴ・広告を覆わず、独自の操作UIはプレイヤーの外側に配置する方針です。
-
-### 再生・音量と同時視聴
-
-- MultiViewは `autoplay: false`、`muted: true` を指定し、利用者の手動再生を基本とします。初期音量は100%で、ミュート解除までは無音です。音量変更とミュートは別々に扱います。
-- Twitchの音量値0〜1をMultiViewの0〜100%へ変換し、YouTubeと共通の操作にしています。個別音量、個別ミュート、全ミュートを実装しています。
-- 拡大表示で隠れる視点は一時停止する設計で、元の表示に戻しても自動再開しません。並べ替えでは既存のプレイヤーを保持します。実機での再生維持・停止動作は要検証です。
-- 最大9画面はアプリ側の上限であり、TwitchやYouTubeが同時再生数を保証するものではありません。端末、回線、広告、画質、ブラウザの自動再生制限等により再生状態は変わります。特にモバイルでは利用者による再生操作が必要です。
-
-### ライブ終了後とVODの保存期間
-
-YouTubeでは同じ動画IDのままアーカイブを視聴できる場合がありますが、Twitchのチャンネル指定は特定の過去配信を指しません。配信終了後は管理者が該当VODのURLを企画JSONに登録します。LIVEとARCHIVEのページ自体は分けません。
-
-Twitch公式ヘルプによる通常の過去配信の保存期間：
-
-| 配信者・アカウントの区分 | 保存期間 |
-| --- | --- |
-| 一般 | 7日 |
-| アフィリエイト | 14日 |
-| パートナー、Prime、Turbo対象 | 60日 |
-
-- 保存設定が無効ならVODが残らない場合があります。公開設定、削除、権利上の制限等によっても視聴できなくなります。上記は通常の過去配信の期限で、ハイライト等とは区別します。
-- MultiViewは映像を保存しません。企画JSONを残してもVODが永続するわけではありません。視聴不能になった場合は配信者が公式に公開している代替アーカイブがあれば管理者が差し替えます。視聴制限は回避しません。
-- じんたっちのTwitch 3本はユーザー提供URLを登録済みですが、各配信者の保存区分、実際の期限、公開状態は未確認です。
-
-### 管理者向けJSON設定
-
-`setup.html` で企画を選択し、配信URLを登録します。TwitchはチャンネルURLとVOD URLの両方を受け付けます。出力したJSONで `data/events/` の該当ファイルを更新します。例えば、じんたっちのシャークんの設定は次のとおりです。
-
-```json
-{
-  "id": "sharken",
-  "name": "シャークん",
-  "url": "https://www.twitch.tv/videos/2951908927",
-  "channelUrl": "https://www.twitch.tv/sharkenwt",
-  "channelLiveUrl": "https://www.twitch.tv/sharkenwt",
-  "twitchChannel": "sharkenwt"
-}
-```
-
-`url` が再生対象、チャンネル情報は外部リンク等のための情報です。ライブ時には `url` にチャンネルURLを設定できます。URLの形式検査は公開状態や配信者本人の確認を意味しません。
-
-### 今後の時間指定・チャット（v0.6では未実装）
-
-| 機能 | Twitch公式APIでの対応・方針 |
-| --- | --- |
-| 再生・一時停止 | `play()` / `pause()`。一括再生はブラウザ制限等を検証してから採用 |
-| 再生位置の取得・時間移動 | VODのみ `getCurrentTime()` / `getDuration()` / `seek(seconds)` |
-| ライブへの時間移動 | `seek()` はライブ非対応 |
-| ライブチャット | チャンネル名と親ドメインによる公式チャット埋め込み |
-
-- アーカイブでは `1:30:00`（5400秒）など、指定した再生位置へ全視点を移動するシンプルな操作を優先します。配信開始時刻や編集・広告・バッファリングの差があるため、同じゲーム場面や完全同期は保証しません。
-- チャットは `https://www.twitch.tv/embed/CHANNEL/chat?parent=HOSTNAME` の公式方式を候補とします。閲覧・投稿はTwitch側のログイン状態、チャット制限、ブラウザ設定、表示状態に従います。チャンネルチャットとVODのチャットリプレイは区別し、後者を同じURLで再現できるとは想定しません。
-- 独自の認証・チャットAPI、高度な自動同期は現段階で導入しません。
-
-### 規約・プライバシーと公開前の確認
-
-- Twitch公式の埋め込み要件およびDeveloper Services Agreementに従います。広告、操作機能、ブランド表示への干渉や、視聴数の人為的な操作、無断での映像保存・再配信は行いません。
-- 開発者契約は、実質的な追加コンテンツやデータを提供せずTwitchの体験を複製するサイト等にも制限を設けています。MultiViewは企画別の複数視点整理・共通操作を付加価値とする設計ですが、それだけで規約適合を断定せず、一般公開前に最新条項を確認します。Twitchは埋め込み利用を制限・撤回できる点にも留意します。
-- Twitch視点の追加時に外部サービスへ接続し、IPアドレス、ブラウザ情報、参照元等が送信される場合があります。CookieやログインはTwitch側の仕様に従います。MultiView独自のアカウント・視聴履歴保存はありません。現行の [privacy.html](./privacy.html) を参照し、公開地域に応じた同意要件等は別途確認します。
-- 再生できない場合は公式サイトへのリンクを利用します。まず公開URLのHTTPS・parent、映像領域のサイズ、元動画の公開状態、ブラウザ制限を確認します。
-
-### 実機確認チェックリスト
-
-- [ ] GitHub PagesでTwitchのライブ・VODが再生できる
-- [ ] YouTube 6視点とTwitch 3視点を同時に表示・手動再生できる
-- [ ] 初期ミュート、個別音量、全ミュートが両サービスで機能する
-- [ ] 拡大・復帰・並べ替え・削除で意図しない再生や音声が発生しない
-- [ ] PC・スマホの表示領域が最小サイズ要件を満たし、操作できる
-- [ ] オフライン・期限切れVOD・埋め込みエラー時に公式サイトへ移動できる
-- [ ] 公開前の規約・プライバシー確認
-
-### 公式参考資料
-
-- [Embedding Twitch](https://dev.twitch.tv/docs/embed/) — HTTPS、parent、表示要件
-- [Video & Clips](https://dev.twitch.tv/docs/embed/video-and-clips/) — サイズ、Player API、再生操作
-- [Chat](https://dev.twitch.tv/docs/embed/chat/) / [Embedding Everything](https://dev.twitch.tv/docs/embed/everything/) — チャット埋め込み
-- [Twitchのオンデマンドコンテンツ](https://help.twitch.tv/s/article/video-on-demand?language=ja) — 保存期間・保存設定
-- [Twitch Developer Services Agreement](https://legal.twitch.com/legal/developer-agreement) — 開発者契約
-- [Twitch利用規約](https://www.twitch.tv/p/ja-jp/legal/terms-of-service/) / [プライバシー通知](https://www.twitch.tv/p/ja-jp/legal/privacy-notice/)
 
 ## Disclaimer
 
@@ -286,10 +150,4 @@ Twitch公式ヘルプによる通常の過去配信の保存期間：
 
 管理者向けの補助ページです。v0.6では `setup.html` から企画を選択し、YouTubeの動画固有URLまたはTwitchのチャンネル・VOD URLを入力します。出力した企画別JSONでリポジトリの `data/events/` にある同名ファイルを置き換えて公開します。一般利用者には入力不要です。形式検証のみで、配信中かどうかは自動判定しません。ページ自体は公開され、認証やGitHub書き込み機能はありません。
 
-### Live Lab 検証結果（2026-12-07、利用者環境）
-
-- A: 動画ID埋め込み 成功
-- B: チャンネルIDによる live_stream 埋め込み 失敗
-- C: 固定 /live 直接埋め込み 失敗
-
-現段階では A のみを採用します。
+Live Labの検証結果と採用方針は [youtube.md](./youtube.md) を参照してください。
