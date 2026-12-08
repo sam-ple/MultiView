@@ -28,3 +28,6 @@
 /* v0.6: provider labels and official Twitch player mount */
 .twitch-mount{position:absolute;inset:0;width:100%;height:100%}
 .tile-platform{font-size:9px;font-weight:700;color:#b0c5f9;flex-shrink:0}.tile-platform[data-platform="twitch"],.member-url-state[title^="Twitch"]{color:#c9a6ff}
+
+/* Shared archive time control: compact, no additional mode or settings. */
+.seek-form{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.seek-label{font-size:11px;color:#a3adbd;white-space:nowrap}.seek-form input{width:86px;min-width:0;padding:6px 7px;border:1px solid #363f4e;border-radius:6px;background:#0f131a;color:#e7eaf0;font-size:12px;font-variant-numeric:tabular-nums}.seek-form input:disabled{opacity:.45}.seek-form input[aria-invalid=true]{border-color:#f16b73}.seek-button{background:#293956;border-color:#465c82}.toolbar{flex-wrap:wrap}.toolbar-actions{min-width:0}.workspace-footer #status{overflow-wrap:anywhere;min-width:0}.footer-hint{flex-shrink:0}@media(max-width:760px){.toolbar-actions{justify-content:flex-start}.seek-label{display:none}.toolbar{gap:6px}.seek-form input{width:80px;font-size:16px}.workspace-footer{font-size:11px}}

@@ -26,7 +26,7 @@
 | 公式最小サイズ | 200×200 CSS px | 400×300 CSS px |
 | MultiViewの16:9映像領域 | 最低356×200 | 最低534×300（混在時も適用） |
 | 音量APIの範囲 | 0〜100 | 0〜1 |
-| 時間指定（今後） | `seekTo(seconds, true)` | VODのみ `seek(seconds)` |
+| 時間指定 | `seekTo(seconds, true)` | VODのみ `seek(seconds)` |
 | ライブチャット（今後） | 動画ID + `embed_domain`、モバイルWeb非対応 | チャンネル名 + `parent` |
 | 通常の過去配信の保存 | 公開・保存状態による | 原則7・14・60日（区分による） |
 
@@ -37,6 +37,15 @@
 - [oembed-test.html](./oembed-test.html)：個別動画URLのoEmbed取得はGitHub Pages上で成功（HTTP 200）。固定ハンドル・チャンネルのLIVE URLはHTTP 404。詳細は [youtube.md](./youtube.md#oembed-lab-の検証記録2026年12月8日)。
 - [rss-test.html](./rss-test.html)：GitHub Pagesからの直接取得は通信エラー（90ms）、手動XML解析も失敗。ライブIDの掲載有無は判定不能。通常版への採用は見送り。詳細は [youtube.md](./youtube.md#rss-lab-の検証記録2026年12月8日)。
 - 通常の視聴ページ・JSON・設定ツールは変更なし。無料・静的ファイルだけで利用可能な構成を維持する。
+
+## v0.7 — 初期音量50%・全視点の時間指定
+
+- YouTubeとTwitchの初期音量を50%に統一。初期ミュート・個別の手動再生は維持する。公式プレーヤーの状態によって反映は遅れる場合がある。
+- 視聴ページの「再生時間」に `1:30:00`（時:分:秒）を入力し「全視点移動」を押すと、全体表示中の準備済み視点に一度だけ移動指示を送る。Enterでも操作できる。再生・一時停止は各動画の操作を使う。
+- 先に各動画を個別に再生し、必要なら一時停止してから時間指定する。未準備、動画長不明、指定時間が動画長以上、Twitchライブ、YouTubeの再生・一時停止以外の状態は対象外。拡大時は全体表示に戻して操作する。移動指示数と対象外の理由を表示する（移動完了の確認ではない）。
+- YouTubeは `seekTo`、Twitch VODは `seek` を利用。YouTubeライブはDVR等の条件によって動作が異なり、アーカイブとの確実な自動判別は行わない。完全なゲーム進行の同期・自動再生・継続的な同期補正は行わない。
+- じんたっちの最新12名（YouTube 6、Twitch 6）を収録。最大9画面は維持する。既存の大鉄千JSON、設定ツール、配信者資料はそのまま。
+- 公式APIの模擬テストと実機確認を区別する。公開先での音量反映・実動画の時間移動は要確認。
 
 ## v0.6 — YouTube / Twitch 混在対応
 
@@ -117,24 +126,30 @@ python3 -m http.server 8000
 
 ブラウザで `http://localhost:8000/` を開きます。ES ModulesとJSONの読み込みを使用するため、`index.html` をダブルクリックする `file://` ではなくHTTP経由で開いてください。
 
-## ファイル構成（v0.6）
+## ファイル構成（v0.7）
 
 ```text
 multiview/
 ├── index.html          # 企画一覧
 ├── player.html         # 共通視聴ページ
 ├── setup.html          # URL登録ツール
+├── setup2.html         # 新規企画作成
 ├── live-test.html      # YouTube検証ページ
+├── oembed-test.html
+├── rss-test.html
 ├── privacy.html
 ├── README.md
 ├── youtube.md          # YouTube技術資料
 ├── twitch.md           # Twitch技術資料
 ├── github-pages.md     # ホスティング技術資料
 ├── channel.md          # チャンネル調査
+├── creators.md         # 配信者資料
 ├── css/
 ├── js/
+│   ├── seek.js         # 初期音量・時間指定
 │   └── players/        # YouTube / Twitch
 └── data/
+    ├── creators.json
     ├── events.json
     ├── events/         # 企画別JSON
     └── teams.json      # 旧データ（未参照）
