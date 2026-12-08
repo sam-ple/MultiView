@@ -79,6 +79,30 @@
           "channelUrl": "https://www.twitch.tv/zozomuzomu",
           "channelLiveUrl": "https://www.twitch.tv/zozomuzomu",
           "twitchChannel": "zozomuzomu"
+        },
+        {
+          "id": "piyano",
+          "name": "ぴやの",
+          "x": "",
+          "url": "https://www.twitch.tv/videos/2951908821",
+          "channelUrl": "https://www.twitch.tv/piyano_mnps",
+          "channelLiveUrl": "https://www.twitch.tv/piyano_mnps",
+          "twitchChannel": "piyano_mnps"
+        },
+        {
+          "id": "smile",
+          "name": "スマイル",
+          "x": "",
+          "url": "https://www.twitch.tv/videos/2951908820",
+          "channelUrl": "https://www.twitch.tv/smile_wt",
+          "channelLiveUrl": "https://www.twitch.tv/smile_wt",
+          "twitchChannel": "smile_wt"
+        },
+        {
+          "id": "akira",
+          "name": "アキラ",
+          "x": "",
+          "url": "https://www.twitch.tv/videos/2951908691"
         }
       ]
     }
