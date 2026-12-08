@@ -1,5 +1,12 @@
 # MultiView
 
+## SNS共有（v0.7 OGP対応）
+
+- トップ・大鉄千・じんたっちの共有カードを追加。企画一覧からは専用HTMLがある企画の個別URLを開きます。旧 `player.html?event=<ID>` も視聴可能です。
+- 画像・メタタグは静的ファイルで提供。新しい企画は従来どおりJSONだけで追加できます。企画別カードは任意で追加できます。
+- 視聴画面のHTMLは `player-ui.html` に一元化。すべての企画で共通のJS/CSSを使い、UI変更時の企画別HTML再生成は不要です。共有カードは共通画像を標準とし、企画専用画像は任意です。
+- 詳細・共有URL・他のGitHub Pagesへの移設手順は [ogp.md](./ogp.md) を参照。
+
 ## 企画作成ツール（試験版）
 
 - [setup.html](./setup.html)：従来どおり、既存企画のURLを更新。
@@ -110,7 +117,7 @@
 ## 公開方法（GitHub Pages）
 
 1. GitHubで `multiview` という空のリポジトリを作成します。
-2. このフォルダの**中身**（`index.html`、`player.html`、`setup.html`、`live-test.html`、`privacy.html`、`css`、`js`、`data`、各Markdownファイル）をリポジトリ直下にアップロードします。
+2. このフォルダの**中身**（`index.html`、`player.html`、`player-ui.html`、`setup.html`、`live-test.html`、`privacy.html`、`css`、`js`、`data`、各Markdownファイル）をリポジトリ直下にアップロードします。
 3. **Settings → Pages → Build and deployment** を開き、Source を **Deploy from a branch**、Branch を **main / (root)** に設定して保存します。
 4. 公開されたURL `https://<GitHubユーザー名>.github.io/multiview/` を開きます。
 
@@ -131,7 +138,11 @@ python3 -m http.server 8000
 ```text
 multiview/
 ├── index.html          # 企画一覧
-├── player.html         # 共通視聴ページ
+├── player.html         # 共通視聴ページのシェル
+├── player-ui.html      # 全企画共通の画面HTML
+├── events/             # 任意の企画別OGPシェル
+├── assets/ogp/         # 共有画像
+├── scripts/            # 任意のOGP生成ツール
 ├── setup.html          # URL登録ツール
 ├── setup2.html         # 新規企画作成
 ├── live-test.html      # YouTube検証ページ
@@ -142,6 +153,7 @@ multiview/
 ├── youtube.md          # YouTube技術資料
 ├── twitch.md           # Twitch技術資料
 ├── github-pages.md     # ホスティング技術資料
+├── ogp.md              # SNS共有仕様
 ├── channel.md          # チャンネル調査
 ├── creators.md         # 配信者資料
 ├── css/

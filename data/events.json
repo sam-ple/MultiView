@@ -4,13 +4,15 @@
       "id": "daitetsusen-2026-winter",
       "title": "大鉄千大会2026冬",
       "subtitle": "2026冬",
-      "description": "5チームの視点を選んで観戦"
+      "description": "5チームの視点を選んで観戦",
+      "sharePage": true
     },
     {
       "id": "jintatchi-2026-12-07",
       "title": "じんたっち",
       "subtitle": "2026.12.07",
-      "description": "コラボ配信を複数視点で振り返る"
+      "description": "コラボ配信を複数視点で振り返る",
+      "sharePage": true
     }
   ]
 }

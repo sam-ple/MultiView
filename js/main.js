@@ -4,6 +4,21 @@ import { createYouTubeFrame, loadPlayerAPI } from './players/youtube.js';
 import { parseSource, platformName } from './players/source.js';
 import { loadTwitchAPI, createTwitchMount, createTwitchPlayer } from './players/twitch.js';
 import { loadEvents, loadEvent, eventCounts, participantLabel } from './events.js';
+// Mount the shared HTML before looking up any player controls.
+// Resolve relative to this module, not the URL of an individual event page.
+const loading = document.getElementById('player-loading');
+try {
+ const response = await fetch(new URL('../player-ui.html', import.meta.url));
+ if (!response.ok) throw Error(`HTTP ${response.status}`);
+ const template = document.createElement('template');
+ template.innerHTML = await response.text();
+ if (!template.content.querySelector('#app')) throw Error('共通UIの形式が不正です');
+ loading.replaceWith(template.content);
+} catch (error) {
+ console.error(error);
+ document.getElementById('player-loading-message').textContent = '視聴画面を読み込めませんでした。再読み込みしてください。';
+ throw error;
+}
 const SCREEN_LIMIT=9, $=id=>document.getElementById(id);
 let MAX=0;
 const app=$('app'), stage=$('stage'), tiles=$('tiles'), teamList=$('team-list');
@@ -133,7 +148,7 @@ $('toggle-sidebar').addEventListener('click',()=>setSidebar(!state.sidebarOpen))
 window.addEventListener('keydown',e=>{if(e.key==='Escape')restore();if(e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))setSidebar(!state.sidebarOpen);});
 new ResizeObserver(updateLayout).observe(stage);setSidebar(state.sidebarOpen);
 try{
- const id=new URLSearchParams(location.search).get('event');
+ const id=document.body.dataset.eventId || new URLSearchParams(location.search).get('event');
  const events=await loadEvents();
  if(!id||!events.some(e=>e.id===id))throw Error('企画が指定されていないか、存在しません');
  const data=await loadEvent(id);teams=data.teams;const c=eventCounts(data);MAX=Math.min(SCREEN_LIMIT,c.total);

@@ -31,3 +31,7 @@
 
 /* Shared archive time control: compact, no additional mode or settings. */
 .seek-form{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.seek-label{font-size:11px;color:#a3adbd;white-space:nowrap}.seek-form input{width:86px;min-width:0;padding:6px 7px;border:1px solid #363f4e;border-radius:6px;background:#0f131a;color:#e7eaf0;font-size:12px;font-variant-numeric:tabular-nums}.seek-form input:disabled{opacity:.45}.seek-form input[aria-invalid=true]{border-color:#f16b73}.seek-button{background:#293956;border-color:#465c82}.toolbar{flex-wrap:wrap}.toolbar-actions{min-width:0}.workspace-footer #status{overflow-wrap:anywhere;min-width:0}.footer-hint{flex-shrink:0}@media(max-width:760px){.toolbar-actions{justify-content:flex-start}.seek-label{display:none}.toolbar{gap:6px}.seek-form input{width:80px;font-size:16px}.workspace-footer{font-size:11px}}
+
+/* 共通UIを読み込む間と読み込み失敗時の表示 */
+.player-loading{max-width:40rem;margin:48px auto;padding:20px;text-align:center;color:var(--muted)}
+.player-loading a{color:#a7baff}
