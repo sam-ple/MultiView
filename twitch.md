@@ -14,7 +14,7 @@
 
 - `js/players/twitch.js` は公式の `https://player.twitch.tv/js/embed/v1.js` を必要時に読み込み、`Twitch.Player` を生成します。ライブは `channel`、VODは `video: "vVIDEO_ID"` を指定します。
 - Twitch Helix API、Client ID、OAuthトークン、独自のバックエンドは使用しません。ライブ状態の検索や過去配信の自動取得も行いません。
-- 公開環境はHTTPSを使用し、`parent: [location.hostname]` を指定します。例：`username.github.io`（スキームや `/multiview/` は含めない）。別サイトのiframe内で運用する場合は、関連する親ドメインの指定を別途確認します。公式要件に反すると再生できない場合があります。ローカルHTTPは画面・JSON等の開発確認用とし、Twitch再生はHTTPSの公開先で検証します。
+- 公開環境はHTTPSを使用し、`parent: [location.hostname]` を指定します。例：`username.github.io`（スキームや `/MultiView/` は含めない）。別サイトのiframe内で運用する場合は、関連する親ドメインの指定を別途確認します。公式要件に反すると再生できない場合があります。ローカルHTTPは画面・JSON等の開発確認用とし、Twitch再生はHTTPSの公開先で検証します。
 
 ## プレイヤーサイズと画面配置
 

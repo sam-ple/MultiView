@@ -8,9 +8,9 @@ SNSやメッセージアプリでMultiViewのリンクを共有した際、企�
 
 | ページ | URL |
 | --- | --- |
-| トップ | https://sam-ple.github.io/multiview/ |
-| 大鉄千大会2026冬 | https://sam-ple.github.io/multiview/events/daitetsusen-2026-winter.html |
-| じんたっち | https://sam-ple.github.io/multiview/events/jintatchi-2026-12-07.html |
+| トップ | https://sam-ple.github.io/MultiView/ |
+| 大鉄千大会2026冬 | https://sam-ple.github.io/MultiView/events/daitetsusen-2026-winter.html |
+| じんたっち | https://sam-ple.github.io/MultiView/events/jintatchi-2026-12-07.html |
 
 従来の `player.html?event=<ID>` も視聴可能。ただし、そのURLを直接共有すると共通カード用のHTMLが返るため、企画固有のカードにはならない。企画一覧からのリンクは専用ページがある企画のみ新URLになる。
 

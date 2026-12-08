@@ -102,7 +102,7 @@ GitHub Pages ── HTML / CSS / JavaScript / JSON ──→ 利用者のブラ�
 
 ## 7. 公開・セキュリティ・利用条件
 
-- GitHub Pages の公開URLは通常 `https://<owner>.github.io/multiview/`。HTTPSを有効にし、混合コンテンツを避ける。Twitchの `parent` など埋め込み先の条件は [twitch.md](./twitch.md) を参照。
+- GitHub Pages の公開URLは通常 `https://<owner>.github.io/MultiView/`。HTTPSを有効にし、混合コンテンツを避ける。Twitchの `parent` など埋め込み先の条件は [twitch.md](./twitch.md) を参照。
 - 公開されるHTML、JavaScript、JSONには秘密情報、APIキー、アクセストークンなどを入れない。静的サイトのクライアント側コードに秘密を保持することはできない。
 - `setup.html` は認証付き管理画面ではなく、公開されてもよいJSON生成補助ツール。GitHubへの書き込み機能は持たない。
 - GitHubはPages訪問時のIPアドレスをセキュリティ目的で記録・保存する旨を公式資料に記載している。MultiView独自のデータ収集とホスティング・外部埋め込み側のデータ処理を区別する。

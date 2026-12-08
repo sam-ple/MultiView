@@ -83,7 +83,7 @@
 
 ## v0.4 — Live Lab（独立した検証ページ）
 
-通常版の v0.3 のコードと `teams.json` は変更していません。固定ライブURLの検証専用に [live-test.html](./live-test.html) を追加しました。GitHub Pages の `/multiview/live-test.html` を直接開いてください。既存リポジトリにはこのHTMLだけ追加しても動作します（チャンネル候補をHTMLに内蔵）。
+通常版の v0.3 のコードと `teams.json` は変更していません。固定ライブURLの検証専用に [live-test.html](./live-test.html) を追加しました。GitHub Pages の `/MultiView/live-test.html` を直接開いてください。既存リポジトリにはこのHTMLだけ追加しても動作します（チャンネル候補をHTMLに内蔵）。
 
 - A：動画固有URLから `/embed/VIDEO_ID` を生成する公式方式（比較用）。
 - B：`/embed/live_stream?channel=CHANNEL_ID` の旧来方式。現行の公式仕様では安定動作が保証されていないため、通常版には採用しない。
@@ -119,7 +119,7 @@
 1. GitHubで `multiview` という空のリポジトリを作成します。
 2. このフォルダの**中身**（`index.html`、`player.html`、`player-ui.html`、`setup.html`、`live-test.html`、`privacy.html`、`css`、`js`、`data`、各Markdownファイル）をリポジトリ直下にアップロードします。
 3. **Settings → Pages → Build and deployment** を開き、Source を **Deploy from a branch**、Branch を **main / (root)** に設定して保存します。
-4. 公開されたURL `https://<GitHubユーザー名>.github.io/multiview/` を開きます。
+4. 公開されたURL `https://<GitHubユーザー名>.github.io/MultiView/` を開きます。
 
 HTML/CSS/JavaScriptのみ。ビルド、APIキー、バックエンド、データベースは不要です。
 
