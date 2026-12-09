@@ -107,14 +107,14 @@ GitHub Pages ── HTML / CSS / JavaScript / JSON ──→ 利用者のブラ�
 - `setup.html` は認証付き管理画面ではなく、公開されてもよいJSON生成補助ツール。GitHubへの書き込み機能は持たない。
 - GitHubはPages訪問時のIPアドレスをセキュリティ目的で記録・保存する旨を公式資料に記載している。MultiView独自のデータ収集とホスティング・外部埋め込み側のデータ処理を区別する。
 - GitHub Pagesはオンラインビジネス、EC、商取引や商用SaaS提供を主目的とする用途の無料ホスティングとしては利用できない。機密情報を送信する取引にも利用しない。
-- 現状のMultiViewは非公式の無料個人開発プロジェクトとして運用する。これは個別の規約適合を保証する判断ではない。収益化や用途変更時にはGitHubおよび配信サービス双方の条件を再確認する。
+- MultiViewは非公式・非商用の無料個人開発プロジェクトとして運用する。有料化は予定しておらず、独自広告・課金・寄付の導入計画もない。これは個別の規約適合を保証する判断ではない。広告等の情報は技術・利用条件の調査として第10節に記録する。
 
 ## 8. 運用時の確認と移行判断
 
 - 公開後はブラウザの開発者ツール（Network）で、自サイトへのリクエストと外部サービスへのリクエストを分けて確認する。実測値を得られたら本資料に追記する。
 - HTTP 429 が返る場合は過度な再試行を避け、不要な通信・更新頻度を点検する。GitHubからの制限や通知も確認する。
 - GitHub Actionsを独自に追加する場合は、Pagesのビルド回数とは別にActionsの利用条件・割当も確認する。
-- 現在の容量と概算からは、直ちに別ホスティングへ移す必要はないと考える。継続的な大量アクセス、制限通知、商用化やサーバー側機能の必要性が生じた場合に再検討する。
+- 現在の容量と概算からは、直ちに別ホスティングへ移す必要はないと考える。継続的な大量アクセスや制限通知、ホスティング要件の変更が生じた場合に再検討する。
 
 ## 9. 公式参考資料
 
@@ -129,3 +129,79 @@ GitHub Pages ── HTML / CSS / JavaScript / JSON ──→ 利用者のブラ�
 [https]: https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https
 [terms]: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features
 [plans]: https://docs.github.com/en/get-started/learning-about-github/githubs-plans
+
+
+## 10. アクセス解析・広告等に関する調査（2026-12-09）
+
+> **調査目的のみ。MultiViewの有料化・広告掲載・収益化を計画するものではない。**
+>
+> MultiViewは無料・非商用・独自ログイン不要で提供する方針。有料会員、機能課金、独自広告、寄付機能の導入予定はない。YouTube / Twitchの公式プレーヤー内の広告は配信サービス側のものであり、MultiViewは遮断・改変しない。
+
+### 10.1 静的サイトでのアクセス解析
+
+GitHub Pagesでも、ブラウザで動作する外部解析サービスのJavaScriptタグを利用することは技術的に可能。独自バックエンドは不要だが、外部サービスの設定・通信・プライバシー対応が発生する。以下は比較調査であり、導入決定ではない。
+
+| 方法 | 費用 | 対象・特徴 | MultiViewでの注意点 |
+| --- | --- | --- | --- |
+| GitHub Insights / Traffic | 公開リポジトリで無料 | リポジトリの訪問・クローン等、直近14日 | Pagesの閲覧数とは別。企画別視聴状況は分からない |
+| Google Analytics 4（標準版） | 基本無料 | ページ閲覧、流入元、端末、カスタムイベント等 | Cookie・識別子・外部送信・同意等の確認が必要。クエリ文字列を含む集計が可能 |
+| Cloudflare Web Analytics | 無料 | CookieやlocalStorageを利用しないアクセス・性能計測 | DNS移行不要。クエリ文字列を記録しないため、共通player.htmlの企画別集計には不向き |
+
+GA4では「ページパス＋クエリ文字列」で `player.html?event=jintatchi-2026-12-07` と `player.html?event=daitetsusen-2026-winter` を区別できる。Cloudflare Web Analyticsは現時点でクエリ文字列を記録しない。解析だけのために企画別HTMLを増やす必要はない。
+
+### 10.2 需要・UI改善に役立つ指標（調査上の候補）
+
+| 指標 | 知りたいこと |
+| --- | --- |
+| 企画別ページ閲覧数 | どの企画に需要があるか |
+| 流入元 | Xなどでの共有がどの程度利用につながるか |
+| 端末の種類 | PC・スマホのUI改善の優先度 |
+| 選択視点数 | 最大9視点が必要か、6視点で十分か |
+| メイン視点・チャット・時間指定の利用回数 | 各機能が実際に必要とされているか |
+| 配信終了後の閲覧数 | アーカイブ用途の需要 |
+
+後半の操作指標は自動的には取得できず、必要に応じて独自イベントを実装することになる。選択視点数は実際の同時再生数とは異なる。ページ閲覧や滞在時間は動画の視聴人数・視聴時間を直接表さない。広告ブロッカー、同意設定、重複アクセス等によって集計値に差が出る。収益計算や個人追跡は目的としない。
+
+### 10.3 プライバシーと再利用性
+
+- 現時点ではアクセス解析を導入しない（調査のみ）。
+- 仮に需要調査として導入を検討する場合も、必要最小限の集計に限定し、広告向け機能・広告パーソナライズは使用しない。氏名、メール、チャット内容、認証情報等を送信しない。
+- URLやイベントパラメータにも個人識別情報を含めない。利用地域の法令、サービス規約、Cookie・同意要件を確認し、プライバシーポリシーを事前に更新する。
+- 配布用ZIP・フォークでは解析を初期無効にし、運営者の測定IDを他の利用者に強制しない。任意設定にする場合も、解析がなくてもすべての視聴機能が動く設計を維持する。
+- GitHub、YouTube、Twitchの公式機能によるデータ処理と、MultiView独自の解析は別に扱う。
+
+### 10.4 広告・課金等の技術と利用条件（参考情報のみ）
+
+静的HTMLに広告タグを置くこと自体は技術的に可能。ただし、技術的可否と利用条件上の可否は異なる。
+
+| 対象 | 確認した条件 |
+| --- | --- |
+| GitHub Pages | 商取引や商用SaaSを主目的とする無料ホスティングは禁止。広告はGitHub全体で一律禁止ではないが、用途・広告ポリシー等の制約を受ける |
+| YouTube | YouTube APIデータを含むページでの広告・スポンサー・販促販売には、YouTube由来のデータを除いても販売を正当化できる十分な独立価値が必要。公式プレーヤーや広告の妨害は不可 |
+| Twitch | 埋め込みと同じページに実質的な価値を持つ独自コンテンツまたはデータが必要となる広告条件がある。埋め込み自体の条件も遵守する |
+| 広告配信サービス | AdSense等では別途利用条件・審査・サイト要件・プライバシー対応が必要 |
+| 寄付・クラウドファンディング | GitHub Pagesの追加製品利用条件に、認められる収益化の例として記載がある。MultiViewで導入する予定はない |
+
+複数視点や時間指定が独立価値の要件を満たすかは個別判断であり、本調査では認定・審査・規約適合の確認を行っていない。無料サービスであっても公式埋め込みの条件は適用される。
+
+### 10.5 調査結果と採用方針
+
+- 無料・非商用・独自ログイン不要という基本方針は変更しない。
+- アクセス解析は需要把握やUI改善のための選択肢として記録するだけで、現時点では未導入。
+- 独自広告、有料プラン、寄付、収益化は導入計画に含めない。
+- 今回は資料の追記のみ。アプリのコード・設定・プライバシーポリシーは変更せず、実際の計測や広告掲載試験も実施していない。
+
+### 10.6 追加参考資料（公式）
+
+- [GitHub — Viewing traffic to a repository](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository)
+- [GitHub Acceptable Use Policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies)
+- [GitHub Terms for Additional Products and Features](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features)
+- [Google Analytics — Explore playbook](https://support.google.com/analytics/answer/12664847)
+- [Google Analytics — Safeguarding your data](https://support.google.com/analytics/answer/6004245)
+- [Google Analytics — PIIの送信防止](https://support.google.com/analytics/answer/6366371)
+- [Cloudflare Web Analytics — About](https://developers.cloudflare.com/web-analytics/about/)
+- [Cloudflare Web Analytics — FAQs](https://developers.cloudflare.com/web-analytics/faq/)
+- [YouTube API Services — Developer Policies](https://developers.google.com/youtube/terms/developer-policies)
+- [Twitch Developer Services Agreement](https://legal.twitch.com/en/legal/developer-agreement/)
+
+確認日：2026-12-09。各サービスの料金・機能・利用条件は変更される可能性がある。
