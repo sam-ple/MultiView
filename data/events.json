@@ -13,6 +13,13 @@
       "subtitle": "2026.12.07",
       "description": "コラボ配信を複数視点で振り返る",
       "sharePage": true
+    },
+    {
+      "id": "live-check",
+      "title": "LIVE CHECK",
+      "subtitle": "検証用",
+      "description": "YouTube・Twitchの常時配信候補で動作確認",
+      "sharePage": false
     }
   ]
 }

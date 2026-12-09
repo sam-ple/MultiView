@@ -1,0 +1,64 @@
+{
+  "event": "LIVE CHECK（検証用）",
+  "teams": [
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "color": "#f16b73",
+      "members": [
+        {
+          "id": "lofi-christmas",
+          "name": "Lofi Girl / Christmas",
+          "url": "https://www.youtube.com/live/4t4AQ15yj1M",
+          "channelUrl": "https://www.youtube.com/@LofiGirl",
+          "channelLiveUrl": "https://www.youtube.com/@LofiGirl/live"
+        },
+        {
+          "id": "chillhop",
+          "name": "Chillhop Radio",
+          "url": "https://www.youtube.com/watch?v=5yx6BWlEVcY",
+          "channelUrl": "https://www.youtube.com/@ChillhopMusic",
+          "channelLiveUrl": "https://www.youtube.com/@ChillhopMusic/live"
+        },
+        {
+          "id": "lofi-house",
+          "name": "Lofi Girl / House",
+          "url": "https://www.youtube.com/watch?v=3PFJ9SETS4M",
+          "channelUrl": "https://www.youtube.com/@LofiGirl",
+          "channelLiveUrl": "https://www.youtube.com/@LofiGirl/live"
+        }
+      ]
+    },
+    {
+      "id": "twitch",
+      "name": "Twitch",
+      "color": "#b398f3",
+      "members": [
+        {
+          "id": "tw-lofigirl",
+          "name": "LofiGirl",
+          "url": "https://www.twitch.tv/lofigirl",
+          "channelUrl": "https://www.twitch.tv/lofigirl",
+          "channelLiveUrl": "https://www.twitch.tv/lofigirl",
+          "twitchChannel": "lofigirl"
+        },
+        {
+          "id": "tw-chilledcat-music",
+          "name": "ChilledCat Music",
+          "url": "https://www.twitch.tv/chilledcat_music",
+          "channelUrl": "https://www.twitch.tv/chilledcat_music",
+          "channelLiveUrl": "https://www.twitch.tv/chilledcat_music",
+          "twitchChannel": "chilledcat_music"
+        },
+        {
+          "id": "tw-leekbeats",
+          "name": "LeekBeats",
+          "url": "https://www.twitch.tv/leekbeats",
+          "channelUrl": "https://www.twitch.tv/leekbeats",
+          "channelLiveUrl": "https://www.twitch.tv/leekbeats",
+          "twitchChannel": "leekbeats"
+        }
+      ]
+    }
+  ]
+}
