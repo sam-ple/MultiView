@@ -11,7 +11,7 @@
       <div class="sidebar-heading"><div class="eyebrow">PARTICIPANTS</div><h1>参加者 <span id="participant-count">–</span></h1><p>視点を選んで追加</p><p class="privacy-notice">URL設定済みの視点を追加すると、YouTubeまたはTwitchに接続します。再生は手動・初期ミュートです。 <a href="./privacy.html" target="_blank" rel="noopener">プライバシー</a></p></div>
       <div class="search-wrap"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="実況者を検索" aria-label="実況者を検索" autocomplete="off"></div>
       <div id="team-list" class="team-list"></div>
-      <div class="sidebar-footer"><span class="status-dot"></span> MultiView <span>v0.7</span></div>
+      <div class="sidebar-footer"><span class="status-dot"></span> MultiView <span>v0.8</span></div>
     </aside>
     <main class="workspace" aria-label="視聴エリア">
       <div class="toolbar">
@@ -20,8 +20,9 @@
           <form id="seek-form" class="seek-form" novalidate>
             <label for="seek-time" class="seek-label">再生時間</label>
             <input id="seek-time" type="text" value="" placeholder="1:30:00" maxlength="10" inputmode="text" autocomplete="off" spellcheck="false" aria-label="再生時間（時:分:秒）" title="時:分:秒。各動画を一度再生してから操作してください" disabled>
-            <button id="seek-all" type="submit" class="action-button seek-button" title="表示中の動画を指定した経過時間へ移動（拡大中は全体表示に戻してください）" disabled>全視点移動</button>
+            <button id="seek-all" type="submit" class="action-button seek-button" title="選択中の全動画を指定した経過時間へ移動" disabled>全視点移動</button>
           </form>
+          <button id="chat-toggle" type="button" class="action-button" aria-controls="chat-panel" aria-expanded="false" hidden>チャット</button>
           <span id="layout-label" class="layout-label">自動レイアウト</span>
           <button id="restore" class="action-button" hidden>全体表示 <kbd>Esc</kbd></button>
           <button id="mute-all" class="action-button" disabled><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9l6 6m0-6-6 6"/></svg><span>全ミュート</span></button>
@@ -29,8 +30,15 @@
         </div>
       </div>
       <div id="stage" class="stage">
-        <div id="empty" class="empty"><div class="empty-symbol"><i></i><i></i><i></i><i></i></div><h2>視点を選んで観戦</h2><p>左のメニューから実況者を追加すると、<br>ここに視聴画面が並びます。</p><button id="empty-menu" class="action-button" hidden>参加者を表示</button><span class="empty-note"><span id="empty-max">最大9画面</span> · 追加・並べ替え・拡大</span></div>
-        <div id="tiles" class="tiles" hidden></div>
+        <div id="empty" class="empty"><div class="empty-symbol"><i></i><i></i><i></i><i></i></div><h2>視点を選んで観戦</h2><p>左のメニューから実況者を追加すると、<br>ここに視聴画面が並びます。</p><button id="empty-menu" class="action-button" hidden>参加者を表示</button><span class="empty-note"><span id="empty-max">最大9画面</span> · 視点を追加・メイン表示</span></div>
+        <div id="tiles" class="tiles" hidden>
+          <aside id="chat-panel" class="chat-panel" aria-label="メイン視点のチャット" hidden>
+            <div class="chat-header"><strong id="chat-title">チャット</strong><button type="button" class="icon-button" id="chat-close" aria-label="チャットを閉じる">×</button></div>
+            <div id="chat-content" class="chat-content"></div>
+            <div class="chat-footer"><a id="chat-external" target="_blank" rel="noopener noreferrer">公式ページで開く ↗</a></div>
+          </aside>
+          <div id="focus-break" class="focus-break" aria-hidden="true" hidden></div>
+        </div>
       </div>
       <footer class="workspace-footer"><span id="status" role="status" aria-live="polite">参加者を選択してください</span><span class="footer-hint">ヘッダーへドラッグで交換 · Esc で全体表示</span></footer>
     </main>
