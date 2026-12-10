@@ -39,7 +39,7 @@ function addTeam(team){const missing=team.members.filter(m=>!state.selected.incl
 function removeTeam(team){const ids=new Set(team.members.map(m=>m.id));const before=state.selected.length;state.selected=state.selected.filter(id=>!ids.has(id));if(ids.has(state.focused)){state.focused=null;state.chatOpen=false;}refresh(`${team.name}から${before-state.selected.length}人削除しました`);}
 function swap(a,b){if(a===b)return;const i=state.selected.indexOf(a),j=state.selected.indexOf(b);if(i<0||j<0)return;[state.selected[i],state.selected[j]]=[state.selected[j],state.selected[i]];refresh('視点の位置を入れ替えました');}
 function move(id,delta){const target=state.selected[state.selected.indexOf(id)+delta];if(target)swap(id,target);}
-function focus(id){state.focused=state.focused===id?null:id;if(!state.focused)state.chatOpen=false;refresh(state.focused?`${members.get(id).name}をメイン視点に設定`:'全体表示に戻しました');if(state.focused)stage.scrollTop=0;}
+function focus(id){state.focused=state.focused===id?null:id;const source=state.focused?parseSource(members.get(state.focused).url):null;state.chatOpen=!!source&&(source.platform==='youtube'||source.kind==='live');refresh(state.focused?`${members.get(id).name}をメイン視点に設定`:'全体表示に戻しました');if(state.focused)stage.scrollTop=0;}
 function restore(){if(!state.focused)return;state.focused=null;state.chatOpen=false;refresh('全体表示に戻しました');}
 function clear(){state.selected=[];state.focused=null;state.chatOpen=false;refresh('すべての視点を削除しました');}
 function buildSidebar(){
@@ -134,7 +134,7 @@ async function syncPlayer(v){
 }
 // Poll only metadata of already-created players, including native volume controls.
 setInterval(()=>{for(const v of tileViews.values())syncAudio(v);},500);
-// Only one chat iframe, loaded explicitly and removed when closed.
+// Only one chat iframe, opened on focus and removed when closed.
 let chatKey=null;
 function updateChat(){
  const visible=!!state.focused&&state.chatOpen, panel=$('chat-panel'), toggle=$('chat-toggle');
@@ -153,7 +153,7 @@ function updateTiles(){
  for(const [id,view] of tileViews)if(!state.selected.includes(id)){dispose(view);tileViews.delete(id);}
  state.selected.forEach((id,i)=>{const v=tileViews.get(id)||makeTile(id),focused=state.focused===id;syncPlayer(v);v.tile.classList.toggle('main-tile',focused);v.tile.style.setProperty('--order',focused?0:i+3);v.index.textContent=String(i+1).padStart(2,'0');v.prev.disabled=i===0;v.next.disabled=i===state.selected.length-1;v.handle.disabled=state.selected.length<2;v.handle.draggable=!v.handle.disabled;v.zoom.innerHTML=icon(focused?'shrink':'expand');v.zoom.title=focused?'全体表示':`${members.get(id).name}をメイン視点にする`;v.zoom.setAttribute('aria-label',v.zoom.title);v.zoom.setAttribute('aria-pressed',String(focused));});
  $('empty').hidden=state.selected.length>0;tiles.hidden=state.selected.length===0;$('count').textContent=state.selected.length;$('clear').disabled=!state.selected.length;$('mute-all').disabled=!state.selected.some(id=>parseSource(members.get(id).url));$('restore').hidden=!state.focused;$('seek-all').disabled=!state.selected.some(id=>parseSource(members.get(id).url));$('seek-time').disabled=$('seek-all').disabled;
- tiles.classList.toggle('focused-layout',!!state.focused);$('focus-break').hidden=!state.focused||state.selected.length<2;updateChat();updateLayout();
+ app.classList.toggle('focus-mode',!!state.focused);tiles.classList.toggle('focused-layout',!!state.focused);$('focus-break').hidden=!state.focused||state.selected.length<2;updateChat();updateLayout();
 }
 function updateLayout(){
  const count=state.selected.length;if(!count){$('layout-label').textContent='自動レイアウト';stage.style.alignItems='center';stage.style.justifyContent='center';return;}
@@ -165,7 +165,7 @@ function updateLayout(){
  tiles.style.setProperty('--tile-width',`${layout.tileWidth}px`);
  if(state.focused){
   const showChat=state.chatOpen,sideBySide=showChat&&available>=min+310;
-  const mainWidth=Math.floor(Math.min(sideBySide?available-310:available,Math.max(min,(h*.68-header)*16/9)));
+  const mainWidth=Math.floor(Math.min(sideBySide?available-310:available,Math.max(min,(h-header-2)*16/9)));
   tiles.style.setProperty('--grid-width',`${available}px`);tiles.style.setProperty('--main-width',`${mainWidth}px`);tiles.style.setProperty('--chat-width',`${sideBySide?300:available}px`);tiles.style.setProperty('--chat-height',`${sideBySide?Math.max(360,Math.max((mainWidth-2)*9/16,twitch?300:200)+header):380}px`);
   stage.style.alignItems='flex-start';stage.style.justifyContent='flex-start';$('layout-label').textContent='メイン視点';
  }else{
@@ -178,7 +178,7 @@ function refresh(message){updateSidebar();updateTiles();if(message)announce(mess
 $('chat-toggle').addEventListener('click',()=>setChat(!state.chatOpen));$('chat-close').addEventListener('click',()=>{setChat(false);$('chat-toggle').focus();});
 $('seek-form').addEventListener('submit',seekAll);$('seek-time').addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
 $('toggle-sidebar').addEventListener('click',()=>setSidebar(!state.sidebarOpen));$('empty-menu').addEventListener('click',()=>setSidebar(true));$('clear').addEventListener('click',clear);$('mute-all').addEventListener('click',muteAll);$('restore').addEventListener('click',restore);$('search').addEventListener('input',e=>{state.query=e.target.value;updateSidebar();});
-window.addEventListener('keydown',e=>{if(e.key==='Escape')restore();if(e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))setSidebar(!state.sidebarOpen);});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')restore();if(!state.focused&&e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))setSidebar(!state.sidebarOpen);});
 new ResizeObserver(updateLayout).observe(stage);setSidebar(state.sidebarOpen);
 try{
  const id=new URLSearchParams(location.search).get('event');

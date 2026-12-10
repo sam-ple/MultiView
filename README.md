@@ -1,5 +1,13 @@
 # MultiView
 
+## v0.9.3 — 集中表示・企画一覧の簡素化
+
+- トップの企画カードは文字情報のみ。SNS共有用の共通OGP画像は維持。
+- メイン視点ボタンでロゴ・参加者メニューを隠し、視聴領域を拡大。全体表示またはEscで元の表示に戻る。他視点は下に保持。
+- YouTube・Twitchライブのメイン視点ではチャットを初期表示。閉じる／再表示は従来どおり。YouTubeのライブ状態は判定しない。Twitch VOD・URL未設定時は自動表示しない。
+- チャットのURLにテーマ指定（YouTube: `dark_theme=1`、Twitch: `darkpopout=1`）を追加し、iframeの `color-scheme` を `normal` に設定。テーマ指定は非保証のため公開先で確認する。
+- JSON・Admin・アクセス解析・公式動画プレーヤー処理は変更なし。
+
 ## v0.9.2 — 任意のアクセス解析
 
 - GA4による基本的なアクセス解析を公式公開先の企画一覧・視聴ページに限定して追加。許可後のみタグを読み込み、拒否しても全機能を利用可能。Fork・localhost・Admin・Labsは計測しません。
@@ -178,7 +186,7 @@ python3 -m http.server 8000
 
 ブラウザで `http://localhost:8000/` を開きます。ES ModulesとJSONの読み込みを使用するため、`index.html` をダブルクリックする `file://` ではなくHTTP経由で開いてください。
 
-## ファイル構成（v0.9.2）
+## ファイル構成（v0.9.3）
 
 ```text
 MultiView/
