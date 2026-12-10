@@ -11,8 +11,8 @@
 <section class="detail" id="detail" hidden><p id="team" class="muted"></p><h2 id="name"></h2><p id="note" class="note"></p><div id="links" class="links"></div><hr><label for="url">配信用URL</label><input id="url" type="url" placeholder="YouTube動画URL / Twitchチャンネル・VOD URL" autocomplete="off" spellcheck="false"><p id="hint" class="hint" role="status"></p><div class="actions"><button id="paste">貼り付け</button><button id="clear">消去</button><button id="next" class="primary">保存して次へ ↗</button></div><p class="note">入力はブラウザ内に途中保存されます。URL形式のみ検証し、本人の配信か、現在ライブ中かは確認しません。</p></section></div>
 <p class="note">別画面はできる限り再利用します。ブラウザや配信サイトの制限によって新規タブになる場合があります。ポップアップがブロックされたら許可してください。外部ページの自動取得・GitHubへの直接書き込みは行いません。</p><button id="reset" disabled>この企画の途中保存を破棄</button><p class="note">JSON出力後、data/events/ の同名ファイルに手動で反映してください。</p>
 </main><script type="module">
-import {loadEvents,loadEvent} from './js/events.js';
-import {parseSource,sourceKey} from './js/players/source.js';
+import {loadEvents,loadEvent} from '../js/events.js';
+import {parseSource,sourceKey} from '../js/players/source.js';
 const $=id=>document.getElementById(id);const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
 let data,base,rows=[],active=-1,eventId='',creators=new Map(),storageFailed=false,request=0;
 const key=id=>'multiview.collector.v1.'+id;
@@ -40,5 +40,5 @@ function output(){if(!data||rows.some(r=>r.m.url?.trim()&&!valid(r)))throw Error
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(output());status('JSONをコピーしました。','good')}catch(e){status('コピーできません。JSON出力を使用してください。','warn')}};
 $('download').onclick=()=>{try{const u=URL.createObjectURL(new Blob([output()],{type:'application/json'}));const a=node('a');a.href=u;a.download=eventId+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);status('JSONを出力しました。data/events/ に手動で反映してください。','good')}catch(e){status(e.message,'bad')}};
 $('reset').onclick=()=>{if(confirm('この企画の途中保存を破棄して公開JSONを読み直しますか？')){try{localStorage.removeItem(key(eventId))}catch{}choose(eventId,true)}};$('event').onchange=e=>choose(e.target.value);
-try{const events=await loadEvents();try{const r=await fetch('./data/creators.json',{cache:'no-cache'});if(r.ok){const d=await r.json();creators=new Map((d.creators||[]).map(c=>[c.id,c]))}}catch{}$('event').replaceChildren(...events.map(e=>new Option(e.title,e.id)));const wanted=new URLSearchParams(location.search).get('event');$('event').value=events.some(e=>e.id===wanted)?wanted:events[0].id;await choose($('event').value)}catch(e){status('企画一覧を読み込めません。MultiViewのルートに置き、GitHub Pages等のHTTP環境から開いてください。','bad')}
+try{const events=await loadEvents();try{const r=await fetch('../data/creators.json',{cache:'no-cache'});if(r.ok){const d=await r.json();creators=new Map((d.creators||[]).map(c=>[c.id,c]))}}catch{}$('event').replaceChildren(...events.map(e=>new Option(e.title,e.id)));const wanted=new URLSearchParams(location.search).get('event');$('event').value=events.some(e=>e.id===wanted)?wanted:events[0].id;await choose($('event').value)}catch(e){status('企画一覧を読み込めません。MultiViewのルートに置き、GitHub Pages等のHTTP環境から開いてください。','bad')}
 </script></body></html>

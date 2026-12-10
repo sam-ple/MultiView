@@ -12,7 +12,7 @@ MultiView — 企画をまたいで再利用するための配信者資料。
 - チャンネル候補は本人の公式リンク等による確認が必要。空欄（—）は未確認であり、配信していないという意味ではない。
 - 固定 YouTube `/live` URL は外部で視聴ページを開く用途のみ。動画ID取得・埋め込みには採用しない。
 - Twitch チャンネルURLはライブ埋め込みにも使用可能。VOD URLとは別管理。
-- 一覧は人間向け資料。機械処理用は [data/creators.json](data/creators.json)。setup2.html はJSONを参照する。視聴側は企画JSONだけで動く。
+- 一覧は人間向け資料。機械処理用は [data/creators.json](../data/creators.json)。setup2.html はJSONを参照する。視聴側は企画JSONだけで動く。
 
 ## 配信者一覧（31名）
 
@@ -111,8 +111,8 @@ MultiView — 企画をまたいで再利用するための配信者資料。
 - [channel.md](channel.md): 大鉄千大会のチーム別調査記録（既存資料、変更しない）。
 - [youtube.md](youtube.md): YouTubeの公式仕様・検証記録。
 - [twitch.md](twitch.md): Twitchの公式仕様・検証記録。
-- [大鉄千大会JSON](data/events/daitetsusen-2026-winter.json)
-- [じんたっちJSON](data/events/jintatchi-2026-12-07.json)
+- [大鉄千大会JSON](../data/events/daitetsusen-2026-winter.json)
+- [じんたっちJSON](../data/events/jintatchi-2026-12-07.json)
 
 ## setup2.html と配信者JSON
 

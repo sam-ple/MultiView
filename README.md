@@ -1,5 +1,17 @@
 # MultiView
 
+<!-- folder-layout-v1 -->
+## 現在のファイル配置
+
+公開視聴URL・JSON形式・GitHub Pages の main / (root) 設定は変更しません。
+
+- 管理ツール: [setup.html](./admin/setup.html) / [setup2.html](./admin/setup2.html) / [collector.html](./admin/collector.html)
+- 技術検証: [live-test.html](./labs/live-test.html) / [oembed-test.html](./labs/oembed-test.html) / [rss-test.html](./labs/rss-test.html)
+- 技術資料: [channel.md](./docs/channel.md) / [creators.md](./docs/creators.md) / [github-pages.md](./docs/github-pages.md) / [multiview-services.md](./docs/multiview-services.md) / [ogp.md](./docs/ogp.md) / [twitch.md](./docs/twitch.md) / [youtube.md](./docs/youtube.md)
+
+以下の旧バージョン記録にあるルート直下の管理・検証ページ名は、当時の配置です。現在は上記リンクを使用してください。
+
+
 ## v0.8 — メイン視点・公式チャット・UI改善
 
 - トップページは既存OGP画像の企画カードを使用し、一般利用者向けに視点数を表示。専用画像がなければ共通画像にフォールバック。
@@ -17,13 +29,13 @@
 - トップ・大鉄千・じんたっちの共有カードを追加。企画一覧からは専用HTMLがある企画の個別URLを開きます。旧 `player.html?event=<ID>` も視聴可能です。
 - 画像・メタタグは静的ファイルで提供。新しい企画は従来どおりJSONだけで追加できます。企画別カードは任意で追加できます。
 - 視聴画面のHTMLは `player-ui.html` に一元化。すべての企画で共通のJS/CSSを使い、UI変更時の企画別HTML再生成は不要です。共有カードは共通画像を標準とし、企画専用画像は任意です。
-- 詳細・共有URL・他のGitHub Pagesへの移設手順は [ogp.md](./ogp.md) を参照。
+- 詳細・共有URL・他のGitHub Pagesへの移設手順は [ogp.md](./docs/ogp.md) を参照。
 
 ## 企画作成ツール（試験版）
 
-- [setup.html](./setup.html)：従来どおり、既存企画のURLを更新。
-- [setup2.html](./setup2.html)：新規企画を作成。企画名・参加者・配信URL・任意のチーム名/色を設定し、`data/events/<ID>.json` と既存企画を保持した `data/events.json` を生成。両方をそれぞれのパスへ手動で配置してください。
-- [creators.md](./creators.md) / [data/creators.json](./data/creators.json)：既存2企画から抽出した31名の共通配信者資料。未確認候補を含む。プレーヤーはこの一覧に依存せず、企画JSON単体で視聴できます。
+- [setup.html](./admin/setup.html)：従来どおり、既存企画のURLを更新。
+- [setup2.html](./admin/setup2.html)：新規企画を作成。企画名・参加者・配信URL・任意のチーム名/色を設定し、`data/events/<ID>.json` と既存企画を保持した `data/events.json` を生成。両方をそれぞれのパスへ手動で配置してください。
+- [creators.md](./docs/creators.md) / [data/creators.json](./data/creators.json)：既存2企画から抽出した31名の共通配信者資料。未確認候補を含む。プレーヤーはこの一覧に依存せず、企画JSON単体で視聴できます。
 - YouTube URLの一括oEmbed取得は、利用者が実行したときのみ行います。候補は確認して個別または一括で追加してください。チャンネルURLの一致のみ登録済み候補に使用し、未確認の候補や名前だけで自動統合しません。Twitch VODの所有者は手動選択。失敗時も手動で登録できます。
 - APIキー・バックエンド・GitHubへの自動書き込みは不要。チーム分け不要の場合は「参加者」1グループのまま。既存の視聴ページや企画JSONは変更しません。ローカルでsetup2.htmlを開く場合、JSON自動読込はブラウザによって制限されるためファイル読み込みを利用してください。視聴ページの利用はHTTP(S)配信環境を推奨（Twitchは公式HTTPS要件に従う）。
 
@@ -31,10 +43,10 @@
 
 開発時・一般公開前に確認する技術資料。公式仕様、MultiViewの方針、実機検証、未実装機能を区別して記録します。
 
-- [youtube.md](./youtube.md) — YouTubeの埋め込み、固定ライブURL・oEmbed・RSS検証、サイズ、自動再生、音量、時間指定、チャット、規約
-- [twitch.md](./twitch.md) — Twitchの埋め込み、parent、サイズ、ライブとVOD、保存期限、時間指定、チャット、規約
-- [github-pages.md](./github-pages.md) — GitHub Pagesの容量・転送量・閲覧制限・負荷対策・運用方針
-- [channel.md](./channel.md) — 大鉄千大会の参加者・チャンネル調査記録
+- [youtube.md](./docs/youtube.md) — YouTubeの埋め込み、固定ライブURL・oEmbed・RSS検証、サイズ、自動再生、音量、時間指定、チャット、規約
+- [twitch.md](./docs/twitch.md) — Twitchの埋め込み、parent、サイズ、ライブとVOD、保存期限、時間指定、チャット、規約
+- [github-pages.md](./docs/github-pages.md) — GitHub Pagesの容量・転送量・閲覧制限・負荷対策・運用方針
+- [channel.md](./docs/channel.md) — 大鉄千大会の参加者・チャンネル調査記録
 
 | 項目 | YouTube | Twitch |
 | --- | --- | --- |
@@ -53,8 +65,8 @@
 
 ## 独立した技術検証（2026年12月8日）
 
-- [oembed-test.html](./oembed-test.html)：個別動画URLのoEmbed取得はGitHub Pages上で成功（HTTP 200）。固定ハンドル・チャンネルのLIVE URLはHTTP 404。詳細は [youtube.md](./youtube.md#oembed-lab-の検証記録2026年12月8日)。
-- [rss-test.html](./rss-test.html)：GitHub Pagesからの直接取得は通信エラー（90ms）、手動XML解析も失敗。ライブIDの掲載有無は判定不能。通常版への採用は見送り。詳細は [youtube.md](./youtube.md#rss-lab-の検証記録2026年12月8日)。
+- [oembed-test.html](./labs/oembed-test.html)：個別動画URLのoEmbed取得はGitHub Pages上で成功（HTTP 200）。固定ハンドル・チャンネルのLIVE URLはHTTP 404。詳細は [youtube.md](./docs/youtube.md#oembed-lab-の検証記録2026年12月8日)。
+- [rss-test.html](./labs/rss-test.html)：GitHub Pagesからの直接取得は通信エラー（90ms）、手動XML解析も失敗。ライブIDの掲載有無は判定不能。通常版への採用は見送り。詳細は [youtube.md](./docs/youtube.md#rss-lab-の検証記録2026年12月8日)。
 - 通常の視聴ページ・JSON・設定ツールは変更なし。無料・静的ファイルだけで利用可能な構成を維持する。
 
 ## v0.7 — 初期音量50%・全視点の時間指定
@@ -95,7 +107,7 @@
 
 ## v0.4 — Live Lab（独立した検証ページ）
 
-通常版の v0.3 のコードと `teams.json` は変更していません。固定ライブURLの検証専用に [live-test.html](./live-test.html) を追加しました。GitHub Pages の `/MultiView/live-test.html` を直接開いてください。既存リポジトリにはこのHTMLだけ追加しても動作します（チャンネル候補をHTMLに内蔵）。
+通常版の v0.3 のコードと `teams.json` は変更していません。固定ライブURLの検証専用に [live-test.html](./labs/live-test.html) を追加しました。GitHub Pages の `/MultiView/live-test.html` を直接開いてください。既存リポジトリにはこのHTMLだけ追加しても動作します（チャンネル候補をHTMLに内蔵）。
 
 - A：動画固有URLから `/embed/VIDEO_ID` を生成する公式方式（比較用）。
 - B：`/embed/live_stream?channel=CHANNEL_ID` の旧来方式。現行の公式仕様では安定動作が保証されていないため、通常版には採用しない。
@@ -103,7 +115,7 @@
 - 大会参加者の候補に加え、Lofi Girl（チャンネルID `UCSJ4gkVC6NrvII8umztf0Ow`）を比較用として登録。配信状態・個別URLが現在も有効かは利用者が確認する。複数のライブがある場合はBの選択先がAと異なる可能性もある。
 - まず別タブでLIVE中であることを確認し、現在の動画URLをAで再生。その後Bを試す。配信終了・Aも再生不可なら判定保留。Cは参考。自動取得・自動再生は行わない。
 - 同時に表示する検証iframeは1つ。切り替え・停止で破棄する。テストページの音量操作はYouTube標準操作を使用する。
-- 当初は実機未確認。後日の検証結果（A成功、B・C失敗）は [youtube.md](./youtube.md) に記録。
+- 当初は実機未確認。後日の検証結果（A成功、B・C失敗）は [youtube.md](./docs/youtube.md) に記録。
 
 ## v0.3 — Audio Preview
 
@@ -113,7 +125,7 @@
 - YouTube公式 IFrame Player API（APIキー不要）を最初の動画追加時に読み込む。`onReady` でミュートし、音量は初期100%。自動再生なし。
 - 各視点のミュート解除・音量調整（0〜100%）・全ミュートに対応。スライダー操作だけではミュート解除しない。複数の音声ONも可能。公式操作で変更した音量・ミュートは約0.5秒間隔で取得する（反映に遅延あり）。
 - 追加・削除・位置交換では既存iframeをDOM上に保持する。拡大中に隠れる視点は一時停止し、iframeと音量設定を保持。全体表示に戻しても自動再開しない。必要に応じて個別に再生ボタンを押す。
-- チャンネル候補一覧は [channel.md](./channel.md)。`data/teams.json` にチャンネルの外部リンクも登録。左メニューの ↗ または各カードの LIVE確認から固定ライブページを開ける。ライブ中かどうかは判定しない。
+- チャンネル候補一覧は [channel.md](./docs/channel.md)。`data/teams.json` にチャンネルの外部リンクも登録。左メニューの ↗ または各カードの LIVE確認から固定ライブページを開ける。ライブ中かどうかは判定しない。
 - 神視点・公式配信は各1枠（配信者・URL未定）。URL未設定の視点もレイアウト確認用に追加可能。
 - プレイヤー接続エラーは操作バーに表示。再試行は視点の削除・再追加。YouTube本体で開くリンクも利用可能。
 - 実際の音量操作、複数再生、拡大前後のプレイヤー状態は公開先で要検証。一般公開前の規約・プライバシー要件も確認する。
@@ -145,38 +157,37 @@ python3 -m http.server 8000
 
 ブラウザで `http://localhost:8000/` を開きます。ES ModulesとJSONの読み込みを使用するため、`index.html` をダブルクリックする `file://` ではなくHTTP経由で開いてください。
 
-## ファイル構成（v0.8）
+## ファイル構成（整理後）
 
 ```text
-multiview/
-├── index.html          # 企画一覧
-├── player.html         # 共通視聴ページのシェル
-├── player-ui.html      # 全企画共通の画面HTML
-├── events/             # 任意の企画別OGPシェル
-├── assets/ogp/         # 共有画像
-├── scripts/            # 任意のOGP生成ツール
-├── setup.html          # URL登録ツール
-├── setup2.html         # 新規企画作成
-├── live-test.html      # YouTube検証ページ
-├── oembed-test.html
-├── rss-test.html
-├── privacy.html
+MultiView/
+├── index.html / player.html / player-ui.html / privacy.html
 ├── README.md
-├── youtube.md          # YouTube技術資料
-├── twitch.md           # Twitch技術資料
-├── github-pages.md     # ホスティング技術資料
-├── ogp.md              # SNS共有仕様
-├── channel.md          # チャンネル調査
-├── creators.md         # 配信者資料
+├── admin/
+│   ├── setup.html
+│   ├── setup2.html
+│   └── collector.html
+├── labs/
+│   ├── live-test.html
+│   ├── oembed-test.html
+│   └── rss-test.html
+├── docs/
+│   ├── channel.md
+│   ├── creators.md
+│   ├── github-pages.md
+│   ├── multiview-services.md
+│   ├── ogp.md
+│   ├── twitch.md
+│   └── youtube.md
+├── assets/ogp/
 ├── css/
+├── data/
+│   └── events/live-check.json  # 検証用企画データも維持
+├── events/          # 既存の共有URLを維持
 ├── js/
-│   ├── seek.js         # 初期音量・時間指定
-│   └── players/        # YouTube / Twitch
-└── data/
-    ├── creators.json
-    ├── events.json
-    ├── events/         # 企画別JSON
-    └── teams.json      # 旧データ（未参照）
+├── scripts/
+├── creators.json    # 旧ルートファイル（保留）
+└── （その他の既存ファイルは維持）
 ```
 
 ## 配信URLの設定
@@ -205,4 +216,4 @@ GitHub Pagesでは変更を公開対象ブランチに反映すると再デプ�
 
 管理者向けの補助ページです。v0.6では `setup.html` から企画を選択し、YouTubeの動画固有URLまたはTwitchのチャンネル・VOD URLを入力します。出力した企画別JSONでリポジトリの `data/events/` にある同名ファイルを置き換えて公開します。一般利用者には入力不要です。形式検証のみで、配信中かどうかは自動判定しません。ページ自体は公開され、認証やGitHub書き込み機能はありません。
 
-Live Labの検証結果と採用方針は [youtube.md](./youtube.md) を参照してください。
+Live Labの検証結果と採用方針は [youtube.md](./docs/youtube.md) を参照してください。

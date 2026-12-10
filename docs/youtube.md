@@ -1,6 +1,6 @@
 # YouTube — 仕様・制限事項・実装メモ
 
-[README に戻る](./README.md) · [Twitch の仕様](./twitch.md)
+[README に戻る](../README.md) · [Twitch の仕様](./twitch.md)
 
 2026年12月7日のREADME調査記録を基に、12月8日に時間指定・チャットの公式資料を追加確認して整理。対象はMultiView v0.7（v0.6以前の検証記録も含む）。公式要件、アプリ独自の設計方針、実機検証結果、未実装の候補を区別する。v0.2の直接URL再生は利用者環境で確認済み。音量管理・一時停止・混在再生は公開先で引き続き検証する。
 
@@ -52,7 +52,7 @@
 
 ## Live Lab の検証記録
 
-2026年12月7日・利用者環境での結果（[live-test.html](./live-test.html)）。
+2026年12月7日・利用者環境での結果（[live-test.html](../labs/live-test.html)）。
 
 | 方式 | 結果 | 採用方針 |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ B・Cの結果は当該テスト条件での結果であり、すべての環境
 
 ## oEmbed Lab の検証記録（2026年12月8日）
 
-[oembed-test.html](./oembed-test.html) を利用者のGitHub Pages環境で実行。YouTube Data APIキー、バックエンド、外部プロキシは使用していない。
+[oembed-test.html](../labs/oembed-test.html) を利用者のGitHub Pages環境で実行。YouTube Data APIキー、バックエンド、外部プロキシは使用していない。
 
 - 実行時刻：2026-12-08T08:44:16.372Z（日本時間17:44:16.372）
 - 実行元：`https://sam-ple.github.io`
@@ -90,7 +90,7 @@ Aの取得内容（利用者提供の実測ログ）：
 
 ## RSS Lab の検証記録（2026年12月8日）
 
-[rss-test.html](./rss-test.html) はチャンネルフィードの直接取得と、確認済み動画IDの掲載有無を別々に調べる独立ページ。Google公式の[プッシュ通知の説明](https://developers.google.com/youtube/data/guides/push_notifications?hl=ja)に登場するチャンネルフィードURLとAtomの要素を参照する。プッシュ通知登録は行わない。
+[rss-test.html](../labs/rss-test.html) はチャンネルフィードの直接取得と、確認済み動画IDの掲載有無を別々に調べる独立ページ。Google公式の[プッシュ通知の説明](https://developers.google.com/youtube/data/guides/push_notifications?hl=ja)に登場するチャンネルフィードURLとAtomの要素を参照する。プッシュ通知登録は行わない。
 
 ```text
 https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID
