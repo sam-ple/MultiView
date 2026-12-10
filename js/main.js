@@ -23,22 +23,17 @@ try {
 const SCREEN_LIMIT=9, $=id=>document.getElementById(id);
 let MAX=0;
 const app=$('app'), stage=$('stage'), tiles=$('tiles'), teamList=$('team-list');
-const state={selected:[],focused:null,chatOpen:false,maximized:false,mainSize:'medium',columns:0,sidebarOpen:!matchMedia('(max-width:540px)').matches,collapsed:new Set(),query:''};
+const state={selected:[],focused:null,chatOpen:false,mainSize:'medium',columns:0,sidebarOpen:!matchMedia('(max-width:540px)').matches,collapsed:new Set(),query:''};
 let teams=[], members=new Map(), memberButtons=new Map(), teamViews=new Map(), tileViews=new Map(), dragId=null;
 const secondaryBreaks=Array.from({length:SCREEN_LIMIT-1},()=>{const node=document.createElement('div');node.className='secondary-break';node.hidden=true;node.setAttribute('aria-hidden','true');tiles.append(node);return node;});
-const paths={plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',chevron:'<path d="m6 9 6 6 6-6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',grip:'<circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/>',left:'<path d="m14 6-6 6 6 6"/>',right:'<path d="m10 6 6 6-6 6"/>',expand:'<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',shrink:'<path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/>',play:'<path d="m9 5 11 7-11 7z"/>'};
+const paths={plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',chevron:'<path d="m6 9 6 6 6-6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',grip:'<circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/>',left:'<path d="m14 6-6 6 6 6"/>',right:'<path d="m10 6 6 6-6 6"/>',play:'<path d="m9 5 11 7-11 7z"/>'};
 paths.volume='<path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>';paths.mute='<path d="M11 5 6 9H3v6h3l5 4zM16 9l6 6m0-6-6 6"/>';
 paths.focus='<rect x="3" y="3" width="18" height="12" rx="2"/><path d="M3 19h5m4 0h4m4 0h1"/>';paths.grid='<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>';paths.external='<path d="M13 5h6v6m0-6-9 9"/><path d="M19 13v6H5V5h6"/>';
 const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
 const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 function iconButton(name,label,callback,cls=''){const b=el('button',`icon-button ${cls}`.trim());b.type='button';b.innerHTML=icon(name);b.title=label;b.setAttribute('aria-label',label);if(callback)b.addEventListener('click',callback);return b;}
 function announce(text){$('status').textContent=text;}
-function setSidebar(open){state.sidebarOpen=open;app.classList.toggle('sidebar-hidden',!open);$('toggle-sidebar').setAttribute('aria-expanded',String(open));$('toggle-sidebar').setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');$('toggle-sidebar').title=open?'参加者メニューを閉じる (M)':'参加者メニューを開く (M)';$('empty-menu').hidden=open&&!state.maximized;requestAnimationFrame(updateLayout);}
-function setMaximized(on){
- state.maximized=on;app.classList.toggle('theater-mode',on);
- const button=$('maximize');button.setAttribute('aria-pressed',String(on));button.title=on?'最大化を解除してメニューを戻す (Esc)':'視聴エリアを最大化（ヘッダー・メニューを非表示）';button.innerHTML=icon(on?'shrink':'expand')+`<span>${on?'最大化解除':'最大化'}</span>`;
- $('empty-menu').hidden=state.sidebarOpen&&!on;requestAnimationFrame(updateLayout);
-}
+function setSidebar(open){state.sidebarOpen=open;app.classList.toggle('sidebar-hidden',!open);$('toggle-sidebar').setAttribute('aria-expanded',String(open));$('toggle-sidebar').setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');$('toggle-sidebar').title=open?'参加者メニューを閉じる (M)':'参加者メニューを開く (M)';$('empty-menu').hidden=open;requestAnimationFrame(updateLayout);}
 function add(id){if(state.selected.includes(id)||state.selected.length>=MAX)return;state.selected.push(id);refresh(`${members.get(id).name}を追加しました`);}
 function remove(id){if(!state.selected.includes(id))return;state.selected=state.selected.filter(x=>x!==id);if(state.focused===id){state.focused=null;state.chatOpen=false;}refresh(`${members.get(id).name}を削除しました`);}
 function toggle(id){state.selected.includes(id)?remove(id):add(id);}
@@ -187,8 +182,7 @@ function updateLayout(){
 function refresh(message){updateSidebar();updateTiles();if(message)announce(message);}
 $('chat-toggle').addEventListener('click',()=>setChat(!state.chatOpen));$('chat-close').addEventListener('click',()=>{setChat(false);$('chat-toggle').focus();});
 $('seek-form').addEventListener('submit',seekAll);$('seek-time').addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
-$('toggle-sidebar').addEventListener('click',()=>setSidebar(!state.sidebarOpen));$('empty-menu').addEventListener('click',()=>{setMaximized(false);setSidebar(true);});$('clear').addEventListener('click',clear);$('mute-all').addEventListener('click',muteAll);$('restore').addEventListener('click',restore);$('search').addEventListener('input',e=>{state.query=e.target.value;updateSidebar();});
-$('maximize').addEventListener('click',()=>setMaximized(!state.maximized));
+$('toggle-sidebar').addEventListener('click',()=>setSidebar(!state.sidebarOpen));$('empty-menu').addEventListener('click',()=>{setSidebar(true);});$('clear').addEventListener('click',clear);$('mute-all').addEventListener('click',muteAll);$('restore').addEventListener('click',restore);$('search').addEventListener('input',e=>{state.query=e.target.value;updateSidebar();});
 // Reuse the empty-state guide; opening help never remounts or pauses players.
 const helpDialog=$('help-dialog'),helpOpen=$('help-open');
 for(const node of document.querySelectorAll('.empty-guide > .guide-grid, .empty-guide > .guide-note'))$('help-body').append(node.cloneNode(true));
@@ -198,15 +192,15 @@ $('help-done').addEventListener('click',()=>helpDialog.close());
 helpDialog.addEventListener('close',()=>helpOpen.focus({preventScroll:true}));
 $('column-count').addEventListener('change',e=>{state.columns=Number(e.target.value);updateLayout();});
 $('main-size').addEventListener('change',e=>{state.mainSize=e.target.value;updateLayout();stage.scrollTop=0;});
-window.addEventListener('keydown',e=>{if(helpDialog.open)return;if(e.key==='Escape'){if(state.maximized)setMaximized(false);else restore();}if(!state.maximized&&e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))setSidebar(!state.sidebarOpen);});
+window.addEventListener('keydown',e=>{if(helpDialog.open)return;if(e.key==='Escape')restore();if(e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))setSidebar(!state.sidebarOpen);});
 new ResizeObserver(updateLayout).observe(stage);setSidebar(state.sidebarOpen);
 try{
  const id=new URLSearchParams(location.search).get('event');
  const events=await loadEvents();
  if(!id||!events.some(e=>e.id===id))throw Error('企画が指定されていないか、存在しません');
  const data=await loadEvent(id);teams=data.teams;const c=eventCounts(data);MAX=Math.min(SCREEN_LIMIT,c.total);
- document.title=`${data.event} | MultiView`;$('event-title').textContent=data.event;$('workspace-title').textContent=data.event;
+ document.title=`${data.event} | MultiView`;$('event-title').textContent=data.event;$('event-title').title=data.event;
  $('participant-count').textContent=participantLabel(c);$('max-count').textContent=MAX;$('empty-max').textContent=`最大${MAX}画面`;
  for(const team of teams)for(const m of team.members)members.set(m.id,{...m,color:team.color,teamName:team.name});
  buildSidebar();refresh();if(!c.total)announce('参加者が登録されていません');
-}catch(error){console.error(error);$('event-title').textContent='企画を読み込めません';$('workspace-title').textContent='企画を読み込めません';teamList.textContent='企画データを読み込めませんでした。企画一覧から選択してください。';const a=el('a','brand-home','企画一覧に戻る');a.href='./index.html';teamList.append(a);announce('企画データの読み込みに失敗しました');}
+}catch(error){console.error(error);$('event-title').textContent='企画を読み込めません';$('event-title').title='企画を読み込めません';teamList.textContent='企画データを読み込めませんでした。企画一覧から選択してください。';const a=el('a','brand-home','企画一覧に戻る');a.href='./index.html';teamList.append(a);announce('企画データの読み込みに失敗しました');}
