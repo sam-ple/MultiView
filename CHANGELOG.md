@@ -300,7 +300,7 @@ MultiView/
 `data/events/<ID>.json` の各メンバーに次の3項目だけを持たせます。空文字は未設定です。
 
 ```json
-{"id":"hinata","name":"日向まる","url":""}
+{"id":"abcd","name":"童画栄三","url":""}
 ```
 
 YouTubeの動画固有URL・TwitchのチャンネルURLまたはVOD URLを `url` に設定します。各企画JSONは配信者データベースに依存しません。管理ツールの詳細は [admin.md](./docs/admin.md)。
