@@ -7,10 +7,10 @@ SNSやメッセージアプリでMultiViewのリンクを共有した際、企�
 ## v0.9.1の共有URL（現行）
 
 - トップ: https://sam-ple.github.io/MultiView/
-- 大鉄千大会: https://sam-ple.github.io/MultiView/player.html?event=daitetsusen-2026-winter
-- じんたっち: https://sam-ple.github.io/MultiView/player.html?event=jintatchi-2026-12-07
+- 大鉄千大会: https://sam-ple.github.io/MultiView/player.html?event=2026-12-16-daitetsusen
+- じんたっち: https://sam-ple.github.io/MultiView/player.html?event=2026-12-07-jintatchi
 
-企画一覧は常に `player.html?event=<ID>` を使用する。共通HTMLには共通OGPを設定し、クエリによる個別カード生成は行わない。新規企画はJSONだけで追加できる。旧 `events/<ID>.html` は廃止。GitHub Pagesの `404.html` が企画一覧を確認し、存在する企画なら新しいURLへのリンクを表示する。自動転送ではなく、旧URLはHTTP 404のまま。SNSの旧カード表示は保証しない。
+企画一覧は常に `player.html?event=<ID>` を使用する。共通HTMLには共通OGPを設定し、クエリによる個別カード生成は行わない。新規企画はJSONだけで追加できる。旧 `events/<ID>.html` は廃止。GitHub Pagesの `404.html` が企画一覧を確認し、存在する企画なら新しいURLへのリンクを表示する。自動転送ではなく、旧URLはHTTP 404のまま。SNSの旧カード表示は保証しない。日付先頭の企画IDに移行した4企画の旧クエリURLは `js/event-ids.js` が新IDに置換する（ページ再読込なし）。旧企画別HTMLも同じ変換表を用いて案内する。
 
 トップページの全企画カードは `assets/ogp/multiview.png` を直接利用する。個別画像へのアクセス・フォールバックは廃止。画像を追加する必要はない。SNSカードとトップページの企画カードは別である。
 

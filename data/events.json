@@ -1,25 +1,25 @@
 {
   "events": [
     {
-      "id": "daitetsusen-2026-winter",
+      "id": "2026-12-16-daitetsusen",
       "title": "大鉄千大会2026冬",
       "subtitle": "2026.12.16（水） 18:15〜",
       "description": "5チームの視点を選んで観戦"
     },
     {
-      "id": "nijiquadra-valorant-2026-12-12",
+      "id": "2026-12-12-nijiquadra-valorant",
       "title": "にじさんじ QUADRA BATTLE VALORANT部門",
       "subtitle": "2026.12.12（土） 14:00〜",
       "description": "4チームのVALORANT大会"
     },
     {
-      "id": "yakipan-fc27-2026-12-10",
+      "id": "2026-12-10-yakipan-fc27",
       "title": "焼きパン教室 FC27編",
       "subtitle": "2026.12.10（木） 20:00〜",
       "description": "FC27を複数視点で観戦（Twitchは配信候補）"
     },
     {
-      "id": "jintatchi-2026-12-07",
+      "id": "2026-12-07-jintatchi",
       "title": "じんたっち",
       "subtitle": "2026.12.07（月）",
       "description": "コラボ配信を複数視点で振り返る"

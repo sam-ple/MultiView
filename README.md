@@ -31,7 +31,7 @@ YouTube・Twitchのライブやアーカイブを、企画ごとにまとめて�
 3. 管理画面で配信者・企画を登録し、配信URLを1人につき1つ設定。出力されたJSONを指定の `data/` 以下に配置します。
 4. GitHub Pagesの Settings → Pages で `Deploy from a branch`、`main / (root)` を選択して公開します。
 
-企画の追加・編集にHTMLやOGP画像の追加は不要です。公開後は `player.html?event=<ID>` で視聴できます。管理画面はGitHubへ直接書き込みません。移設時のOGP設定などは [管理画面の詳細](./docs/admin.md)・[GitHub Pages](./docs/github-pages.md)・[OGP](./docs/ogp.md) を参照してください。
+企画の追加・編集にHTMLやOGP画像の追加は不要です。企画ID・ファイル名は `YYYY-MM-DD-企画名`（半角英小文字・数字・ハイフン）を推奨します。常設の検証企画などは例外です。公開後は `player.html?event=<ID>` で視聴できます。管理画面はGitHubへ直接書き込みません。移設時のOGP設定などは [管理画面の詳細](./docs/admin.md)・[GitHub Pages](./docs/github-pages.md)・[OGP](./docs/ogp.md) を参照してください。
 
 ```text
 MultiView/

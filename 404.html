@@ -50,14 +50,16 @@
     } else if (old) {
       // 旧企画URLは、現在の企画一覧に存在する場合だけ新URLへの案内を表示する。
       // 自動リダイレクトは行わない。データを取得できなくてもトップへ戻れる。
-      fetch(basePath + 'data/events.json', {cache:'no-cache'})
-        .then(response => { if (!response.ok) throw Error('HTTP ' + response.status); return response.json(); })
-        .then(data => {
+      Promise.all([
+        import(basePath + 'js/event-ids.js'),
+        fetch(basePath + 'data/events.json', {cache:'no-cache'}).then(response => { if (!response.ok) throw Error('HTTP ' + response.status); return response.json(); })
+      ]).then(([, data]) => {
           if (!Array.isArray(data.events)) return;
-          const event = data.events.find(item => item && item.id === old[1]);
+          const id = window.multiViewEventId(old[1]);
+          const event = data.events.find(item => item && item.id === id);
           if (!event) return;
           const link = document.getElementById('event-link');
-          link.href = basePath + 'player.html?event=' + encodeURIComponent(old[1]);
+          link.href = basePath + 'player.html?event=' + encodeURIComponent(id);
           link.textContent = typeof event.title === 'string' && event.title ? event.title + ' を開く' : '企画を開く';
           link.hidden = false;
         })
