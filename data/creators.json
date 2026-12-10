@@ -149,7 +149,7 @@
       "name": "ぐちつぼ",
       "youtube1": "https://www.youtube.com/channel/UCXUSu88rDnrMVWoMTakt_7g",
       "youtube2": "",
-      "twitch": "",
+      "twitch": "https://www.twitch.tv/gutitubo",
       "x": "https://x.com/gutituvo"
     },
     {
@@ -211,10 +211,10 @@
     {
       "id": "hyotaro",
       "name": "ひょう太朗",
-      "youtube1": "",
+      "youtube1": "https://www.youtube.com/@hyoutarou086",
       "youtube2": "",
-      "twitch": "",
-      "x": ""
+      "twitch": "https://www.twitch.tv/hyoutarou086",
+      "x": "https://x.com/hyoutarou086"
     },
     {
       "id": "pict",
@@ -227,15 +227,15 @@
     {
       "id": "sharken",
       "name": "シャークん",
-      "youtube1": "",
+      "youtube1": "https://www.youtube.com/@sharken_mnps",
       "youtube2": "",
       "twitch": "https://www.twitch.tv/sharkenwt",
-      "x": ""
+      "x": "https://x.com/sharkenwt"
     },
     {
       "id": "chino",
       "name": "ちーの",
-      "youtube1": "",
+      "youtube1": "https://www.youtube.com/@CinoTmagoPono",
       "youtube2": "",
       "twitch": "https://www.twitch.tv/cinotmagopono",
       "x": ""
@@ -251,26 +251,26 @@
     {
       "id": "piyano",
       "name": "ぴやの",
-      "youtube1": "",
+      "youtube1": "https://www.youtube.com/@piyano_mnps",
       "youtube2": "",
       "twitch": "https://www.twitch.tv/piyano_mnps",
-      "x": ""
+      "x": "https://x.com/piyano_mnps"
     },
     {
       "id": "smile",
       "name": "スマイル",
-      "youtube1": "",
+      "youtube1": "https://www.youtube.com/@smile-desuyo",
       "youtube2": "",
       "twitch": "https://www.twitch.tv/smile_wt",
-      "x": ""
+      "x": "https://x.com/smilewt_"
     },
     {
       "id": "akira",
       "name": "アキラ",
-      "youtube1": "",
+      "youtube1": "https://www.youtube.com/@akira-mnps",
       "youtube2": "",
-      "twitch": "",
-      "x": ""
+      "twitch": "https://www.twitch.tv/akira_mnps",
+      "x": "https://x.com/akira_mnps"
     },
     {
       "id": "lofi-christmas",
@@ -319,6 +319,302 @@
       "youtube2": "",
       "twitch": "https://www.twitch.tv/leekbeats",
       "x": ""
+    },
+    {
+      "id": "yakipan",
+      "name": "焼きパン",
+      "youtube1": "https://www.youtube.com/@varvalian",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/varvalian",
+      "x": "https://x.com/Varvalian"
+    },
+    {
+      "id": "gonkane",
+      "name": "ごんかね",
+      "youtube1": "https://www.youtube.com/@qonkane",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/kanegon1",
+      "x": ""
+    },
+    {
+      "id": "nsome",
+      "name": "んそめ",
+      "youtube1": "https://www.youtube.com/@consome01",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/consome01",
+      "x": ""
+    },
+    {
+      "id": "genpyon",
+      "name": "げんぴょん",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/genzin",
+      "x": ""
+    },
+    {
+      "id": "tarako",
+      "name": "たらこ",
+      "youtube1": "https://www.youtube.com/@tarakotbtb",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/tarakotbtb",
+      "x": ""
+    },
+    {
+      "id": "kyo",
+      "name": "金豚きょー",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/gpbadkyo",
+      "x": "https://x.com/badkyo"
+    },
+    {
+      "id": "shobosuke",
+      "name": "しょぼすけ",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/shobosuke",
+      "x": ""
+    },
+    {
+      "id": "nero",
+      "name": "ねろちゃん",
+      "youtube1": "https://www.youtube.com/@zackdnerrr",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/zackdnerrr",
+      "x": "https://x.com/ZackdNerrr"
+    },
+    {
+      "id": "fuuhaya",
+      "name": "ふうはや",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "midori",
+      "name": "緑色",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/midorokun",
+      "x": ""
+    },
+    {
+      "id": "cola",
+      "name": "最高コーラ",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/moritakacola",
+      "x": ""
+    },
+    {
+      "id": "rada",
+      "name": "らっだぁ",
+      "youtube1": "https://www.youtube.com/@radaooo",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/rader",
+      "x": ""
+    },
+    {
+      "id": "ibrahim",
+      "name": "イブラヒム",
+      "youtube1": "https://www.youtube.com/@ibrahim",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "akari",
+      "name": "獅子堂あかり",
+      "youtube1": "https://www.youtube.com/@shishidoakari",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "daichi",
+      "name": "塚原大地",
+      "youtube1": "https://www.youtube.com/@tsukaharadaichi_y4t4",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "ririmu",
+      "name": "魔界ノりりむ",
+      "youtube1": "https://www.youtube.com/@makainoririmu",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "hibari",
+      "name": "渡会雲雀",
+      "youtube1": "https://www.youtube.com/@wataraihibari",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "clutch-fi",
+      "name": "Clutch_Fi",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "kanae",
+      "name": "叶",
+      "youtube1": "https://www.youtube.com/@kanae",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "rai",
+      "name": "伊波ライ",
+      "youtube1": "https://www.youtube.com/@inamirai",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "sophia",
+      "name": "ソフィア・ヴァレンタイン",
+      "youtube1": "https://www.youtube.com/@sophia_valentine",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "kanato",
+      "name": "風楽奏斗",
+      "youtube1": "https://www.youtube.com/@furakanato",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "rei7",
+      "name": "Rei7",
+      "youtube1": "https://www.youtube.com/@rei7_y4t4",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "pepper",
+      "name": "Pepper",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/ow_pepper",
+      "x": ""
+    },
+    {
+      "id": "kuzuha",
+      "name": "葛葉",
+      "youtube1": "https://www.youtube.com/@kuzuha",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "wen",
+      "name": "赤城ウェン",
+      "youtube1": "https://www.youtube.com/@akagiwen",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "eita",
+      "name": "九里詠太",
+      "youtube1": "https://www.youtube.com/@kurieita_y4t4",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "rou",
+      "name": "小柳ロウ",
+      "youtube1": "https://www.youtube.com/@koyanagirou",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "himawari",
+      "name": "本間ひまわり",
+      "youtube1": "https://www.youtube.com/@honmahimawari",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "tsurugi",
+      "name": "柊ツルギ",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/hiiragitsurugi",
+      "x": "https://x.com/hiiragitsurugi"
+    },
+    {
+      "id": "lauren",
+      "name": "ローレン・イロアス",
+      "youtube1": "https://www.youtube.com/@laureniroas",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "kokoro",
+      "name": "天宮こころ",
+      "youtube1": "https://www.youtube.com/@amamiyakokoro",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "soma",
+      "name": "酒寄颯馬",
+      "youtube1": "https://www.youtube.com/@sakayorisoma",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "ayumu",
+      "name": "千凛あゆむ",
+      "youtube1": "https://www.youtube.com/@senriayumu_y4t4",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "tsubasa",
+      "name": "花籠つばさ",
+      "youtube1": "https://www.youtube.com/@hanakagotsubasa",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "shino",
+      "name": "麻倉シノ",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/shino_asakura5"
+    },
+    {
+      "id": "nijisanji-official",
+      "name": "にじさんじ公式",
+      "youtube1": "https://www.youtube.com/@nijisanji",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/nijisanji_app"
     }
   ]
 }

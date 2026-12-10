@@ -1,0 +1,166 @@
+{
+  "event": "にじさんじ QUADRA BATTLE VALORANT部門",
+  "teams": [
+    {
+      "id": "official",
+      "name": "公式配信",
+      "color": "#aeb9c8",
+      "members": [
+        {
+          "id": "nijisanji-official",
+          "name": "にじさんじ公式",
+          "url": "https://www.youtube.com/watch?v=Vi9FgP8jlfA"
+        }
+      ],
+      "kind": "extra"
+    },
+    {
+      "id": "ibrahim",
+      "name": "TEAM IBRAHIM",
+      "color": "#b39400",
+      "members": [
+        {
+          "id": "ibrahim",
+          "name": "イブラヒム",
+          "url": ""
+        },
+        {
+          "id": "akari",
+          "name": "獅子堂あかり",
+          "url": ""
+        },
+        {
+          "id": "daichi",
+          "name": "塚原大地",
+          "url": ""
+        },
+        {
+          "id": "ririmu",
+          "name": "魔界ノりりむ",
+          "url": ""
+        },
+        {
+          "id": "hibari",
+          "name": "渡会雲雀",
+          "url": ""
+        },
+        {
+          "id": "clutch-fi",
+          "name": "Clutch_Fi（コーチ）",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "kanae",
+      "name": "TEAM KANAE",
+      "color": "#009467",
+      "members": [
+        {
+          "id": "kanae",
+          "name": "叶",
+          "url": ""
+        },
+        {
+          "id": "rai",
+          "name": "伊波ライ",
+          "url": ""
+        },
+        {
+          "id": "sophia",
+          "name": "ソフィア・ヴァレンタイン",
+          "url": ""
+        },
+        {
+          "id": "kanato",
+          "name": "風楽奏斗",
+          "url": ""
+        },
+        {
+          "id": "rei7",
+          "name": "Rei7",
+          "url": ""
+        },
+        {
+          "id": "pepper",
+          "name": "Pepper（コーチ）",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "kuzuha",
+      "name": "TEAM KUZUHA",
+      "color": "#1965ce",
+      "members": [
+        {
+          "id": "kuzuha",
+          "name": "葛葉",
+          "url": ""
+        },
+        {
+          "id": "wen",
+          "name": "赤城ウェン",
+          "url": ""
+        },
+        {
+          "id": "eita",
+          "name": "九里詠太",
+          "url": ""
+        },
+        {
+          "id": "rou",
+          "name": "小柳ロウ",
+          "url": ""
+        },
+        {
+          "id": "himawari",
+          "name": "本間ひまわり",
+          "url": ""
+        },
+        {
+          "id": "tsurugi",
+          "name": "柊ツルギ（コーチ）",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "lauren",
+      "name": "TEAM LAUREN",
+      "color": "#d51b48",
+      "members": [
+        {
+          "id": "lauren",
+          "name": "ローレン・イロアス",
+          "url": ""
+        },
+        {
+          "id": "kokoro",
+          "name": "天宮こころ",
+          "url": ""
+        },
+        {
+          "id": "soma",
+          "name": "酒寄颯馬",
+          "url": ""
+        },
+        {
+          "id": "ayumu",
+          "name": "千凛あゆむ",
+          "url": ""
+        },
+        {
+          "id": "tsubasa",
+          "name": "花籠つばさ",
+          "url": ""
+        },
+        {
+          "id": "shino",
+          "name": "麻倉シノ（コーチ）",
+          "url": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "event": "焼きパン教室 FC27編",
+  "teams": [
+    {
+      "id": "players",
+      "name": "参加者",
+      "color": "#16bfa5",
+      "members": [
+        {
+          "id": "yakipan",
+          "name": "焼きパン",
+          "url": "https://www.twitch.tv/varvalian"
+        },
+        {
+          "id": "gonkane",
+          "name": "ごんかね",
+          "url": "https://www.twitch.tv/kanegon1"
+        },
+        {
+          "id": "gutitubo",
+          "name": "ぐちつぼ",
+          "url": "https://www.twitch.tv/gutitubo"
+        },
+        {
+          "id": "nsome",
+          "name": "んそめ",
+          "url": "https://www.twitch.tv/consome01"
+        },
+        {
+          "id": "genpyon",
+          "name": "げんぴょん",
+          "url": "https://www.twitch.tv/genzin"
+        },
+        {
+          "id": "tarako",
+          "name": "たらこ",
+          "url": "https://www.twitch.tv/tarakotbtb"
+        },
+        {
+          "id": "akira",
+          "name": "Akira",
+          "url": "https://www.twitch.tv/akira_mnps"
+        },
+        {
+          "id": "sharken",
+          "name": "シャークん",
+          "url": "https://www.twitch.tv/sharkenwt"
+        },
+        {
+          "id": "smile",
+          "name": "スマイル",
+          "url": "https://www.twitch.tv/smile_wt"
+        },
+        {
+          "id": "piyano",
+          "name": "ピヤノ",
+          "url": "https://www.twitch.tv/piyano_mnps"
+        },
+        {
+          "id": "utu",
+          "name": "鬱先生",
+          "url": "https://www.twitch.tv/utu_twich"
+        },
+        {
+          "id": "eoheoh",
+          "name": "eoheoh",
+          "url": ""
+        },
+        {
+          "id": "kyo",
+          "name": "金豚きょー",
+          "url": "https://www.twitch.tv/gpbadkyo"
+        },
+        {
+          "id": "shobosuke",
+          "name": "しょぼすけ",
+          "url": "https://www.twitch.tv/shobosuke"
+        },
+        {
+          "id": "chino",
+          "name": "ちーの",
+          "url": "https://www.twitch.tv/cinotmagopono"
+        },
+        {
+          "id": "tonton",
+          "name": "トントン",
+          "url": ""
+        },
+        {
+          "id": "nero",
+          "name": "ねろちゃん",
+          "url": "https://www.twitch.tv/zackdnerrr"
+        },
+        {
+          "id": "hyotaro",
+          "name": "ひょう太朗",
+          "url": "https://www.twitch.tv/hyoutarou086"
+        },
+        {
+          "id": "fuuhaya",
+          "name": "ふうはや",
+          "url": ""
+        },
+        {
+          "id": "midori",
+          "name": "緑色",
+          "url": "https://www.twitch.tv/midorokun"
+        },
+        {
+          "id": "cola",
+          "name": "最高コーラ",
+          "url": "https://www.twitch.tv/moritakacola"
+        },
+        {
+          "id": "rada",
+          "name": "らっだぁ",
+          "url": "https://www.twitch.tv/rader"
+        }
+      ]
+    }
+  ]
+}

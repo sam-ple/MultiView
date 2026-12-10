@@ -1,6 +1,18 @@
 {
   "events": [
     {
+      "id": "nijiquadra-valorant-2026-12-12",
+      "title": "にじさんじ QUADRA BATTLE VALORANT部門",
+      "subtitle": "2026.12.12 14:00",
+      "description": "4チームのVALORANT大会"
+    },
+    {
+      "id": "yakipan-fc27-2026-12-10",
+      "title": "焼きパン教室 FC27編",
+      "subtitle": "2026.12.10 20:00頃",
+      "description": "FC27を複数視点で観戦（Twitchは配信候補）"
+    },
+    {
       "id": "daitetsusen-2026-winter",
       "title": "大鉄千大会2026冬",
       "subtitle": "2026冬",
