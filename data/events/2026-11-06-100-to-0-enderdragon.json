@@ -1,0 +1,37 @@
+{
+  "event": "100→0になったら即死の世界でエンドラ討伐",
+  "teams": [
+    {
+      "id": "participants",
+      "name": "参加者",
+      "color": "#55cbe8",
+      "members": [
+        {
+          "id": "yuukun",
+          "name": "yuukun",
+          "url": "https://www.youtube.com/watch?v=6rPqUyxsB04"
+        },
+        {
+          "id": "gyopi",
+          "name": "ぎょぴすけ",
+          "url": "https://www.youtube.com/live/Sx0lQ_vlKkU"
+        },
+        {
+          "id": "bakufu",
+          "name": "ばくふ",
+          "url": "https://www.youtube.com/watch?v=BGyKtAEwhlc"
+        },
+        {
+          "id": "tomimaru",
+          "name": "富魅丸",
+          "url": "https://www.youtube.com/live/2JOM0aWcwt8"
+        },
+        {
+          "id": "udon",
+          "name": "うどん",
+          "url": "https://www.youtube.com/live/OIN-PeQbpUo"
+        }
+      ]
+    }
+  ]
+}

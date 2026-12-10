@@ -4,7 +4,7 @@ import { calculateLayout, calculateMainLayout } from './layout.js';
 import { createYouTubeFrame, loadPlayerAPI } from './players/youtube.js';
 import { parseSource, platformName } from './players/source.js';
 import { loadTwitchAPI, createTwitchMount, createTwitchPlayer } from './players/twitch.js';
-import { loadEvents, loadEvent, eventCounts, participantLabel } from './events.js';
+import { loadEvent, eventCounts, participantLabel } from './events.js';
 // Mount the shared HTML before looking up any player controls.
 // Resolve relative to this module, not the URL of an individual event page.
 const loading = document.getElementById('player-loading');
@@ -196,8 +196,8 @@ window.addEventListener('keydown',e=>{if(helpDialog.open)return;if(e.key==='Esca
 new ResizeObserver(updateLayout).observe(stage);setSidebar(state.sidebarOpen);
 try{
  const id=new URLSearchParams(location.search).get('event');
- const events=await loadEvents();
- if(!id||!events.some(e=>e.id===id))throw Error('企画が指定されていないか、存在しません');
+ // The catalogue controls discovery only. A valid event JSON can also be shared directly.
+ if(!id)throw Error('企画が指定されていません');
  const data=await loadEvent(id);teams=data.teams;const c=eventCounts(data);MAX=Math.min(SCREEN_LIMIT,c.total);
  document.title=`${data.event} | MultiView`;$('event-title').textContent=data.event;$('event-title').title=data.event;
  $('participant-count').textContent=participantLabel(c);$('max-count').textContent=MAX;$('empty-max').textContent=`最大${MAX}画面`;
