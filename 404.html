@@ -41,7 +41,13 @@
     home.href = basePath;
     const relative = path.slice(basePath.length);
     const old = relative.match(/^events\/([a-z0-9]+(?:-[a-z0-9]+)*)\.html$/);
-    if (old) {
+    const legacyAdmin = /^(?:admin\/)?(?:setup2?|collector)\.html$/.test(relative);
+    if (legacyAdmin) {
+      const link = document.getElementById('event-link');
+      link.href = basePath + 'admin/';
+      link.textContent = '統合管理画面を開く';
+      link.hidden = false;
+    } else if (old) {
       // 旧企画URLは、現在の企画一覧に存在する場合だけ新URLへの案内を表示する。
       // 自動リダイレクトは行わない。データを取得できなくてもトップへ戻れる。
       fetch(basePath + 'data/events.json', {cache:'no-cache'})

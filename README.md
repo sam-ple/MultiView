@@ -1,15 +1,15 @@
 # MultiView
 
-## v0.9 — シンプルなデータ構成と統合管理画面
+## v0.9.1 — 不要ページの廃止・共通OGP・URL収集の改善
 
 MultiView は無料・ログイン不要・非商用の個人開発プロジェクトです。有料化・独自広告・収益化の予定はありません。APIキー・バックエンド・ビルド環境不要。既存サービスの調査と独立開発の経緯は [multiview-services.md](./docs/multiview-services.md) に記録しています。
 
-- 視聴ページ: [企画一覧](./index.html) → `player.html?event=<ID>`。既存の `events/<ID>.html` は過去の共有URLとして維持します。
-- 管理ツール: [MultiView Admin](./admin/index.html) に企画作成・編集・URL収集・配信者管理を統合。旧3ページは互換リダイレクトのみ。
+- 視聴ページ: [企画一覧](./index.html) → `player.html?event=<ID>`。旧 `events/<ID>.html` は廃止し、`404.html` から企画が存在する場合に新URLを案内します（HTTP 404・手動移動）。
+- 管理ツール: [MultiView Admin](./admin/index.html) に企画作成・編集・URL収集・配信者管理を統合。旧3ページは廃止し、`404.html` から統合画面へ案内します。
 - 企画JSONは参加者ごとに `id`・`name`・`url` だけ。チーム名・色・追加配信枠は維持。YouTube/Twitchのライブ・アーカイブ区別は登録しません。
 - 配信者JSONは `id`・`name`・`youtube1`・`youtube2`・`twitch`・`x` の6項目。大元のURLだけ。未確認は空欄。候補情報は [移行記録](./docs/creator-migration.md) を参照してください。
 - Viewerの左メニューは追加（＋）・削除（－）に特化。チーム単位の一括追加・一括削除も可能。左メニューの外部リンクを廃止し、各再生カードの公式サイトへのリンクは維持。
-- トップからは共通の視聴URLで開く。SNS共有は共通OGPが標準。既存の企画カード画像・旧OGPページは維持。
+- トップからは共通の視聴URLで開く。SNS共有は共通OGPが標準。トップの企画カードも共通画像を直接利用。個別OGP画像・HTML・生成スクリプトは廃止。
 - 旧ルート `creators.json`、旧 `data/teams.json` は現行アプリから参照しないため削除。履歴はGitと移行前のバックアップに残ります。
 
 ### 管理ツールの使い方
@@ -17,7 +17,7 @@ MultiView は無料・ログイン不要・非商用の個人開発プロジェ�
 1. HTTP(S)で [admin/index.html](./admin/index.html) を開きます。既存企画を選択、または新規作成します。
 2. 企画情報 → 参加者・チーム → 再生URL → 確認・出力。既存企画はURL登録から開始します。
 3. 配信者管理で新規・編集・削除が可能。企画作成中も追加でき、登録すると企画に追加されます。企画だけの参加者（公式枠等）も追加可能。
-4. YouTube 1 / YouTube 2 / Twitch / X を開いて、実際の配信URLを手動コピーし、1人1つ登録します。配信状態の検出やURL自動取得は行いません。旧一括oEmbed補助は統合画面には含めず、検証ページに残しています。
+4. YouTube 1 / YouTube 2 / Twitch / X を開いて、実際の配信URLを手動コピーし、1人1つ登録します。チャンネルを開く際は旧collectorと同様のポップアップ（最大1000×800、画面に合わせて調整）を要求し、可能な範囲で再利用します。配信状態の検出やURL自動取得は行いません。旧一括oEmbed補助は統合画面には含めず、検証ページに残しています。
 5. JSONをダウンロードして、表示された `data/` 以下のパスに手動配置。新規企画は企画JSONと企画一覧JSON、既存企画のURLだけ更新なら企画JSONのみ。配信者変更時は配信者JSONも保存します。
 6. VS CodeからGit差分を確認してコミット・Push。GitHub Pagesに反映します。
 
@@ -48,8 +48,8 @@ MultiView は無料・ログイン不要・非商用の個人開発プロジェ�
 
 ## 企画作成ツール（v0.6試験版・当時の記録）
 
-- [setup.html](./admin/setup.html)：従来どおり、既存企画のURLを更新。
-- [setup2.html](./admin/setup2.html)：新規企画を作成。企画名・参加者・配信URL・任意のチーム名/色を設定し、`data/events/<ID>.json` と既存企画を保持した `data/events.json` を生成。両方をそれぞれのパスへ手動で配置してください。
+- `setup.html`（廃止済み）：従来どおり、既存企画のURLを更新。
+- `setup2.html`（廃止済み）：新規企画を作成。企画名・参加者・配信URL・任意のチーム名/色を設定し、`data/events/<ID>.json` と既存企画を保持した `data/events.json` を生成。両方をそれぞれのパスへ手動で配置してください。
 - [creators.md](./docs/creators.md) / [data/creators.json](./data/creators.json)：既存2企画から抽出した31名の共通配信者資料。未確認候補を含む。プレーヤーはこの一覧に依存せず、企画JSON単体で視聴できます。
 - YouTube URLの一括oEmbed取得は、利用者が実行したときのみ行います。候補は確認して個別または一括で追加してください。チャンネルURLの一致のみ登録済み候補に使用し、未確認の候補や名前だけで自動統合しません。Twitch VODの所有者は手動選択。失敗時も手動で登録できます。
 - APIキー・バックエンド・GitHubへの自動書き込みは不要。チーム分け不要の場合は「参加者」1グループのまま。既存の視聴ページや企画JSONは変更しません。ローカルでsetup2.htmlを開く場合、JSON自動読込はブラウザによって制限されるためファイル読み込みを利用してください。視聴ページの利用はHTTP(S)配信環境を推奨（Twitchは公式HTTPS要件に従う）。
@@ -156,11 +156,11 @@ MultiView は無料・ログイン不要・非商用の個人開発プロジェ�
 ## 公開方法（GitHub Pages）
 
 1. GitHubで `multiview` という空のリポジトリを作成します。
-2. このフォルダの**中身**（`index.html`、`player.html`、`player-ui.html`、`setup.html`、`live-test.html`、`privacy.html`、`css`、`js`、`data`、各Markdownファイル）をリポジトリ直下にアップロードします。
+2. このフォルダの**中身**（`index.html`、`player.html`、`player-ui.html`、`404.html`、`privacy.html`、`admin`、`labs`、`assets`、`css`、`js`、`data`、`docs`、`README.md`）をリポジトリ直下にアップロードします。
 3. **Settings → Pages → Build and deployment** を開き、Source を **Deploy from a branch**、Branch を **main / (root)** に設定して保存します。
 4. 公開されたURL `https://<GitHubユーザー名>.github.io/MultiView/` を開きます。
 
-HTML/CSS/JavaScriptのみ。ビルド、APIキー、バックエンド、データベースは不要です。
+HTML/CSS/JavaScriptのみ。ビルド、APIキー、バックエンド、データベースは不要です。移設時は `index.html` と `player.html` のOGP・canonical等の絶対URLを変更してください。GitHub Pagesは存在しないパスでルートの `404.html` を表示します。Pythonの簡易HTTPサーバーでは自動表示されません。
 
 ## ローカルで試す
 
@@ -172,26 +172,23 @@ python3 -m http.server 8000
 
 ブラウザで `http://localhost:8000/` を開きます。ES ModulesとJSONの読み込みを使用するため、`index.html` をダブルクリックする `file://` ではなくHTTP経由で開いてください。
 
-## ファイル構成（v0.9）
+## ファイル構成（v0.9.1）
 
 ```text
 MultiView/
-├── index.html / player.html / player-ui.html / privacy.html
+├── index.html / player.html / player-ui.html / privacy.html / 404.html
 ├── README.md
 ├── admin/
-│   ├── index.html / admin.js / admin.css  # 統合管理ツール
-│   └── setup.html / setup2.html / collector.html  # 旧URLリダイレクト
-├── assets/ogp/
+│   └── index.html / admin.js / admin.css  # 統合管理ツール
+├── assets/ogp/multiview.png
 ├── css/
 ├── data/
 │   ├── creators.json
 │   ├── events.json
 │   └── events/  # 大鉄千・じんたっち・live-check
 ├── docs/
-├── events/  # 既存共有URLを維持
 ├── js/
-├── labs/
-└── scripts/  # 共通OGPメタタグの移設補助
+└── labs/
 ```
 
 ## 配信URLの設定

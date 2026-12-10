@@ -181,7 +181,7 @@ $('toggle-sidebar').addEventListener('click',()=>setSidebar(!state.sidebarOpen))
 window.addEventListener('keydown',e=>{if(e.key==='Escape')restore();if(e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))setSidebar(!state.sidebarOpen);});
 new ResizeObserver(updateLayout).observe(stage);setSidebar(state.sidebarOpen);
 try{
- const id=document.body.dataset.eventId || new URLSearchParams(location.search).get('event');
+ const id=new URLSearchParams(location.search).get('event');
  const events=await loadEvents();
  if(!id||!events.some(e=>e.id===id))throw Error('企画が指定されていないか、存在しません');
  const data=await loadEvent(id);teams=data.teams;const c=eventCounts(data);MAX=Math.min(SCREEN_LIMIT,c.total);

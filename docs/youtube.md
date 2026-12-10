@@ -39,7 +39,7 @@
 - 公式埋め込みは `https://www.youtube.com/embed/VIDEO_ID` を使用する。動画固有のURLから動画IDを取り出せば、YouTube Data APIのキーは不要。
 - チャンネル固定の `/live` は視聴ページへの誘導用であり、URL自体に現在の動画IDが含まれない。GitHub Pages上のJavaScriptから別オリジンのページやリダイレクト先を自由に読み取ることはできず、公式の動画ID指定方式にそのまま渡せない。
 - `embed/live_stream?channel=CHANNEL_ID` は現行の公式プレイヤー仕様で安定動作が保証された方式として確認できていないため採用しない。固定URLからのスクレイピングや非公式APIによる取得も行わない。
-- 大会当日の個別ライブURLを `setup.html` で登録し、`data/events/<ID>.json` の `url` を更新する。旧版では `data/teams.json` を使用していた。配信枠が変わった場合は更新が必要。未設定の参加者は再生できないダミー枠として扱う。
+- 大会当日の個別ライブURLを `admin/` で登録し、`data/events/<ID>.json` の `url` を更新する。旧版では `data/teams.json` を使用していた。配信枠が変わった場合は更新が必要。未設定の参加者は再生できないダミー枠として扱う。
 - 配信中・配信終了などの自動判定や検索は実装しない。YouTube Data APIは使用しないが、音量・再生状態などの操作にはAPIキー不要の公式 IFrame Player API を使用する。
 
 ## 埋め込み・操作・公開時の注意

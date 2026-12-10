@@ -118,7 +118,7 @@ MultiView — 企画をまたいで再利用するための配信者資料。
 - [大鉄千大会JSON](../data/events/daitetsusen-2026-winter.json)
 - [じんたっちJSON](../data/events/jintatchi-2026-12-07.json)
 
-## setup2.html と配信者JSON
+## setup2.html と配信者JSON（旧仕様の記録）
 
 - `data/creators.json` は既存企画から抽出した31名。動画URL・チーム・色は含めない。
 - `channelStatus` は資料上の確認状態であり、今回の新規調査ではない。`candidate`（候補）は自動照合に使わない。`unknown` はチャンネル未確認。`unverified` は既存資料由来・再確認なし。`partially-confirmed` は一部のみ確認済み。`user-provided` はユーザー提供。

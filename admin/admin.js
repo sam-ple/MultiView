@@ -49,7 +49,27 @@ function renderMembers(){const out=$('member-list');out.replaceChildren(node('h3
 function visibleMembers(){return allMembers().filter(({m})=>!$('missing-only').checked||!m.url.trim()||!parseSource(m.url));}
 function renderCollector(){const all=allMembers(),visible=visibleMembers();if(!visible.some(({m})=>m.id===active))active=visible[0]?.m.id||'';const out=$('url-people');out.replaceChildren();let last=null;for(const {t,m} of visible){if(last!==t.id){out.append(node('p',t.name,'muted'));last=t.id;}const b=btn(m.name,()=>{active=m.id;renderCollector();persist();},'person');b.setAttribute('aria-pressed',String(active===m.id));const good=!!parseSource(m.url);b.append(node('small',good?'✓ 登録済':m.url?'要確認':'未設定',good?'ok':''));out.append(b);}$('url-count').textContent=`${all.filter(({m})=>parseSource(m.url)).length} / ${all.length} 登録済み`;$('url-editor').hidden=!active;if(!active){out.append(node('p',all.length?'未設定の参加者はいません。':'参加者を追加してください。','muted'));return;}const m=currentMember(),c=creators.find(c=>c.id===m.id);$('url-name').textContent=m.name;$('member-url').value=m.url;$('channel-links').replaceChildren();for(const [k,label] of [['youtube1','YouTube 1'],['youtube2','YouTube 2'],['twitch','Twitch'],['x','X']]){const b=btn(label+' ↗',()=>openChannel(c[k]));b.disabled=!c?.[k];$('channel-links').append(b);}renderURLStatus();}
 function renderURLStatus(){const m=currentMember();if(!m)return;const s=parseSource(m.url);$('url-validation').textContent=s?`${s.platform==='youtube'?'YouTube':'Twitch'}：URL形式 OK（再生可否は未確認）`:m.url?'対応する再生URLではありません。':'未設定（空欄で保存可能）';$('url-validation').className=s?'ok':m.url?'bad':'muted';$('url-count').textContent=`${allMembers().filter(({m})=>parseSource(m.url)).length} / ${allMembers().length} 登録済み`;const all=allMembers(),i=all.findIndex(({m})=>m.id===active);$('next-person').disabled=$('missing-only').checked?!all.some(({m},j)=>j!==i&&!parseSource(m.url)):i>=all.length-1;const b=[...$('url-people').querySelectorAll('button')].find(b=>b.getAttribute('aria-pressed')==='true');if(b){const badge=b.querySelector('small');badge.textContent=s?'✓ 登録済':m.url?'要確認':'未設定';badge.className=s?'ok':'';}}
-function openChannel(url){try{if(!sourceWindow||sourceWindow.closed){sourceWindow=window.open(url,'multiview-source');if(sourceWindow)try{sourceWindow.opener=null;}catch{}}else{try{sourceWindow.location.href=url;sourceWindow.focus();}catch{sourceWindow=window.open(url,'multiview-source');if(sourceWindow)try{sourceWindow.opener=null;}catch{}}}if(!sourceWindow)status('別ウィンドウを開けません。ポップアップの許可を確認してください。',true);}catch{status('外部ページを開けませんでした。',true);}}
+function openChannel(url){
+ // 外部サイトのURLは読まない。クリック時のみ開き、既存のウィンドウ参照を再利用する。
+ try{
+  if(!sourceWindow||sourceWindow.closed){
+   const width=Math.min(1000,Math.max(320,screen.availWidth-40));
+   const height=Math.min(800,Math.max(320,screen.availHeight-60));
+   const left=(screen.availLeft||0)+Math.max(0,screen.availWidth-width-10);
+   const top=(screen.availTop||0)+20;
+   sourceWindow=window.open('about:blank','multiview-source',`popup=yes,width=${width},height=${height},left=${left},top=${top}`);
+   if(!sourceWindow){status('別ウィンドウを開けません。ポップアップを許可して再度クリックしてください。',true);return;}
+   // 外部ページに管理画面の opener を渡さない。
+   try{sourceWindow.opener=null;}catch{}
+  }
+  try{sourceWindow.location.href=url;}catch{
+   // COOP 等によって参照が切れた場合は次のクリックで新しく開けるようにする。
+   sourceWindow=null;status('別ウィンドウを再利用できません。もう一度クリックしてください。',true);return;
+  }
+  try{sourceWindow.focus();}catch{}
+  status('外部ページから再生URLをコピーし、管理画面に貼り付けてください。');
+ }catch{sourceWindow=null;status('外部ページを開けませんでした。ポップアップの許可を確認してください。',true);}
+}
 function updateURL(value){const m=currentMember();if(!m)return;m.url=value;changed();renderURLStatus();}
 function eventOutput(){return {event:draft.data.event.trim(),teams:draft.data.teams.filter(t=>t.members.length).map(t=>({id:t.id,name:t.name.trim(),color:t.color,...(t.kind==='extra'?{kind:'extra'}:{}),members:t.members.map(m=>({id:m.id,name:m.name.trim(),url:m.url.trim()}))}))};}
 function indexOutput(){const events=clone(catalogue),entry={id:draft.id.trim(),title:draft.listTitle.trim()||draft.data.event.trim(),subtitle:draft.subtitle.trim(),description:draft.description.trim()};if(draft.baseId){const i=events.findIndex(e=>e.id===draft.baseId);events[i]={...events[i],...entry};}else events.push(entry);return {events};}
