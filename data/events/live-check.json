@@ -20,6 +20,36 @@
           "id": "lofi-house",
           "name": "Lofi Girl / House",
           "url": "https://www.youtube.com/watch?v=3PFJ9SETS4M"
+        },
+        {
+          "id": "live-shibuya",
+          "name": "渋谷スクランブル",
+          "url": "https://www.youtube.com/live/5B4LmH4JbnY"
+        },
+        {
+          "id": "dozle",
+          "name": "ドズル社",
+          "url": "https://www.youtube.com/live/KbZ8GHhJZcA"
+        },
+        {
+          "id": "live-haneda",
+          "name": "羽田空港",
+          "url": "https://www.youtube.com/live/2PIdi3Xa7TY"
+        },
+        {
+          "id": "live-toba-otter",
+          "name": "鳥羽水族館ラッコ",
+          "url": "https://www.youtube.com/live/YonXVFE9C3g"
+        },
+        {
+          "id": "live-namibia",
+          "name": "ナミビア",
+          "url": "https://www.youtube.com/live/ydYDqZQpim8"
+        },
+        {
+          "id": "live-earthquake",
+          "name": "地震ライブ",
+          "url": "https://www.youtube.com/live/wuw8838SVwY"
         }
       ]
     },
