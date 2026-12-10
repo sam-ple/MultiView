@@ -9,99 +9,61 @@
         {
           "id": "gutitubo",
           "name": "ぐちつぼ",
-          "x": "gutituvo",
-          "url": "https://www.youtube.com/live/6x_xxx2AoP0",
-          "channelUrl": "https://www.youtube.com/channel/UCXUSu88rDnrMVWoMTakt_7g",
-          "channelLiveUrl": "https://www.youtube.com/channel/UCXUSu88rDnrMVWoMTakt_7g/live",
-          "youtubeChannelId": "UCXUSu88rDnrMVWoMTakt_7g"
+          "url": "https://www.youtube.com/live/6x_xxx2AoP0"
         },
         {
           "id": "utu",
           "name": "鬱先生",
-          "x": "utu072",
-          "url": "https://www.youtube.com/live/gNf9CGeB5CI",
-          "channelUrl": "https://www.youtube.com/@maziyaba",
-          "channelLiveUrl": "https://www.youtube.com/@maziyaba/live",
-          "youtubeHandle": "maziyaba",
-          "channelNote": "グループチャンネル候補。個人YouTube未確認。Twitch候補: https://www.twitch.tv/utu_twich"
+          "url": "https://www.youtube.com/live/gNf9CGeB5CI"
         },
         {
           "id": "shoppi",
           "name": "ショッピ",
-          "x": "",
           "url": "https://www.youtube.com/live/eqiFdNpy0Rg"
         },
         {
           "id": "tonton",
           "name": "トントン",
-          "x": "TonTon_mzyb",
-          "url": "https://www.youtube.com/live/8cI1q4s9rxQ",
-          "channelUrl": "https://www.youtube.com/channel/UC5a_yLHIlZDhemXTN1vKraQ",
-          "channelLiveUrl": "https://www.youtube.com/channel/UC5a_yLHIlZDhemXTN1vKraQ/live",
-          "youtubeChannelId": "UC5a_yLHIlZDhemXTN1vKraQ",
-          "channelNote": "Twitchも利用"
+          "url": "https://www.youtube.com/live/8cI1q4s9rxQ"
         },
         {
           "id": "hyotaro",
           "name": "ひょう太朗",
-          "x": "",
           "url": "https://www.youtube.com/live/8UT0OMSiQjQ"
         },
         {
           "id": "pict",
           "name": "ぴくと",
-          "x": "",
           "url": "https://www.youtube.com/live/eYx3w0E6wq0"
         },
         {
           "id": "sharken",
           "name": "シャークん",
-          "x": "",
-          "url": "https://www.twitch.tv/videos/2951908927",
-          "channelUrl": "https://www.twitch.tv/sharkenwt",
-          "channelLiveUrl": "https://www.twitch.tv/sharkenwt",
-          "twitchChannel": "sharkenwt"
+          "url": "https://www.twitch.tv/videos/2951908927"
         },
         {
           "id": "chino",
           "name": "ちーの",
-          "x": "",
-          "url": "https://www.twitch.tv/videos/2951909025",
-          "channelUrl": "https://www.twitch.tv/cinotmagopono",
-          "channelLiveUrl": "https://www.twitch.tv/cinotmagopono",
-          "twitchChannel": "cinotmagopono"
+          "url": "https://www.twitch.tv/videos/2951909025"
         },
         {
           "id": "zom",
           "name": "ゾム",
-          "x": "",
-          "url": "https://www.twitch.tv/videos/2951908889",
-          "channelUrl": "https://www.twitch.tv/zozomuzomu",
-          "channelLiveUrl": "https://www.twitch.tv/zozomuzomu",
-          "twitchChannel": "zozomuzomu"
+          "url": "https://www.twitch.tv/videos/2951908889"
         },
         {
           "id": "piyano",
           "name": "ぴやの",
-          "x": "",
-          "url": "https://www.twitch.tv/videos/2951908821",
-          "channelUrl": "https://www.twitch.tv/piyano_mnps",
-          "channelLiveUrl": "https://www.twitch.tv/piyano_mnps",
-          "twitchChannel": "piyano_mnps"
+          "url": "https://www.twitch.tv/videos/2951908821"
         },
         {
           "id": "smile",
           "name": "スマイル",
-          "x": "",
-          "url": "https://www.twitch.tv/videos/2951908820",
-          "channelUrl": "https://www.twitch.tv/smile_wt",
-          "channelLiveUrl": "https://www.twitch.tv/smile_wt",
-          "twitchChannel": "smile_wt"
+          "url": "https://www.twitch.tv/videos/2951908820"
         },
         {
           "id": "akira",
           "name": "アキラ",
-          "x": "",
           "url": "https://www.twitch.tv/videos/2951908691"
         }
       ]

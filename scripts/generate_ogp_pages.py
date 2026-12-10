@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Optional maintainer tool: generate lightweight OGP shells from player.html.
-The actual player UI lives in player-ui.html; UI changes need no regeneration.
+"""Optional maintainer tool: update common OGP metadata.
+The actual player UI lives in player-ui.html; existing event shells are left unchanged.
 Normal viewing and JSON-only events do not require Python.
 """
 import argparse
 import html
-import json
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -43,19 +42,5 @@ def main():
     home.write_text(inject(home.read_text(),tags(base,'MultiView | 複数視点で楽しむ',generic,image,'')),encoding='utf-8')
     shell=inject(player.read_text(),tags(base,'MultiView | 複数視点の視聴ページ',generic,image))
     player.write_text(shell,encoding='utf-8')
-    catalogue=json.loads((ROOT/'data/events.json').read_text())
-    for event in catalogue['events']:
-        if event.get('sharePage') is not True: continue
-        eid=event['id']; assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',eid)
-        title=event['title']+' | MultiView'; desc=(event.get('description') or '複数視点で観戦')+'。YouTube・Twitchのライブやアーカイブを楽しめる非公式視聴ページ。'
-        event_image=f'assets/ogp/{eid}.png'
-        if not (ROOT/event_image).is_file(): event_image=image
-        path=f'events/{eid}.html'
-        out=inject(shell,tags(base,title,desc,event_image,path))
-        out=out.replace('<head>','<head>\n  <base href="../">',1)
-        out=re.sub(r'<title>.*?</title>',lambda _:f'<title>{html.escape(title)}</title>',out,count=1,flags=re.S)
-        out=out.replace('<body>',f'<body data-event-id="{eid}">',1)
-        (ROOT/'events').mkdir(exist_ok=True)
-        (ROOT/path).write_text(out,encoding='utf-8')
-        print(path)
+    print('Updated common OGP metadata; existing event pages are unchanged.')
 if __name__=='__main__': main()

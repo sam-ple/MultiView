@@ -4,22 +4,19 @@
       "id": "daitetsusen-2026-winter",
       "title": "大鉄千大会2026冬",
       "subtitle": "2026冬",
-      "description": "5チームの視点を選んで観戦",
-      "sharePage": true
+      "description": "5チームの視点を選んで観戦"
     },
     {
       "id": "jintatchi-2026-12-07",
       "title": "じんたっち",
       "subtitle": "2026.12.07",
-      "description": "コラボ配信を複数視点で振り返る",
-      "sharePage": true
+      "description": "コラボ配信を複数視点で振り返る"
     },
     {
       "id": "live-check",
       "title": "LIVE CHECK",
       "subtitle": "検証用",
-      "description": "YouTube・Twitchの常時配信候補で動作確認",
-      "sharePage": false
+      "description": "YouTube・Twitchの常時配信候補で動作確認"
     }
   ]
 }

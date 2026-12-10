@@ -1,5 +1,7 @@
 # Twitch — 仕様・制限事項・実装メモ
 
+> v0.9: 現行の管理ツールは [admin/index.html](../admin/index.html)。旧 setup / collector、旧 `data/teams.json`、旧チャンネル項目への言及は過去の仕様・検証記録です。現行のデータ構成は [admin.md](./admin.md) を参照してください。
+
 [README に戻る](../README.md) · [YouTube の仕様](./youtube.md)
 
 2026年12月8日のREADME調査記録を整理（v0.6）。以下ではTwitch公式の要件と、MultiViewの実装・運用方針を区別します。公式埋め込みを使用していても、個々の配信の再生や規約適合が保証されるわけではありません。

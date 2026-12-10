@@ -1,5 +1,7 @@
 # YouTube — 仕様・制限事項・実装メモ
 
+> v0.9: 現行の管理ツールは [admin/index.html](../admin/index.html)。旧 setup / collector、旧 `data/teams.json`、旧チャンネル項目への言及は過去の仕様・検証記録です。現行のデータ構成は [admin.md](./admin.md) を参照してください。
+
 [README に戻る](../README.md) · [Twitch の仕様](./twitch.md)
 
 2026年12月7日のREADME調査記録を基に、12月8日に時間指定・チャットの公式資料を追加確認して整理。対象はMultiView v0.7（v0.6以前の検証記録も含む）。公式要件、アプリ独自の設計方針、実機検証結果、未実装の候補を区別する。v0.2の直接URL再生は利用者環境で確認済み。音量管理・一時停止・混在再生は公開先で引き続き検証する。

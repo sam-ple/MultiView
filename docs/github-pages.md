@@ -1,5 +1,7 @@
 # GitHub Pages — 仕様・制限事項・運用メモ
 
+> v0.9: 現行の管理ツールは [admin/index.html](../admin/index.html)。旧 setup / collector、旧 `data/teams.json`、旧チャンネル項目への言及は過去の仕様・検証記録です。現行のデータ構成は [admin.md](./admin.md) を参照してください。
+
 [README に戻る](../README.md) · [YouTube の仕様](./youtube.md) · [Twitch の仕様](./twitch.md)
 
 確認日：2026-12-08。対象：MultiView v0.6（YouTube / Twitch 混在対応）。GitHub公式の制限、現行コードの確認結果、概算、今後の運用方針を区別して記録する。実際のアクセス集中試験・転送量計測は未実施。公式条件は変更される可能性があるため、公開規模や用途を変える前に末尾の資料を再確認する。

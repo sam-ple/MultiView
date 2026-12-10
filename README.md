@@ -1,16 +1,31 @@
 # MultiView
 
-<!-- folder-layout-v1 -->
-## 現在のファイル配置
+## v0.9 — シンプルなデータ構成と統合管理画面
 
-公開視聴URL・JSON形式・GitHub Pages の main / (root) 設定は変更しません。
+MultiView は無料・ログイン不要・非商用の個人開発プロジェクトです。有料化・独自広告・収益化の予定はありません。APIキー・バックエンド・ビルド環境不要。既存サービスの調査と独立開発の経緯は [multiview-services.md](./docs/multiview-services.md) に記録しています。
 
-- 管理ツール: [setup.html](./admin/setup.html) / [setup2.html](./admin/setup2.html) / [collector.html](./admin/collector.html)
-- 技術検証: [live-test.html](./labs/live-test.html) / [oembed-test.html](./labs/oembed-test.html) / [rss-test.html](./labs/rss-test.html)
-- 技術資料: [channel.md](./docs/channel.md) / [creators.md](./docs/creators.md) / [github-pages.md](./docs/github-pages.md) / [multiview-services.md](./docs/multiview-services.md) / [ogp.md](./docs/ogp.md) / [twitch.md](./docs/twitch.md) / [youtube.md](./docs/youtube.md)
+- 視聴ページ: [企画一覧](./index.html) → `player.html?event=<ID>`。既存の `events/<ID>.html` は過去の共有URLとして維持します。
+- 管理ツール: [MultiView Admin](./admin/index.html) に企画作成・編集・URL収集・配信者管理を統合。旧3ページは互換リダイレクトのみ。
+- 企画JSONは参加者ごとに `id`・`name`・`url` だけ。チーム名・色・追加配信枠は維持。YouTube/Twitchのライブ・アーカイブ区別は登録しません。
+- 配信者JSONは `id`・`name`・`youtube1`・`youtube2`・`twitch`・`x` の6項目。大元のURLだけ。未確認は空欄。候補情報は [移行記録](./docs/creator-migration.md) を参照してください。
+- Viewerの左メニューは追加（＋）・削除（－）に特化。チーム単位の一括追加・一括削除も可能。左メニューの外部リンクを廃止し、各再生カードの公式サイトへのリンクは維持。
+- トップからは共通の視聴URLで開く。SNS共有は共通OGPが標準。既存の企画カード画像・旧OGPページは維持。
+- 旧ルート `creators.json`、旧 `data/teams.json` は現行アプリから参照しないため削除。履歴はGitと移行前のバックアップに残ります。
 
-以下の旧バージョン記録にあるルート直下の管理・検証ページ名は、当時の配置です。現在は上記リンクを使用してください。
+### 管理ツールの使い方
 
+1. HTTP(S)で [admin/index.html](./admin/index.html) を開きます。既存企画を選択、または新規作成します。
+2. 企画情報 → 参加者・チーム → 再生URL → 確認・出力。既存企画はURL登録から開始します。
+3. 配信者管理で新規・編集・削除が可能。企画作成中も追加でき、登録すると企画に追加されます。企画だけの参加者（公式枠等）も追加可能。
+4. YouTube 1 / YouTube 2 / Twitch / X を開いて、実際の配信URLを手動コピーし、1人1つ登録します。配信状態の検出やURL自動取得は行いません。旧一括oEmbed補助は統合画面には含めず、検証ページに残しています。
+5. JSONをダウンロードして、表示された `data/` 以下のパスに手動配置。新規企画は企画JSONと企画一覧JSON、既存企画のURLだけ更新なら企画JSONのみ。配信者変更時は配信者JSONも保存します。
+6. VS CodeからGit差分を確認してコミット・Push。GitHub Pagesに反映します。
+
+下書きは同じブラウザ・同じオリジンのlocalStorageに保存します。公開元データが変更された場合は古い下書きの自動復元を行わないことがあります。JSONを出力してから別企画に切り替えてください。ブラウザの設定によって途中保存、クリップボード、別ウィンドウ再利用は制限されることがあります。管理画面にはGitHubへの書き込み機能はありません。
+
+詳細な仕様・検証状況は [admin.md](./docs/admin.md)。技術検証は [Live Lab](./labs/live-test.html) / [oEmbed Lab](./labs/oembed-test.html) / [RSS Lab](./labs/rss-test.html)。
+
+以下のバージョン記録は当時の仕様を保存したものです。旧パスや旧JSON項目は現行仕様ではありません。
 
 ## v0.8 — メイン視点・公式チャット・UI改善
 
@@ -24,14 +39,14 @@
 - 既存JSON・OGP専用ページ・旧共有URLは変更なし。APIキー、バックエンド不要。
 - 実機確認：ライブ中のチャット閲覧・投稿、視点切替時の再生維持、スマホ表示は公開先で要確認。環境のChromium管理ポリシーによりブラウザ遷移がブロックされたため、今回は構文・単体検証のみ。
 
-## SNS共有（v0.7 OGP対応）
+## SNS共有（v0.7 OGP対応・当時の記録）
 
 - トップ・大鉄千・じんたっちの共有カードを追加。企画一覧からは専用HTMLがある企画の個別URLを開きます。旧 `player.html?event=<ID>` も視聴可能です。
 - 画像・メタタグは静的ファイルで提供。新しい企画は従来どおりJSONだけで追加できます。企画別カードは任意で追加できます。
 - 視聴画面のHTMLは `player-ui.html` に一元化。すべての企画で共通のJS/CSSを使い、UI変更時の企画別HTML再生成は不要です。共有カードは共通画像を標準とし、企画専用画像は任意です。
 - 詳細・共有URL・他のGitHub Pagesへの移設手順は [ogp.md](./docs/ogp.md) を参照。
 
-## 企画作成ツール（試験版）
+## 企画作成ツール（v0.6試験版・当時の記録）
 
 - [setup.html](./admin/setup.html)：従来どおり、既存企画のURLを更新。
 - [setup2.html](./admin/setup2.html)：新規企画を作成。企画名・参加者・配信URL・任意のチーム名/色を設定し、`data/events/<ID>.json` と既存企画を保持した `data/events.json` を生成。両方をそれぞれのパスへ手動で配置してください。
@@ -157,48 +172,37 @@ python3 -m http.server 8000
 
 ブラウザで `http://localhost:8000/` を開きます。ES ModulesとJSONの読み込みを使用するため、`index.html` をダブルクリックする `file://` ではなくHTTP経由で開いてください。
 
-## ファイル構成（整理後）
+## ファイル構成（v0.9）
 
 ```text
 MultiView/
 ├── index.html / player.html / player-ui.html / privacy.html
 ├── README.md
 ├── admin/
-│   ├── setup.html
-│   ├── setup2.html
-│   └── collector.html
-├── labs/
-│   ├── live-test.html
-│   ├── oembed-test.html
-│   └── rss-test.html
-├── docs/
-│   ├── channel.md
-│   ├── creators.md
-│   ├── github-pages.md
-│   ├── multiview-services.md
-│   ├── ogp.md
-│   ├── twitch.md
-│   └── youtube.md
+│   ├── index.html / admin.js / admin.css  # 統合管理ツール
+│   └── setup.html / setup2.html / collector.html  # 旧URLリダイレクト
 ├── assets/ogp/
 ├── css/
 ├── data/
-│   └── events/live-check.json  # 検証用企画データも維持
-├── events/          # 既存の共有URLを維持
+│   ├── creators.json
+│   ├── events.json
+│   └── events/  # 大鉄千・じんたっち・live-check
+├── docs/
+├── events/  # 既存共有URLを維持
 ├── js/
-├── scripts/
-├── creators.json    # 旧ルートファイル（保留）
-└── （その他の既存ファイルは維持）
+├── labs/
+└── scripts/  # 共通OGPメタタグの移設補助
 ```
 
 ## 配信URLの設定
 
-現在は `data/events/<ID>.json` の各メンバーの `url` に配信URLを設定します。旧版の `data/teams.json` は新しいページから参照しません。配信枠が未定なら空文字 `""` のままにします。神視点・公式配信も同じ形式です。`channelUrl` / `channelLiveUrl` は外部リンク専用で、`url` とは独立して管理します。
+`data/events/<ID>.json` の各メンバーに次の3項目だけを持たせます。空文字は未設定です。
 
 ```json
-{"id":"hinata","name":"日向まる","x":"Hinataa8_","url":"https://www.youtube.com/watch?v=zBl7413ZHMI"}
+{"id":"hinata","name":"日向まる","url":""}
 ```
 
-GitHub Pagesでは変更を公開対象ブランチに反映すると再デプロイされます。テスト用URLは大会当日のURLに差し替えてください。
+YouTubeの動画固有URL・TwitchのチャンネルURLまたはVOD URLを `url` に設定します。各企画JSONは配信者データベースに依存しません。管理ツールの詳細は [admin.md](./docs/admin.md)。
 
 ## 過去バージョンの開発予定（当時の記録）
 
@@ -212,7 +216,7 @@ GitHub Pagesでは変更を公開対象ブランチに反映すると再デプ�
 本プロジェクトは個人による非公式ファンメイドツールです。大会主催者、参加者、YouTube、Twitch、MiLuNeとは提携していません。参加者情報は敬称略・順不同です。
 
 
-## 配信URL登録ツール（setup.html）
+## 配信URL登録ツール（v0.6 setup.html・当時の記録）
 
 管理者向けの補助ページです。v0.6では `setup.html` から企画を選択し、YouTubeの動画固有URLまたはTwitchのチャンネル・VOD URLを入力します。出力した企画別JSONでリポジトリの `data/events/` にある同名ファイルを置き換えて公開します。一般利用者には入力不要です。形式検証のみで、配信中かどうかは自動判定しません。ページ自体は公開され、認証やGitHub書き込み機能はありません。
 
