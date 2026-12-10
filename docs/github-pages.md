@@ -133,7 +133,9 @@ GitHub Pages ── HTML / CSS / JavaScript / JSON ──→ 利用者のブラ�
 [plans]: https://docs.github.com/en/get-started/learning-about-github/githubs-plans
 
 
-## 10. アクセス解析・広告等に関する調査（2026-12-09）
+## 10. アクセス解析・広告等に関する調査（2026-12-09、当時の記録）
+
+> 2026-12-10更新：v0.9.2で需要把握・UI改善目的の任意GA4解析を実装。現行仕様は [analytics.md](./analytics.md) を参照。以下は導入前の調査記録で、広告・有料化・収益化の予定は引き続きありません。
 
 > **調査目的のみ。MultiViewの有料化・広告掲載・収益化を計画するものではない。**
 >
