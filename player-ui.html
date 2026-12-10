@@ -11,32 +11,33 @@
       <div class="sidebar-heading"><div class="eyebrow">PARTICIPANTS</div><h1>参加者 <span id="participant-count">–</span></h1><p>＋で追加・－で削除</p><p class="privacy-notice">URL設定済みの視点を追加すると、YouTubeまたはTwitchに接続します。再生は手動・初期ミュートです。メイン視点では対応するチャットも自動表示します。 <a href="./privacy.html" target="_blank" rel="noopener">プライバシー</a></p></div>
       <div class="search-wrap"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="配信者・チームを検索" aria-label="配信者・チームを検索" autocomplete="off"></div>
       <div id="team-list" class="team-list"></div>
-      <div class="sidebar-footer"><span class="status-dot"></span> MultiView <span>v0.9.4</span></div>
+      <div class="sidebar-footer"><span class="status-dot"></span> MultiView <span>v0.9.5</span></div>
     </aside>
     <main class="workspace" aria-label="視聴エリア">
       <div class="toolbar">
         <div class="workspace-label"><span class="eyebrow">VIEWPORT</span><h2 id="workspace-title">視聴エリア</h2></div>
         <div class="toolbar-actions">
+          <button id="help-open" type="button" class="action-button help-button" aria-haspopup="dialog" aria-controls="help-dialog" title="MultiViewの使い方を表示"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01"/></svg><span>使い方</span></button>
           <form id="seek-form" class="seek-form" novalidate>
             <label for="seek-time" class="seek-label">再生時間</label>
             <input id="seek-time" type="text" value="" placeholder="1:30:00" maxlength="10" inputmode="text" autocomplete="off" spellcheck="false" aria-label="再生時間（時:分:秒）" title="時:分:秒。各動画を一度再生してから操作してください" disabled>
             <button id="seek-all" type="submit" class="action-button seek-button" title="選択中の全動画を指定した経過時間へ移動" disabled>全視点移動</button>
           </form>
-          <button id="chat-toggle" type="button" class="action-button" aria-controls="chat-panel" aria-expanded="false" hidden>チャット</button>
-          <label class="layout-control">列数 <select id="column-count" aria-label="列数"><option value="0">自動</option><option value="2">2列</option><option value="3">3列</option><option value="4">4列</option></select></label>
-          <label class="layout-control" id="main-size-control" hidden>メイン <select id="main-size" aria-label="メイン視点の大きさ"><option value="small">小</option><option value="medium" selected>中</option><option value="large">大</option></select></label>
+          <button id="chat-toggle" type="button" class="action-button" aria-controls="chat-panel" aria-expanded="false" title="メイン視点のチャットを開閉" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M9 10h6m-6 4h4"/></svg><span>チャット</span></button>
+          <label class="layout-control">列数 <select id="column-count" title="表示列数を変更（画面幅に応じて調整）" aria-label="列数"><option value="0">自動</option><option value="2">2列</option><option value="3">3列</option><option value="4">4列</option></select></label>
+          <label class="layout-control" id="main-size-control" hidden>メイン <select id="main-size" title="メイン視点を小・中・大に変更" aria-label="メイン視点の大きさ"><option value="small">小</option><option value="medium" selected>中</option><option value="large">大</option></select></label>
           <span id="layout-label" class="layout-label">自動レイアウト</span>
           <button id="maximize" type="button" class="action-button" aria-pressed="false" title="ヘッダー・参加者メニューの表示を切り替える"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>最大化</span></button>
-          <button id="restore" type="button" class="action-button" hidden>全体表示</button>
-          <button id="mute-all" class="action-button" disabled><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9l6 6m0-6-6 6"/></svg><span>全ミュート</span></button>
-          <button id="clear" class="action-button" disabled><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/></svg><span>全削除</span></button>
+          <button id="restore" type="button" class="action-button" title="均等な複数視点表示に戻す" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>全体表示</button>
+          <button id="mute-all" class="action-button" title="すべての視点をミュート" disabled><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9l6 6m0-6-6 6"/></svg><span>全ミュート</span></button>
+          <button id="clear" class="action-button" title="選択した視点をすべて削除" disabled><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/></svg><span>全削除</span></button>
         </div>
       </div>
       <div id="stage" class="stage">
-        <div id="empty" class="empty"><div class="empty-symbol"><i></i><i></i><i></i><i></i></div><h2>視点を選んで観戦</h2><p>左のメニューから実況者を追加すると、<br>ここに視聴画面が並びます。</p><button id="empty-menu" class="action-button" hidden>参加者を表示</button><span class="empty-note"><span id="empty-max">最大9画面</span> · 視点を追加・メイン表示</span></div>
+        <div id="empty" class="empty"><div class="empty-symbol"><i></i><i></i><i></i><i></i></div><h2>視点を選んで観戦</h2><p>参加者一覧から視点を追加すると、<br>ここに視聴画面が並びます。</p><button id="empty-menu" class="action-button" hidden>参加者を表示</button><span class="empty-note" id="empty-max">最大9画面</span><section class="empty-guide" aria-labelledby="empty-guide-title"><h3 id="empty-guide-title">かんたん使い方</h3><div class="guide-grid"><div class="guide-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><div><strong>視点の追加・削除</strong><p>参加者やチームの＋・－で視点を選びます。動画は再生ボタンで開始します。</p></div></div><div class="guide-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M3 19h5m4 0h4m4 0h1"/></svg><div><strong>メイン視点</strong><p>動画上部のこのボタンで1視点を拡大。「全体表示」で均等表示に戻ります。</p></div></div><div class="guide-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M9 10h6m-6 4h4"/></svg><div><strong>チャット</strong><p>対応するメイン視点で自動表示。チャットボタンで開閉できます。投稿にはログイン等が必要です。</p></div></div><div class="guide-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="11" height="11" rx="1"/><path d="M10 6V3h11v11h-3M14 10l7-7"/></svg><div><strong>メインの大きさ</strong><p>メインの小・中・大を選択。ほかの視点は下に残り、必要に応じてスクロールできます。</p></div></div><div class="guide-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><div><strong>最大化</strong><p>ヘッダーと参加者メニューを隠します。均等表示でも使え、最大化解除で戻ります。</p></div></div><div class="guide-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16"/></svg><div><strong>列数</strong><p>自動・2・3・4列を選択。画面幅やプレーヤーの最低サイズに応じて調整します。</p></div></div><div class="guide-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><div><strong>音量調整</strong><p>初期ミュート。各動画の音量・ミュートを調整し、全ミュートも使えます。</p></div></div><div class="guide-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>一括時間移動</strong><p>動画を一度再生し、1:30:00 などを入力して全視点移動。対応動画の経過時間を揃えます。</p></div></div></div><p class="guide-note">チャットは主にライブ配信向けです。YouTubeのモバイルWebやTwitchのVODでは埋め込みチャットに制限があります。一括時間移動は配信開始時刻の差を補正する機能ではありません。</p></section></div>
         <div id="tiles" class="tiles" hidden>
           <aside id="chat-panel" class="chat-panel" aria-label="メイン視点のチャット" hidden>
-            <div class="chat-header"><strong id="chat-title">チャット</strong><button type="button" class="icon-button" id="chat-close" aria-label="チャットを閉じる">×</button></div>
+            <div class="chat-header"><strong id="chat-title">チャット</strong><button type="button" class="icon-button" id="chat-close" aria-label="チャットを閉じる" title="チャットを閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
             <div id="chat-content" class="chat-content"></div>
             <div class="chat-footer"><a id="chat-external" target="_blank" rel="noopener noreferrer">公式ページで開く ↗</a></div>
           </aside>
@@ -46,3 +47,5 @@
       <footer class="workspace-footer"><span id="status" role="status" aria-live="polite">参加者を選択してください</span><span class="footer-hint">ヘッダーへドラッグで交換 · Esc で最大化解除／全体表示</span></footer>
     </main>
   </div>
+
+<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"><div class="help-heading"><h2 id="help-title">MultiViewの使い方</h2><button id="help-close" type="button" class="icon-button" aria-label="使い方を閉じる" title="閉じる" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="help-body" id="help-body"></div><div class="help-footer"><button id="help-done" type="button" class="action-button">閉じる</button></div></dialog>

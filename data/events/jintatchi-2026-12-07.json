@@ -7,9 +7,44 @@
       "color": "#55cbe8",
       "members": [
         {
+          "id": "sharken",
+          "name": "シャークん",
+          "url": "https://www.twitch.tv/videos/2951908927"
+        },
+        {
+          "id": "smile",
+          "name": "スマイル",
+          "url": "https://www.twitch.tv/videos/2951908820"
+        },
+        {
+          "id": "akira",
+          "name": "アキラ",
+          "url": "https://www.twitch.tv/videos/2951908691"
+        },
+        {
+          "id": "piyano",
+          "name": "ぴやの",
+          "url": "https://www.twitch.tv/videos/2951908821"
+        },
+        {
+          "id": "chino",
+          "name": "ちーの",
+          "url": "https://www.twitch.tv/videos/2951909025"
+        },
+        {
+          "id": "hyotaro",
+          "name": "ひょう太朗",
+          "url": "https://www.youtube.com/live/8UT0OMSiQjQ"
+        },
+        {
           "id": "gutitubo",
           "name": "ぐちつぼ",
           "url": "https://www.youtube.com/live/6x_xxx2AoP0"
+        },
+        {
+          "id": "pict",
+          "name": "ぴくと",
+          "url": "https://www.youtube.com/live/eYx3w0E6wq0"
         },
         {
           "id": "utu",
@@ -22,49 +57,14 @@
           "url": "https://www.youtube.com/live/eqiFdNpy0Rg"
         },
         {
-          "id": "tonton",
-          "name": "トントン",
-          "url": "https://www.youtube.com/live/8cI1q4s9rxQ"
-        },
-        {
-          "id": "hyotaro",
-          "name": "ひょう太朗",
-          "url": "https://www.youtube.com/live/8UT0OMSiQjQ"
-        },
-        {
-          "id": "pict",
-          "name": "ぴくと",
-          "url": "https://www.youtube.com/live/eYx3w0E6wq0"
-        },
-        {
-          "id": "sharken",
-          "name": "シャークん",
-          "url": "https://www.twitch.tv/videos/2951908927"
-        },
-        {
-          "id": "chino",
-          "name": "ちーの",
-          "url": "https://www.twitch.tv/videos/2951909025"
-        },
-        {
           "id": "zom",
           "name": "ゾム",
           "url": "https://www.twitch.tv/videos/2951908889"
         },
         {
-          "id": "piyano",
-          "name": "ぴやの",
-          "url": "https://www.twitch.tv/videos/2951908821"
-        },
-        {
-          "id": "smile",
-          "name": "スマイル",
-          "url": "https://www.twitch.tv/videos/2951908820"
-        },
-        {
-          "id": "akira",
-          "name": "アキラ",
-          "url": "https://www.twitch.tv/videos/2951908691"
+          "id": "tonton",
+          "name": "トントン",
+          "url": "https://www.youtube.com/live/8cI1q4s9rxQ"
         }
       ]
     }

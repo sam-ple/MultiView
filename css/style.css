@@ -78,3 +78,19 @@
 .home-main{max-width:1320px}
 @media(min-width:960px){.event-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.layout-control select{min-height:34px;font-size:13px}}
+
+
+/* v0.9.5: discoverable controls and optional, accessible guide. */
+.home-features{display:flex;flex-wrap:wrap;gap:7px 14px;margin:16px 0 8px;padding:0;list-style:none}
+.home-features li{display:inline-flex;align-items:center;gap:6px;color:#c1cce0;font-size:12px;white-space:nowrap}
+.home-features svg{width:17px;height:17px;color:#a7baff}.home-intro .home-feature-note{font-size:12px;color:#a3adbd;margin-top:10px}
+.empty{width:min(100%,800px);padding:18px 12px;gap:8px;flex-shrink:0}.empty-symbol{margin-bottom:2px}.empty-note{margin-top:0;color:#a3adbd}
+.empty-guide{width:100%;text-align:left;margin-top:12px}.empty-guide h3{font-size:14px;color:#e7eaf0;margin:0 0 10px}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px}
+.guide-item{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid #303947;border-radius:7px;background:#181e28;min-width:0}
+.guide-item>svg{width:21px;height:21px;color:#a7baff;margin-top:1px}.guide-item strong{display:block;font-size:13px;color:#e7eaf0;margin-bottom:3px}.guide-item p,.empty .guide-item p{font-size:12px;line-height:1.55;color:#b6c0d1;margin:0}
+.guide-note,.empty .guide-note{font-size:11px;line-height:1.6;color:#a3adbd;margin:10px 0 0}
+.help-button{border-color:#596a89;color:#dce5ff}.help-dialog{width:min(730px,calc(100% - 24px));max-height:calc(100% - 32px);padding:0;color:#e7eaf0;background:#151920;border:1px solid #475366;border-radius:12px;box-shadow:0 12px 50px #000a;overflow:auto}
+.help-dialog::backdrop{background:#080a10b8}.help-heading,.help-footer{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#151920}.help-heading{position:sticky;top:0;z-index:1;border-bottom:1px solid var(--line)}.help-heading h2{font-size:18px;margin:0;flex:1}.help-body{padding:14px 16px}.help-footer{justify-content:flex-end;border-top:1px solid var(--line);position:sticky;bottom:0}.help-footer button{min-height:36px;padding-inline:20px}
+.tile-controls .youtube-link svg{width:15px;height:15px}.tile-controls button[aria-pressed=true]{color:#c6d4ff;background:#354563}
+@media(max-width:540px){.home-features{gap:8px 12px}.empty{padding:14px 8px}.guide-item{padding:9px}.help-heading,.help-body,.help-footer{padding:10px 12px}}
