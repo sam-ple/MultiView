@@ -1,6 +1,6 @@
 import { chatTarget } from './players/chat.js';
 import { INITIAL_VOLUME, parseTime, formatTime, seekView } from './seek.js';
-import { calculateLayout } from './layout.js';
+import { calculateLayout, calculateMainLayout } from './layout.js';
 import { createYouTubeFrame, loadPlayerAPI } from './players/youtube.js';
 import { parseSource, platformName } from './players/source.js';
 import { loadTwitchAPI, createTwitchMount, createTwitchPlayer } from './players/twitch.js';
@@ -23,15 +23,21 @@ try {
 const SCREEN_LIMIT=9, $=id=>document.getElementById(id);
 let MAX=0;
 const app=$('app'), stage=$('stage'), tiles=$('tiles'), teamList=$('team-list');
-const state={selected:[],focused:null,chatOpen:false,sidebarOpen:!matchMedia('(max-width:540px)').matches,collapsed:new Set(),query:''};
+const state={selected:[],focused:null,chatOpen:false,maximized:false,mainSize:'medium',columns:0,sidebarOpen:!matchMedia('(max-width:540px)').matches,collapsed:new Set(),query:''};
 let teams=[], members=new Map(), memberButtons=new Map(), teamViews=new Map(), tileViews=new Map(), dragId=null;
+const secondaryBreaks=Array.from({length:SCREEN_LIMIT-1},()=>{const node=document.createElement('div');node.className='secondary-break';node.hidden=true;node.setAttribute('aria-hidden','true');tiles.append(node);return node;});
 const paths={plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',chevron:'<path d="m6 9 6 6 6-6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',grip:'<circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/>',left:'<path d="m14 6-6 6 6 6"/>',right:'<path d="m10 6 6 6-6 6"/>',expand:'<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',shrink:'<path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/>',play:'<path d="m9 5 11 7-11 7z"/>'};
 paths.volume='<path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>';paths.mute='<path d="M11 5 6 9H3v6h3l5 4zM16 9l6 6m0-6-6 6"/>';
 const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
 const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 function iconButton(name,label,callback,cls=''){const b=el('button',`icon-button ${cls}`.trim());b.type='button';b.innerHTML=icon(name);b.title=label;b.setAttribute('aria-label',label);if(callback)b.addEventListener('click',callback);return b;}
 function announce(text){$('status').textContent=text;}
-function setSidebar(open){state.sidebarOpen=open;app.classList.toggle('sidebar-hidden',!open);$('toggle-sidebar').setAttribute('aria-expanded',String(open));$('toggle-sidebar').setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');$('empty-menu').hidden=open;requestAnimationFrame(updateLayout);}
+function setSidebar(open){state.sidebarOpen=open;app.classList.toggle('sidebar-hidden',!open);$('toggle-sidebar').setAttribute('aria-expanded',String(open));$('toggle-sidebar').setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');$('empty-menu').hidden=open&&!state.maximized;requestAnimationFrame(updateLayout);}
+function setMaximized(on){
+ state.maximized=on;app.classList.toggle('theater-mode',on);
+ const button=$('maximize');button.setAttribute('aria-pressed',String(on));button.innerHTML=icon(on?'shrink':'expand')+`<span>${on?'最大化解除':'最大化'}</span>`;
+ $('empty-menu').hidden=state.sidebarOpen&&!on;requestAnimationFrame(updateLayout);
+}
 function add(id){if(state.selected.includes(id)||state.selected.length>=MAX)return;state.selected.push(id);refresh(`${members.get(id).name}を追加しました`);}
 function remove(id){if(!state.selected.includes(id))return;state.selected=state.selected.filter(x=>x!==id);if(state.focused===id){state.focused=null;state.chatOpen=false;}refresh(`${members.get(id).name}を削除しました`);}
 function toggle(id){state.selected.includes(id)?remove(id):add(id);}
@@ -151,34 +157,40 @@ function updateChat(){
 function setChat(open){state.chatOpen=open;updateChat();updateLayout();}
 function updateTiles(){
  for(const [id,view] of tileViews)if(!state.selected.includes(id)){dispose(view);tileViews.delete(id);}
- state.selected.forEach((id,i)=>{const v=tileViews.get(id)||makeTile(id),focused=state.focused===id;syncPlayer(v);v.tile.classList.toggle('main-tile',focused);v.tile.style.setProperty('--order',focused?0:i+3);v.index.textContent=String(i+1).padStart(2,'0');v.prev.disabled=i===0;v.next.disabled=i===state.selected.length-1;v.handle.disabled=state.selected.length<2;v.handle.draggable=!v.handle.disabled;v.zoom.innerHTML=icon(focused?'shrink':'expand');v.zoom.title=focused?'全体表示':`${members.get(id).name}をメイン視点にする`;v.zoom.setAttribute('aria-label',v.zoom.title);v.zoom.setAttribute('aria-pressed',String(focused));});
- $('empty').hidden=state.selected.length>0;tiles.hidden=state.selected.length===0;$('count').textContent=state.selected.length;$('clear').disabled=!state.selected.length;$('mute-all').disabled=!state.selected.some(id=>parseSource(members.get(id).url));$('restore').hidden=!state.focused;$('seek-all').disabled=!state.selected.some(id=>parseSource(members.get(id).url));$('seek-time').disabled=$('seek-all').disabled;
- app.classList.toggle('focus-mode',!!state.focused);tiles.classList.toggle('focused-layout',!!state.focused);$('focus-break').hidden=!state.focused||state.selected.length<2;updateChat();updateLayout();
+ state.selected.forEach((id,i)=>{const v=tileViews.get(id)||makeTile(id),focused=state.focused===id;syncPlayer(v);v.tile.classList.toggle('main-tile',focused);v.tile.style.setProperty('--order',focused?0:i*2+3);v.index.textContent=String(i+1).padStart(2,'0');v.prev.disabled=i===0;v.next.disabled=i===state.selected.length-1;v.handle.disabled=state.selected.length<2;v.handle.draggable=!v.handle.disabled;v.zoom.innerHTML=icon(focused?'shrink':'expand');v.zoom.title=focused?'全体表示':`${members.get(id).name}をメイン視点にする`;v.zoom.setAttribute('aria-label',v.zoom.title);v.zoom.setAttribute('aria-pressed',String(focused));});
+ $('empty').hidden=state.selected.length>0;tiles.hidden=state.selected.length===0;$('count').textContent=state.selected.length;$('clear').disabled=!state.selected.length;$('mute-all').disabled=!state.selected.some(id=>parseSource(members.get(id).url));$('restore').hidden=!state.focused;$('main-size-control').hidden=!state.focused;$('seek-all').disabled=!state.selected.some(id=>parseSource(members.get(id).url));$('seek-time').disabled=$('seek-all').disabled;
+ tiles.classList.toggle('focused-layout',!!state.focused);$('focus-break').hidden=!state.focused||state.selected.length<2;updateChat();updateLayout();
 }
 function updateLayout(){
- const count=state.selected.length;if(!count){$('layout-label').textContent='自動レイアウト';stage.style.alignItems='center';stage.style.justifyContent='center';return;}
+ const count=state.selected.length;
+ for(const node of secondaryBreaks)node.hidden=true;
+ if(!count){$('layout-label').textContent='自動レイアウト';stage.style.alignItems='center';stage.style.justifyContent='center';return;}
  const s=getComputedStyle(stage),w=Math.max(1,stage.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)),h=Math.max(1,stage.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom)),header=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tile-head'))+parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--audio-head'))+2;
  const twitch=state.selected.some(id=>parseSource(members.get(id).url)?.platform==='twitch');
- // Compact 4:3 or taller viewport on narrow screens; never shrink provider controls below the official minima.
- const min=twitch?(w<536?402:536):(w<358?202:358);const available=Math.max(w,min);
- const layout=calculateLayout(state.focused?Math.max(1,count-1):count,available,state.focused?Math.max(300,h*.48):h,10,header,min);
- tiles.style.setProperty('--tile-width',`${layout.tileWidth}px`);
+ const min=twitch?(w<536?402:536):(w<358?202:358),minVideoHeight=twitch?300:200,available=Math.max(w,min);
  if(state.focused){
-  const showChat=state.chatOpen,sideBySide=showChat&&available>=min+310;
-  const mainWidth=Math.floor(Math.min(sideBySide?available-310:available,Math.max(min,(h-header-2)*16/9)));
-  tiles.style.setProperty('--grid-width',`${available}px`);tiles.style.setProperty('--main-width',`${mainWidth}px`);tiles.style.setProperty('--chat-width',`${sideBySide?300:available}px`);tiles.style.setProperty('--chat-height',`${sideBySide?Math.max(360,Math.max((mainWidth-2)*9/16,twitch?300:200)+header):380}px`);
-  stage.style.alignItems='flex-start';stage.style.justifyContent='flex-start';$('layout-label').textContent='メイン視点';
+  const layout=calculateMainLayout({count,width:available,height:h,header,minTile:min,minVideoHeight,chat:state.chatOpen,size:state.mainSize,columns:state.columns});
+  tiles.style.setProperty('--tile-width',`${layout.others.tileWidth}px`);
+  tiles.style.setProperty('--grid-width',`${layout.available}px`);tiles.style.setProperty('--main-width',`${layout.mainWidth}px`);tiles.style.setProperty('--chat-width',`${layout.chatWidth}px`);tiles.style.setProperty('--chat-height',`${layout.chatHeight}px`);
+  const otherIds=state.selected.filter(id=>id!==state.focused);
+  // CSS order + zero-height breaks enforce the chosen columns without moving iframe nodes.
+  for(let i=layout.others.columns;i<otherIds.length;i+=layout.others.columns){const node=secondaryBreaks[i-1];node.hidden=false;node.style.order=String(state.selected.indexOf(otherIds[i-1])*2+4);}
+  stage.style.alignItems='flex-start';stage.style.justifyContent='flex-start';$('layout-label').textContent=otherIds.length?`他視点 ${layout.others.columns}列`:'メイン視点';
  }else{
-  tiles.style.setProperty('--grid-width',`${layout.gridWidth}px`);
-  const overflow=Math.ceil(count/layout.columns)*(Math.max((layout.tileWidth-2)*9/16,twitch?300:200)+header)+(Math.ceil(count/layout.columns)-1)*10>h;
-  stage.style.alignItems=overflow?'flex-start':'center';stage.style.justifyContent=layout.gridWidth>w?'flex-start':'center';$('layout-label').textContent=`${layout.columns}列 × ${Math.ceil(count/layout.columns)}行`;
+  const layout=calculateLayout(count,available,h,10,header,min,state.columns);
+  tiles.style.setProperty('--tile-width',`${layout.tileWidth}px`);tiles.style.setProperty('--grid-width',`${layout.gridWidth}px`);
+  const rows=Math.ceil(count/layout.columns),overflow=rows*(Math.max((layout.tileWidth-2)*9/16,minVideoHeight)+header)+(rows-1)*10>h;
+  stage.style.alignItems=overflow?'flex-start':'center';stage.style.justifyContent=layout.gridWidth>w?'flex-start':'center';$('layout-label').textContent=`${layout.columns}列 × ${rows}行`;
  }
 }
 function refresh(message){updateSidebar();updateTiles();if(message)announce(message);}
 $('chat-toggle').addEventListener('click',()=>setChat(!state.chatOpen));$('chat-close').addEventListener('click',()=>{setChat(false);$('chat-toggle').focus();});
 $('seek-form').addEventListener('submit',seekAll);$('seek-time').addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
-$('toggle-sidebar').addEventListener('click',()=>setSidebar(!state.sidebarOpen));$('empty-menu').addEventListener('click',()=>setSidebar(true));$('clear').addEventListener('click',clear);$('mute-all').addEventListener('click',muteAll);$('restore').addEventListener('click',restore);$('search').addEventListener('input',e=>{state.query=e.target.value;updateSidebar();});
-window.addEventListener('keydown',e=>{if(e.key==='Escape')restore();if(!state.focused&&e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))setSidebar(!state.sidebarOpen);});
+$('toggle-sidebar').addEventListener('click',()=>setSidebar(!state.sidebarOpen));$('empty-menu').addEventListener('click',()=>{setMaximized(false);setSidebar(true);});$('clear').addEventListener('click',clear);$('mute-all').addEventListener('click',muteAll);$('restore').addEventListener('click',restore);$('search').addEventListener('input',e=>{state.query=e.target.value;updateSidebar();});
+$('maximize').addEventListener('click',()=>setMaximized(!state.maximized));
+$('column-count').addEventListener('change',e=>{state.columns=Number(e.target.value);updateLayout();});
+$('main-size').addEventListener('change',e=>{state.mainSize=e.target.value;updateLayout();stage.scrollTop=0;});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(state.maximized)setMaximized(false);else restore();}if(!state.maximized&&e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))setSidebar(!state.sidebarOpen);});
 new ResizeObserver(updateLayout).observe(stage);setSidebar(state.sidebarOpen);
 try{
  const id=new URLSearchParams(location.search).get('event');

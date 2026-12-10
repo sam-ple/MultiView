@@ -56,15 +56,25 @@
 .event-card p{margin:4px 0 7px;line-height:1.5}
 .event-card .event-arrow{position:static;margin-right:16px;flex-shrink:0;align-self:center}
 .event-meta{padding-right:0}
-.app.focus-mode,.app.focus-mode.sidebar-hidden{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
-.app.focus-mode .topbar,.app.focus-mode .sidebar{display:none}
-.app.focus-mode .workspace{grid-column:1;grid-row:1}
-.app.focus-mode .workspace-label,.app.focus-mode .layout-label,.app.focus-mode .footer-hint{display:none}
-.app.focus-mode .toolbar{min-height:0;padding:5px 10px;justify-content:flex-end}
-.app.focus-mode .toolbar-actions{width:100%;justify-content:flex-end;gap:5px}
-.app.focus-mode .workspace-footer{min-height:0;padding:3px 10px}
-.app.focus-mode .stage{padding:6px}
+.app.theater-mode,.app.theater-mode.sidebar-hidden{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.app.theater-mode .topbar,.app.theater-mode .sidebar{display:none}
+.app.theater-mode .workspace{grid-column:1;grid-row:1}
+.app.theater-mode .workspace-label,.app.theater-mode .footer-hint{display:none}
+.app.theater-mode .toolbar{min-height:0;padding:5px 10px;justify-content:flex-end}
+.app.theater-mode .toolbar-actions{width:100%;justify-content:flex-end;gap:5px}
+.app.theater-mode .workspace-footer{min-height:0;padding:3px 10px}
+.app.theater-mode .stage{padding:6px}
 /* Prevent the parent dark color scheme from imposing a mismatched iframe canvas.
    The provider URL asks for dark mode; the provider still owns its inner colors. */
 .chat-frame{color-scheme:normal}
-@media(max-width:540px){.event-card-body{padding:13px 10px 13px 14px}.event-card h3{font-size:16px}.event-card .event-arrow{margin-right:12px}.app.focus-mode .toolbar-actions{justify-content:flex-start}}
+@media(max-width:540px){.event-card-body{padding:13px 10px 13px 14px}.event-card h3{font-size:16px}.event-card .event-arrow{margin-right:12px}.app.theater-mode .toolbar-actions{justify-content:flex-start}}
+
+/* v0.9.4: independent maximize, main size and column controls. */
+.layout-control{display:inline-flex;align-items:center;gap:5px;color:#a3adbd;font-size:11px;white-space:nowrap}
+.layout-control select{font:inherit;color:#e7eaf0;background:#222936;border:1px solid #363f4e;border-radius:6px;padding:6px 5px;min-height:30px;cursor:pointer}
+.layout-control select:focus-visible{outline:2px solid #8aa8ff;outline-offset:2px}
+#maximize[aria-pressed=true]{background:#354563;border-color:#8196ca}
+.secondary-break{flex:0 0 100%;height:0;margin-top:-10px}
+.home-main{max-width:1320px}
+@media(min-width:960px){.event-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.layout-control select{min-height:34px;font-size:13px}}
