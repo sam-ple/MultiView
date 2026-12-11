@@ -1,5 +1,6 @@
 import { chatTarget, isMobileDevice, chatEnabled, canShowChat } from './players/chat.js';
-import { INITIAL_VOLUME, parseTime, formatTime, seekView } from './seek.js';
+import { INITIAL_VOLUME, parseTime, formatTime } from './seek.js';
+import { AutoSync, AUTO_SYNC_INTERVAL, autoSyncAvailable } from './auto-sync.js';
 import { calculateLayout, calculateMainLayout } from './layout.js';
 import { createYouTubeFrame, loadPlayerAPI } from './players/youtube.js';
 import { parseSource, platformName } from './players/source.js';
@@ -93,15 +94,25 @@ function renderAudio(v){
  if(v.ready)v.audioStatus.textContent=v.muted?'ミュート':v.volume===0?'音量0':'音声ON';
 }
 function toggleMute(v){if(!v.ready)return;v.muted=!v.muted;v.pendingUntil=Date.now()+800;v.muted?v.player.mute():v.player.unMute();renderAudio(v);}
+const autoSync=new AutoSync(({view,seconds,requested,skipped})=>{
+ announce(`自動同期：${view.name} → ${formatTime(seconds)} ／ 移動指示 ${requested}件${skipped?` ／ 対象外 ${skipped}件`:''}`);
+});
+function setAutoSync(enabled){
+ const on=autoSyncAvailable(currentStatus)&&enabled;
+ autoSync.setEnabled(on,tileViews.values());
+ const button=$('auto-sync');button.hidden=!autoSyncAvailable(currentStatus);
+ button.setAttribute('aria-pressed',String(on));button.textContent=`自動同期 ${on?'ON':'OFF'}`;
+}
 function seekAll(event){
  event.preventDefault();
  const input=$('seek-time'), seconds=parseTime(input.value);
  if(seconds===null){input.setAttribute('aria-invalid','true');announce('時間は 1:30:00 の形式で入力してください');input.focus();return;}
  input.removeAttribute('aria-invalid');input.value=formatTime(seconds);
+ autoSync.reset(tileViews.values());
  let requested=0;const skipped=new Map();
  for(const v of tileViews.values()){
   
-  const result=seekView(v,seconds);
+  const result=autoSync.request(v,seconds,performance.now());
   if(result==='requested')requested++;
   else skipped.set(result,(skipped.get(result)||0)+1);
  }
@@ -121,7 +132,7 @@ async function syncPlayer(v){
    const Twitch=await loadTwitchAPI();if(v.disposed)return;
    v.frame=createTwitchMount();v.screen.append(v.frame);v.screen.classList.add('has-player');
    v.readyTimer=setTimeout(()=>playerError(v,'接続タイムアウト'),20000);
-   v.player=createTwitchPlayer(Twitch,v.frame,v.source,{ready:player=>{if(v.disposed)return;clearTimeout(v.readyTimer);v.player=player;v.ready=true;v.muted=true;player.mute();player.setVolume(v.volume);v.pendingUntil=Date.now()+800;renderAudio(v);},state:(playing)=>{if(v.disposed)return;syncAudio(v);}});
+   v.player=createTwitchPlayer(Twitch,v.frame,v.source,{ready:player=>{if(v.disposed)return;clearTimeout(v.readyTimer);v.player=player;v.ready=true;v.muted=true;player.mute();player.setVolume(v.volume);v.pendingUntil=Date.now()+800;renderAudio(v);},state:(playing)=>{if(v.disposed)return;syncAudio(v);},seek:()=>{if(!v.disposed&&!document.hidden)autoSync.nativeSeek(v,performance.now());}});
    return;
   }
   const YT=await loadPlayerAPI();if(v.disposed)return;
@@ -136,7 +147,11 @@ async function syncPlayer(v){
  finally{v.loading=false;}
 }
 // Poll only metadata of already-created players, including native volume controls.
-setInterval(()=>{for(const v of tileViews.values())syncAudio(v);},500);
+setInterval(()=>{
+ for(const v of tileViews.values())syncAudio(v);
+ if(!document.hidden)autoSync.tick(tileViews.values(),performance.now());
+},AUTO_SYNC_INTERVAL);
+document.addEventListener('visibilitychange',()=>autoSync.reset(tileViews.values()));
 // Only one chat iframe, opened on focus and removed when closed.
 let chatKey=null;
 function updateChat(){
@@ -183,6 +198,7 @@ function updateLayout(){
 }
 function refresh(message){updateSidebar();updateTiles();if(message)announce(message);}
 $('chat-toggle').addEventListener('click',()=>setChat(!state.chatOpen));$('chat-close').addEventListener('click',()=>{setChat(false);$('chat-toggle').focus();});
+$('auto-sync').addEventListener('click',()=>{setAutoSync(!autoSync.enabled);announce(`自動同期 ${autoSync.enabled?'ON':'OFF'}`);});
 $('seek-form').addEventListener('submit',seekAll);$('seek-time').addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
 $('toggle-sidebar').addEventListener('click',()=>setSidebar(!state.sidebarOpen));$('empty-menu').addEventListener('click',()=>{setSidebar(true);});$('clear').addEventListener('click',clear);$('mute-all').addEventListener('click',muteAll);$('restore').addEventListener('click',restore);$('search').addEventListener('input',e=>{state.query=e.target.value;updateSidebar();});
 // Reuse the empty-state guide; opening help never remounts or pauses players.
@@ -201,6 +217,8 @@ try{
  // The catalogue controls discovery only. A valid event JSON can also be shared directly.
  if(!id)throw Error('企画が指定されていません');
  const data=await loadEvent(id);currentStatus=data.status||'';
+ setAutoSync(true);
+ for(const node of document.querySelectorAll('.auto-sync-guide'))node.hidden=!autoSyncAvailable(currentStatus);
  for(const node of document.querySelectorAll('.chat-guide'))node.hidden=!chatEnabled(currentStatus,mobile);
  teams=data.teams;const c=eventCounts(data);MAX=Math.min(SCREEN_LIMIT,c.total);
  document.title=`${data.event} | MultiView`;$('event-title').textContent=data.event;$('event-title').title=data.event;const badge=$('event-status');badge.textContent=eventStatus(data.status);badge.dataset.status=data.status||'';badge.hidden=!badge.textContent;

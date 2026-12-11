@@ -121,3 +121,6 @@
 }
 
 .event-status{display:inline-block;width:max-content;flex-shrink:0;font-size:10px;line-height:1.4;padding:2px 6px;border:1px solid currentColor;border-radius:4px;color:#aeb8c8;white-space:nowrap}.event-status[data-status="upcoming"]{color:#a8baff}.event-status[data-status="live"]{color:#ff9292}.event-card .event-status{margin-bottom:5px}
+
+/* Archive seek toggle: explicit text and pressed state, no color-only cue. */
+.auto-sync-button[aria-pressed=true]{background:#294938;border-color:#518767;color:#d2f3df}.auto-sync-button[aria-pressed=false]{background:#222936;border-color:#363f4e;color:#aab3c2}

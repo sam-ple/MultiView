@@ -19,9 +19,10 @@ export function createTwitchPlayer(Twitch,mount,source,callbacks){
  if(!location.hostname)throw Error('HTTPS hosting is required');
  const options={width:'100%',height:'100%',parent:[location.hostname],autoplay:false,muted:true};
  if(source.kind==='vod')options.video=`v${source.id}`;else options.channel=source.id;
- const player=new Twitch.Player(mount.id,options);let disposed=false;
- const adapter={mute:()=>player.setMuted(true),unMute:()=>player.setMuted(false),setVolume:v=>player.setVolume(Math.max(0,Math.min(100,v))/100),getVolume:()=>Math.round(player.getVolume()*100),isMuted:()=>player.getMuted(),pauseVideo:()=>player.pause(),getDuration:()=>source.kind==='vod'?player.getDuration():0,seekTo:seconds=>{if(source.kind!=='vod')throw Error('Live seek unavailable');const paused=player.isPaused();player.seek(seconds);if(paused)player.pause();},destroy:()=>{disposed=true;try{player.pause();}catch{}mount.remove();}};
+ const player=new Twitch.Player(mount.id,options);let disposed=false,started=false;
+ const adapter={mute:()=>player.setMuted(true),unMute:()=>player.setMuted(false),setVolume:v=>player.setVolume(Math.max(0,Math.min(100,v))/100),getVolume:()=>Math.round(player.getVolume()*100),isMuted:()=>player.getMuted(),pauseVideo:()=>player.pause(),getDuration:()=>source.kind==='vod'?player.getDuration():0,getCurrentTime:()=>player.getCurrentTime(),getPlayerState:()=>!started?-1:player.isPaused()?2:1,seekTo:seconds=>{if(source.kind!=='vod')throw Error('Live seek unavailable');const paused=player.isPaused();player.seek(seconds);if(paused)player.pause();},destroy:()=>{disposed=true;try{player.pause();}catch{}mount.remove();}};
  player.addEventListener(Twitch.Player.READY,()=>{if(!disposed)callbacks.ready(adapter);});
- for(const event of [Twitch.Player.PLAY,Twitch.Player.PLAYING,Twitch.Player.PAUSE,Twitch.Player.ENDED])if(event)player.addEventListener(event,()=>{if(!disposed)callbacks.state(event===Twitch.Player.PLAY||event===Twitch.Player.PLAYING);});
+ for(const event of [Twitch.Player.PLAY,Twitch.Player.PLAYING,Twitch.Player.PAUSE,Twitch.Player.ENDED])if(event)player.addEventListener(event,()=>{if(!disposed){if(event===Twitch.Player.PLAYING)started=true;if(event===Twitch.Player.ENDED)started=false;callbacks.state(event===Twitch.Player.PLAY||event===Twitch.Player.PLAYING);}});
+ if(source.kind==='vod'&&Twitch.Player.SEEK)player.addEventListener(Twitch.Player.SEEK,()=>{if(!disposed&&started)callbacks.seek?.();});
  return adapter;
 }
