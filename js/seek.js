@@ -1,5 +1,7 @@
 // One-shot elapsed-time seek; never start playback or attempt hidden players.
 export const INITIAL_VOLUME = 50;
+export const manualSeekAvailable = status => status === 'archive' || status === 'test';
+export const SEEK_BUFFERING = 'バッファリング中';
 export function parseTime(value) {
   const text = String(value).trim();
   if (!/^\d{1,4}:[0-5]\d:[0-5]\d$/.test(text)) return null;
@@ -12,19 +14,20 @@ export function formatTime(seconds) {
 // Return request status, not confirmation that playback reached the requested position.
 export function seekView(view, seconds) {
   if (!Number.isSafeInteger(seconds) || seconds < 0) return '入力エラー';
-  if (view.hidden) return '非表示';
+  if (view.hidden || view.disposed) return '非表示';
   if (!view.source) return 'URL未設定';
   if (view.source.platform === 'twitch' && view.source.kind !== 'vod') return 'Twitchライブ';
   if (!view.ready || !view.player) return '準備中・接続エラー';
   try {
     const p = view.player;
+    const state = p.getPlayerState();
+    if (state === 3) return SEEK_BUFFERING;
+    if (state !== 1 && state !== 2) return '再生・一時停止後に再試行';
     const duration = p.getDuration();
     if (!Number.isFinite(duration) || duration <= 0) return '先に個別再生';
     if (seconds >= duration) return '動画の長さ以上';
     if (view.source.platform === 'youtube') {
-      const state = p.getPlayerState();
-      // seekTo on cued/unstarted/ended can start playback. Do not call it then.
-      if (state !== 1 && state !== 2) return '再生・一時停止後に再試行';
+      // Never seek a cued, unstarted or ended player.
       p.seekTo(seconds, true);
     } else if (view.source.platform === 'twitch') {
       p.seekTo(seconds);

@@ -1,5 +1,5 @@
 import { chatTarget, isMobileDevice, chatEnabled, canShowChat } from './players/chat.js';
-import { INITIAL_VOLUME, parseTime, formatTime } from './seek.js';
+import { INITIAL_VOLUME, parseTime, formatTime, manualSeekAvailable } from './seek.js';
 import { AutoSync, AUTO_SYNC_INTERVAL, autoSyncAvailable } from './auto-sync.js';
 import { calculateLayout, calculateMainLayout } from './layout.js';
 import { createYouTubeFrame, loadPlayerAPI } from './players/youtube.js';
@@ -94,8 +94,11 @@ function renderAudio(v){
  if(v.ready)v.audioStatus.textContent=v.muted?'ミュート':v.volume===0?'音量0':'音声ON';
 }
 function toggleMute(v){if(!v.ready)return;v.muted=!v.muted;v.pendingUntil=Date.now()+800;v.muted?v.player.mute():v.player.unMute();renderAudio(v);}
-const autoSync=new AutoSync(({view,seconds,requested,skipped})=>{
- announce(`自動同期：${view.name} → ${formatTime(seconds)} ／ 移動指示 ${requested}件${skipped?` ／ 対象外 ${skipped}件`:''}`);
+const describeFailures=items=>items.map(({view,reason})=>`${view.name}（${reason}）`).join('、');
+const autoSync=new AutoSync(({view,seconds,requested,waiting,failures})=>{
+ announce(`自動同期：${view.name} → ${formatTime(seconds)} ／ 移動指示 ${requested}件${waiting.length?' ／ 読込待ち：'+waiting.map(v=>v.name).join('、'):''}${failures.length?' ／ 対象外：'+describeFailures(failures):''}`);
+},({completed,failed,remaining})=>{
+ announce(`同期の再試行${completed.length?' ／ 移動指示：'+completed.map(v=>v.name).join('、'):''}${failed.length?' ／ 対象外：'+describeFailures(failed):''}${remaining?` ／ 読込待ち ${remaining}件`:''}`);
 });
 function setAutoSync(enabled){
  const on=autoSyncAvailable(currentStatus)&&enabled;
@@ -105,19 +108,21 @@ function setAutoSync(enabled){
 }
 function seekAll(event){
  event.preventDefault();
+ if(!manualSeekAvailable(currentStatus))return;
  const input=$('seek-time'), seconds=parseTime(input.value);
  if(seconds===null){input.setAttribute('aria-invalid','true');announce('時間は 1:30:00 の形式で入力してください');input.focus();return;}
  input.removeAttribute('aria-invalid');input.value=formatTime(seconds);
  autoSync.reset(tileViews.values());
- let requested=0;const skipped=new Map();
+ let requested=0;const waiting=[],skipped=[];
  for(const v of tileViews.values()){
   
   const result=autoSync.request(v,seconds,performance.now());
   if(result==='requested')requested++;
-  else skipped.set(result,(skipped.get(result)||0)+1);
+  else if(result==='deferred')waiting.push(v);
+  else skipped.push({view:v,reason:result});
  }
- const details=[...skipped].map(([reason,count])=>`${reason} ${count}件`).join('、');
- announce(`${formatTime(seconds)}：移動指示 ${requested}件${details?' ／ 対象外：'+details:''}`);
+ const details=describeFailures(skipped);
+ announce(`${formatTime(seconds)}：移動指示 ${requested}件${waiting.length?' ／ 読込待ち：'+waiting.map(v=>v.name).join('、'):''}${details?' ／ 対象外：'+details:''}`);
 }
 function muteAll(){for(const v of tileViews.values()){v.muted=true;if(v.ready){v.pendingUntil=Date.now()+800;v.player.mute();renderAudio(v);}}announce('すべての音声をミュートしました');}
 function syncAudio(v){if(!v.ready||Date.now()<v.pendingUntil)return;try{const vol=v.player.getVolume(),muted=v.player.isMuted();if(Number.isFinite(vol))v.volume=vol;if(typeof muted==='boolean')v.muted=muted;renderAudio(v);}catch{}}
@@ -149,7 +154,7 @@ async function syncPlayer(v){
 // Poll only metadata of already-created players, including native volume controls.
 setInterval(()=>{
  for(const v of tileViews.values())syncAudio(v);
- if(!document.hidden)autoSync.tick(tileViews.values(),performance.now());
+ if(!document.hidden&&manualSeekAvailable(currentStatus))autoSync.tick(tileViews.values(),performance.now());
 },AUTO_SYNC_INTERVAL);
 document.addEventListener('visibilitychange',()=>autoSync.reset(tileViews.values()));
 // Only one chat iframe, opened on focus and removed when closed.
@@ -171,7 +176,7 @@ function setChat(open){state.chatOpen=open&&canShowChat(currentStatus,mobile,til
 function updateTiles(){
  for(const [id,view] of tileViews)if(!state.selected.includes(id)){dispose(view);tileViews.delete(id);}
  state.selected.forEach((id,i)=>{const v=tileViews.get(id)||makeTile(id),focused=state.focused===id;syncPlayer(v);v.tile.classList.toggle('main-tile',focused);v.tile.style.setProperty('--order',focused?0:i*2+3);v.index.textContent=String(i+1).padStart(2,'0');v.prev.disabled=i===0;v.next.disabled=i===state.selected.length-1;v.handle.disabled=state.selected.length<2;v.handle.draggable=!v.handle.disabled;v.zoom.innerHTML=icon(focused?'grid':'focus');v.zoom.title=focused?'全体表示':`${members.get(id).name}をメイン視点にする`;v.zoom.setAttribute('aria-label',v.zoom.title);v.zoom.setAttribute('aria-pressed',String(focused));});
- $('empty').hidden=state.selected.length>0;tiles.hidden=state.selected.length===0;$('count').textContent=state.selected.length;$('clear').disabled=!state.selected.length;$('mute-all').disabled=!state.selected.some(id=>parseSource(members.get(id).url));$('restore').hidden=!state.focused;$('main-size-control').hidden=!state.focused;$('seek-all').disabled=!state.selected.some(id=>parseSource(members.get(id).url));$('seek-time').disabled=$('seek-all').disabled;
+ $('empty').hidden=state.selected.length>0;tiles.hidden=state.selected.length===0;$('count').textContent=state.selected.length;$('clear').disabled=!state.selected.length;$('mute-all').disabled=!state.selected.some(id=>parseSource(members.get(id).url));$('restore').hidden=!state.focused;$('main-size-control').hidden=!state.focused;$('seek-all').disabled=!manualSeekAvailable(currentStatus)||!state.selected.some(id=>parseSource(members.get(id).url));$('seek-time').disabled=$('seek-all').disabled;
  tiles.classList.toggle('focused-layout',!!state.focused);$('focus-break').hidden=!state.focused||state.selected.length<2;updateChat();updateLayout();
 }
 function updateLayout(){
@@ -218,6 +223,8 @@ try{
  if(!id)throw Error('企画が指定されていません');
  const data=await loadEvent(id);currentStatus=data.status||'';
  setAutoSync(true);
+ $('seek-form').hidden=!manualSeekAvailable(currentStatus);
+ for(const node of document.querySelectorAll('.manual-seek-guide'))node.hidden=!manualSeekAvailable(currentStatus);
  for(const node of document.querySelectorAll('.auto-sync-guide'))node.hidden=!autoSyncAvailable(currentStatus);
  for(const node of document.querySelectorAll('.chat-guide'))node.hidden=!chatEnabled(currentStatus,mobile);
  teams=data.teams;const c=eventCounts(data);MAX=Math.min(SCREEN_LIMIT,c.total);
