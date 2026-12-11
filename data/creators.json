@@ -723,7 +723,7 @@
     {
       "id": "nobaman",
       "name": "のばまん",
-      "youtube1": "https://www.youtube.com/nobamangames",
+      "youtube1": "https://www.youtube.com/channel/UCTW2tw0Mhho72MojB1L48IQ",
       "youtube2": "",
       "twitch": "https://www.twitch.tv/nobaman",
       "x": "https://x.com/nobamangames"
@@ -1115,8 +1115,8 @@
     {
       "id": "kiriyan",
       "name": "きりやん",
-      "youtube1": "https://www.youtube.com/c/WhiteTails-ワイテルズ",
-      "youtube2": "",
+      "youtube1": "https://www.youtube.com/channel/UCWAlDdbQee8AEyY7n65ulUA",
+      "youtube2": "https://www.youtube.com/channel/UCS6XWPlnnu_wn-ZleaBnVsQ",
       "twitch": "",
       "x": ""
     },
@@ -1151,6 +1151,134 @@
       "youtube2": "",
       "twitch": "",
       "x": "https://x.com/1O46V"
+    },
+    {
+      "id": "yuukun",
+      "name": "yuukun",
+      "youtube1": "https://www.youtube.com/@yuukun-gg",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/yuukungggg"
+    },
+    {
+      "id": "gyopi",
+      "name": "ぎょぴすけ",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "bakufu",
+      "name": "ばくふ",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "tomimaru",
+      "name": "富魅丸",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "udon",
+      "name": "うどん",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "yuan",
+      "name": "ゆあんくん",
+      "youtube1": "https://www.youtube.com/channel/UC-6Il-_GUvpordvs2fz3JLw",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "hikac",
+      "name": "ヒカック",
+      "youtube1": "https://www.youtube.com/channel/UCia0Mw96B-yNYRka1J_mAsQ",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "takeo",
+      "name": "たけぉ",
+      "youtube1": "https://www.youtube.com/channel/UCDAv4ccwfW-PEQJsoGdtyHw",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/teamfranktakeo"
+    },
+    {
+      "id": "nanaco",
+      "name": "なな湖",
+      "youtube1": "https://www.youtube.com/channel/UCwoNg7oZww0idMuX7Walakw",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/osya_775"
+    },
+    {
+      "id": "messu",
+      "name": "メッス",
+      "youtube1": "https://www.youtube.com/channel/UC_HoUXVj1GF7A-ZRb_hAdIg",
+      "youtube2": "https://www.youtube.com/channel/UCkJeBcOPRBs5bri5B3sFgVg",
+      "twitch": "",
+      "x": "https://x.com/messu_009"
+    },
+    {
+      "id": "gizoku",
+      "name": "ぎぞく",
+      "youtube1": "https://www.youtube.com/channel/UCBcxCarYR_l_Zt_Kf4yopXw",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/gizokk",
+      "x": "https://x.com/gizokuso"
+    },
+    {
+      "id": "maro",
+      "name": "まろ",
+      "youtube1": "https://www.youtube.com/channel/UCL--BwNnnIoFvRl0OmxB77A",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "iguchi",
+      "name": "ウエストランド井口",
+      "youtube1": "https://www.youtube.com/@westiguchi",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "kohalon",
+      "name": "コハロン",
+      "youtube1": "https://www.youtube.com/channel/UC5d4C9zl9iayAex3X39PhIg",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/Kohalon"
+    },
+    {
+      "id": "takada",
+      "name": "高田健志",
+      "youtube1": "https://www.youtube.com/channel/UCmMs_sVY5peMzGLQvCOfL5Q",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "donpisha",
+      "name": "ドンピシャ",
+      "youtube1": "https://www.youtube.com/channel/UCtmXnwe5EYXUc52pq-S2RAg",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/sanninshow_3ns",
+      "x": ""
     }
   ]
 }

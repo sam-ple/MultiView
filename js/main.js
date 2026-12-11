@@ -1,4 +1,4 @@
-import { chatTarget } from './players/chat.js';
+import { chatTarget, isMobileDevice, chatEnabled, canShowChat } from './players/chat.js';
 import { INITIAL_VOLUME, parseTime, formatTime, seekView } from './seek.js';
 import { calculateLayout, calculateMainLayout } from './layout.js';
 import { createYouTubeFrame, loadPlayerAPI } from './players/youtube.js';
@@ -21,7 +21,8 @@ try {
  throw error;
 }
 const SCREEN_LIMIT=9, $=id=>document.getElementById(id);
-let MAX=0;
+let MAX=0, currentStatus='';
+const mobile=isMobileDevice(navigator);
 const app=$('app'), stage=$('stage'), tiles=$('tiles'), teamList=$('team-list');
 const state={selected:[],focused:null,chatOpen:false,mainSize:'medium',columns:0,sidebarOpen:!matchMedia('(max-width:540px)').matches,collapsed:new Set(),query:''};
 let teams=[], members=new Map(), memberButtons=new Map(), teamViews=new Map(), tileViews=new Map(), dragId=null;
@@ -41,7 +42,7 @@ function addTeam(team){const missing=team.members.filter(m=>!state.selected.incl
 function removeTeam(team){const ids=new Set(team.members.map(m=>m.id));const before=state.selected.length;state.selected=state.selected.filter(id=>!ids.has(id));if(ids.has(state.focused)){state.focused=null;state.chatOpen=false;}refresh(`${team.name}から${before-state.selected.length}人削除しました`);}
 function swap(a,b){if(a===b)return;const i=state.selected.indexOf(a),j=state.selected.indexOf(b);if(i<0||j<0)return;[state.selected[i],state.selected[j]]=[state.selected[j],state.selected[i]];refresh('視点の位置を入れ替えました');}
 function move(id,delta){const target=state.selected[state.selected.indexOf(id)+delta];if(target)swap(id,target);}
-function focus(id){state.focused=state.focused===id?null:id;const source=state.focused?parseSource(members.get(state.focused).url):null;state.chatOpen=!!source&&(source.platform==='youtube'||source.kind==='live');refresh(state.focused?`${members.get(id).name}をメイン視点に設定`:'全体表示に戻しました');if(state.focused)stage.scrollTop=0;}
+function focus(id){state.focused=state.focused===id?null:id;const source=state.focused?parseSource(members.get(state.focused).url):null;state.chatOpen=canShowChat(currentStatus,mobile,source);refresh(state.focused?`${members.get(id).name}をメイン視点に設定`:'全体表示に戻しました');if(state.focused)stage.scrollTop=0;}
 function restore(){if(!state.focused)return;state.focused=null;state.chatOpen=false;refresh('全体表示に戻しました');}
 function clear(){state.selected=[];state.focused=null;state.chatOpen=false;refresh('すべての視点を削除しました');}
 function buildSidebar(){
@@ -139,18 +140,19 @@ setInterval(()=>{for(const v of tileViews.values())syncAudio(v);},500);
 // Only one chat iframe, opened on focus and removed when closed.
 let chatKey=null;
 function updateChat(){
- const visible=!!state.focused&&state.chatOpen, panel=$('chat-panel'), toggle=$('chat-toggle');
- toggle.hidden=!state.focused;toggle.setAttribute('aria-expanded',String(visible));toggle.querySelector('span').textContent=visible?'チャットを閉じる':'チャット';toggle.title=visible?'メイン視点のチャットを閉じる':'メイン視点のチャットを表示';panel.hidden=!visible;
- if(!visible){if(chatKey!==null){$('chat-content').replaceChildren();chatKey=null;}return;}
+ const allowed=canShowChat(currentStatus,mobile,tileViews.get(state.focused)?.source);
+ if(!allowed)state.chatOpen=false;
+ const visible=allowed&&state.chatOpen, panel=$('chat-panel'), toggle=$('chat-toggle');
+ toggle.hidden=!allowed;toggle.setAttribute('aria-expanded',String(visible));toggle.querySelector('span').textContent=visible?'チャットを閉じる':'チャット';toggle.title=visible?'メイン視点のチャットを閉じる':'メイン視点のチャットを表示';panel.hidden=!visible;
+ if(!visible){$('chat-content').replaceChildren();chatKey=null;return;}
  const v=tileViews.get(state.focused);if(!v)return;
  if(chatKey===state.focused)return;chatKey=state.focused;
  $('chat-title').textContent=v.name+'のチャット';const external=$('chat-external');external.hidden=!v.source;if(v.source)external.href=v.source.url;else external.removeAttribute('href');
- const mobile=!!navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const result=chatTarget(v.source,location.hostname,mobile,location.protocol), content=$('chat-content');content.replaceChildren();
  if(result.url){const frame=el('iframe','chat-frame');frame.title=v.name+'の公式チャット';frame.src=result.url;content.append(frame);}
  content.append(el('p','chat-note',result.message));
 }
-function setChat(open){state.chatOpen=open;updateChat();updateLayout();}
+function setChat(open){state.chatOpen=open&&canShowChat(currentStatus,mobile,tileViews.get(state.focused)?.source);updateChat();updateLayout();}
 function updateTiles(){
  for(const [id,view] of tileViews)if(!state.selected.includes(id)){dispose(view);tileViews.delete(id);}
  state.selected.forEach((id,i)=>{const v=tileViews.get(id)||makeTile(id),focused=state.focused===id;syncPlayer(v);v.tile.classList.toggle('main-tile',focused);v.tile.style.setProperty('--order',focused?0:i*2+3);v.index.textContent=String(i+1).padStart(2,'0');v.prev.disabled=i===0;v.next.disabled=i===state.selected.length-1;v.handle.disabled=state.selected.length<2;v.handle.draggable=!v.handle.disabled;v.zoom.innerHTML=icon(focused?'grid':'focus');v.zoom.title=focused?'全体表示':`${members.get(id).name}をメイン視点にする`;v.zoom.setAttribute('aria-label',v.zoom.title);v.zoom.setAttribute('aria-pressed',String(focused));});
@@ -198,7 +200,9 @@ try{
  const id=new URLSearchParams(location.search).get('event');
  // The catalogue controls discovery only. A valid event JSON can also be shared directly.
  if(!id)throw Error('企画が指定されていません');
- const data=await loadEvent(id);teams=data.teams;const c=eventCounts(data);MAX=Math.min(SCREEN_LIMIT,c.total);
+ const data=await loadEvent(id);currentStatus=data.status||'';
+ for(const node of document.querySelectorAll('.chat-guide'))node.hidden=!chatEnabled(currentStatus,mobile);
+ teams=data.teams;const c=eventCounts(data);MAX=Math.min(SCREEN_LIMIT,c.total);
  document.title=`${data.event} | MultiView`;$('event-title').textContent=data.event;$('event-title').title=data.event;const badge=$('event-status');badge.textContent=eventStatus(data.status);badge.dataset.status=data.status||'';badge.hidden=!badge.textContent;
  $('participant-count').textContent=participantLabel(c);$('max-count').textContent=MAX;$('empty-max').textContent=`最大${MAX}画面`;
  for(const team of teams)for(const m of team.members)members.set(m.id,{...m,color:team.color,teamName:team.name});
