@@ -4,7 +4,7 @@ import { calculateLayout, calculateMainLayout } from './layout.js';
 import { createYouTubeFrame, loadPlayerAPI } from './players/youtube.js';
 import { parseSource, platformName } from './players/source.js';
 import { loadTwitchAPI, createTwitchMount, createTwitchPlayer } from './players/twitch.js';
-import { loadEvent, eventCounts, participantLabel } from './events.js';
+import { loadEvent, eventCounts, participantLabel, eventStatus } from './events.js';
 // Mount the shared HTML before looking up any player controls.
 // Resolve relative to this module, not the URL of an individual event page.
 const loading = document.getElementById('player-loading');
@@ -199,7 +199,7 @@ try{
  // The catalogue controls discovery only. A valid event JSON can also be shared directly.
  if(!id)throw Error('企画が指定されていません');
  const data=await loadEvent(id);teams=data.teams;const c=eventCounts(data);MAX=Math.min(SCREEN_LIMIT,c.total);
- document.title=`${data.event} | MultiView`;$('event-title').textContent=data.event;$('event-title').title=data.event;
+ document.title=`${data.event} | MultiView`;$('event-title').textContent=data.event;$('event-title').title=data.event;const badge=$('event-status');badge.textContent=eventStatus(data.status);badge.dataset.status=data.status||'';badge.hidden=!badge.textContent;
  $('participant-count').textContent=participantLabel(c);$('max-count').textContent=MAX;$('empty-max').textContent=`最大${MAX}画面`;
  for(const team of teams)for(const m of team.members)members.set(m.id,{...m,color:team.color,teamName:team.name});
  buildSidebar();refresh();if(!c.total)announce('参加者が登録されていません');

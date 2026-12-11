@@ -7,3 +7,5 @@ export async function loadEvent(id){if(!validId(id))throw Error('企画IDが不�
 export function eventCounts(data){let participants=0,extra=0,registered=0;for(const t of data.teams)for(const m of t.members){if(t.kind==='extra')extra++;else participants++;if(typeof m.url==='string'&&m.url.trim())registered++;}return {participants,extra,registered,total:participants+extra};}
 export function participantLabel(c){return `${c.participants}名${c.extra?` + 配信${c.extra}枠`:''}`;}
 export function playerURL(id){return `./player.html?event=${encodeURIComponent(id)}`;}
+
+export function eventStatus(value){return ({upcoming:"開催予定",live:"ライブ",archive:"アーカイブ",test:"検証用"})[value]||"";}

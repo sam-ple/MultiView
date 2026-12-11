@@ -59,7 +59,7 @@
         {
           "id": "utu",
           "name": "鬱先生",
-          "url": "https://www.youtube.com/live/q_EchCnYxqA"
+          "url": "https://www.twitch.tv/utu_twich"
         },
         {
           "id": "eoheoh",
@@ -84,7 +84,7 @@
         {
           "id": "tonton",
           "name": "トントン",
-          "url": "https://www.youtube.com/live/TEVVvvMzLN4"
+          "url": ""
         },
         {
           "id": "nero",
@@ -99,7 +99,7 @@
         {
           "id": "fuuhaya",
           "name": "ふうはや",
-          "url": "https://www.twitch.tv/fuuhaya_"
+          "url": ""
         },
         {
           "id": "midori",
@@ -118,5 +118,6 @@
         }
       ]
     }
-  ]
+  ],
+  "status": "archive"
 }

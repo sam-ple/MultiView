@@ -109,3 +109,9 @@ Twitch公式ヘルプによる通常の過去配信の保存期間：
 - [Twitchのオンデマンドコンテンツ](https://help.twitch.tv/s/article/video-on-demand?language=ja) — 保存期間・保存設定
 - [Twitch Developer Services Agreement](https://legal.twitch.com/legal/developer-agreement) — 開発者契約
 - [Twitch利用規約](https://www.twitch.tv/p/ja-jp/legal/terms-of-service/) / [プライバシー通知](https://www.twitch.tv/p/ja-jp/legal/privacy-notice/)
+
+## アーカイブ運用
+
+通常のVOD保存期間は一般7日、アフィリエイト14日、パートナー・Prime・Turbo 60日。保存設定や公開設定にも依存する。ライブのチャンネルURLは終了後に対象VODへ自動変換されない。必要に応じて個別VOD URLへ手動変更する。期限切れの視聴は保証しない。
+
+公式: https://help.twitch.tv/s/article/video-on-demand?language=ja

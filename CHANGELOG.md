@@ -9,6 +9,8 @@
 
 ## Unreleased
 
+- 企画状態の手動設定とトップ・Viewer表示を追加。焼きパン教室は一覧非掲載。コーチ3名のYouTubeチャンネルを更新。
+
 - READMEを現行仕様・導入方法に絞り、変更履歴をCHANGELOGに分離。
 - MIT Licenseを追加。
 - 上記ドキュメント整理では本体の機能・データ・バージョン番号を変更していません。
@@ -300,7 +302,7 @@ MultiView/
 `data/events/<ID>.json` の各メンバーに次の3項目だけを持たせます。空文字は未設定です。
 
 ```json
-{"id":"abcd","name":"童画栄三","url":""}
+{"id":"hinata","name":"日向まる","url":""}
 ```
 
 YouTubeの動画固有URL・TwitchのチャンネルURLまたはVOD URLを `url` に設定します。各企画JSONは配信者データベースに依存しません。管理ツールの詳細は [admin.md](./docs/admin.md)。
