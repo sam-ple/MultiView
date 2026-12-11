@@ -6,6 +6,37 @@
 
 確認日：2026-12-08。対象：MultiView v0.6（YouTube / Twitch 混在対応）。GitHub公式の制限、現行コードの確認結果、概算、今後の運用方針を区別して記録する。実際のアクセス集中試験・転送量計測は未実施。公式条件は変更される可能性があるため、公開規模や用途を変える前に末尾の資料を再確認する。
 
+## 自動公開とキャッシュ対策（現行）
+
+通常の閲覧URLや企画の共有URLは変更しません。`main` へのPushを契機に `.github/workflows/pages.yml` が `scripts/build_pages.py` を実行し、公開用の `_site/` を生成します。ソースコードへ識別子を書き戻す処理はありません。
+
+### 初回設定
+
+1. 更新ファイル（隠しフォルダ `.github/` を含む）をリポジトリへ反映してPushする。
+2. GitHubの Settings → Pages → Build and deployment → Source を **GitHub Actions** に切り替える。既存のカスタムワークフローがあれば重複公開しないようにする。
+3. Actions → Deploy MultiView to GitHub Pages → Run workflow（main）を実行する。初回に失敗した実行があっても、Source切替後に再実行できる。環境 `github-pages` のデプロイ許可はmainに設定する。
+4. build / deploy が成功し、公開URLが従来どおり開けることを確認する。以降はmainへのPushだけで自動公開される。
+
+### キャッシュの仕組み
+
+- HTMLのCSS・JavaScript参照、JSのリテラル形式のimport、共通UIの取得URL、404の旧企画リンク用importに `?v=<SHA-256の先頭16桁>` を付与する。ハッシュは公開用の内容から計算し、依存先が変わると参照元にも変更が伝播する。
+- 企画・配信者JSONは従来の `fetch(..., {cache:'no-cache'})` を維持する。JSONやドキュメントのみの更新ではJS・CSSのURLは変わらない。
+- OGP画像、外部API、共有URL、アクセス解析の同意設定は変更しない。Service Worker、時刻を使った毎回のキャッシュ破棄、自動リロードは採用しない。
+- GitHub Pagesの配信ヘッダーやCDNの反映時間は本処理で制御できない。古い入口HTMLを保持している場合やデプロイ直後は、最新版の取得まで遅延が生じることがある。視聴中のページは次回の通常アクセスまでそのままとする。
+- 公開対象はルートのHTML、`admin/`、`assets/`、`css/`、`data/`、`docs/`、`js/`、`labs/`、README等。テストやビルド用ソースは公開用成果物に含めない。Jekyllは使わず、Markdownは静的ファイルとして配置する。今後新しい形式のimportやCSS内の別アセット参照、新しい公開用ディレクトリを追加する場合はビルド処理とテストを必要に応じて更新する。
+
+### ローカル検証
+
+従来の `python3 -m http.server 8000` でも開発可能。公開用の生成物を確認する場合は、空の出力先を指定して次のコマンドを実行する（既存の `_site` は別名を使うか、不要と確認してから削除する）。Python標準ライブラリのみ使用。
+
+```bash
+python3 -B -m unittest discover -s tests -p 'test_build_pages.py' -v
+python3 -B scripts/build_pages.py --output _site
+python3 -m http.server 8000 --directory _site
+```
+
+公式資料：[GitHub Pages サイトの発行ソースの構成](https://docs.github.com/ja/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)・[GitHub Pages でのカスタムワークフローの使用](https://docs.github.com/ja/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。以下の旧バージョンの試算・検証記録は当時の内容として残す。
+
 ## 1. GitHub Pages の公式仕様・制限
 
 GitHub Pages は HTML / CSS / JavaScript などを配信する静的サイトホスティング。MultiView は公開リポジトリのプロジェクトサイトを想定し、サーバー側処理やデータベースを必要としない。

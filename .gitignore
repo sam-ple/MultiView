@@ -1,0 +1,4 @@
+# Local Pages build and Python caches
+/_site/
+__pycache__/
+*.pyc
