@@ -1,0 +1,203 @@
+{
+  "event": "マイクラバーサス 〜 ハント・アンド・ラン",
+  "teams": [
+    {
+      "id": "hunter",
+      "name": "ハンターズ",
+      "color": "#f16b73",
+      "members": [
+        {
+          "id": "only",
+          "name": "おんりー",
+          "url": "https://www.youtube.com/watch?v=e6YKF_LokFk"
+        },
+        {
+          "id": "hikakin",
+          "name": "HIKAKIN",
+          "url": "https://www.youtube.com/watch?v=7JKnwrng-Jg"
+        },
+        {
+          "id": "gutitubo",
+          "name": "ぐちつぼ",
+          "url": "https://www.youtube.com/watch?v=sfe3oY8G2sc"
+        }
+      ]
+    },
+    {
+      "id": "runner",
+      "name": "ランナーズ",
+      "color": "#65a9ef",
+      "members": [
+        {
+          "id": "japapa",
+          "name": "じゃぱぱ",
+          "url": "https://www.youtube.com/watch?v=GGXmcgKpJ3A"
+        },
+        {
+          "id": "noa",
+          "name": "のあ",
+          "url": "https://www.youtube.com/watch?v=wpbzo3QLWlw"
+        },
+        {
+          "id": "eto",
+          "name": "えと",
+          "url": "https://www.youtube.com/watch?v=9xJ4ywYDulM"
+        },
+        {
+          "id": "men",
+          "name": "おおはらMEN",
+          "url": "https://www.youtube.com/watch?v=fvw546saLOs"
+        },
+        {
+          "id": "oraf",
+          "name": "おらふくん",
+          "url": "https://www.youtube.com/watch?v=4TLY6mhm0hA"
+        },
+        {
+          "id": "bon",
+          "name": "ぼんじゅうる",
+          "url": "https://www.youtube.com/watch?v=i8DJo649NNY"
+        },
+        {
+          "id": "utu",
+          "name": "鬱先生",
+          "url": "https://www.youtube.com/watch?v=r5WQAA20eoM"
+        },
+        {
+          "id": "tonton",
+          "name": "トントン",
+          "url": "https://www.youtube.com/watch?v=JMG-jK5nLM4"
+        },
+        {
+          "id": "akasaka",
+          "name": "あかさか",
+          "url": "https://www.youtube.com/watch?v=0R0Pi-DBKyE"
+        },
+        {
+          "id": "okan",
+          "name": "おかん",
+          "url": "https://www.youtube.com/watch?v=UgHMSDxrmz8"
+        },
+        {
+          "id": "iroha",
+          "name": "風真いろは",
+          "url": "https://www.youtube.com/watch?v=UTcUiGWWIe4"
+        },
+        {
+          "id": "mimi",
+          "name": "兎咲ミミ",
+          "url": "https://www.youtube.com/watch?v=2zIoYvb0bz4"
+        },
+        {
+          "id": "ritsuki",
+          "name": "桜凛月",
+          "url": "https://www.youtube.com/watch?v=IXRUOJKAb6U"
+        },
+        {
+          "id": "masuo",
+          "name": "Masuo",
+          "url": "https://www.youtube.com/watch?v=5Sn7_BFDNoY"
+        },
+        {
+          "id": "amaguri",
+          "name": "雨栗",
+          "url": "https://www.youtube.com/watch?v=lI85CXvZbmQ"
+        },
+        {
+          "id": "kome",
+          "name": "米将軍",
+          "url": "https://www.youtube.com/watch?v=SeQXjkpDN70"
+        },
+        {
+          "id": "luzaku",
+          "name": "水月ルザク",
+          "url": "https://www.youtube.com/watch?v=SM2NPQfJnfA"
+        },
+        {
+          "id": "darma",
+          "name": "ダーマ",
+          "url": "https://www.youtube.com/watch?v=zWTfsLTxzpA"
+        },
+        {
+          "id": "motoki",
+          "name": "モトキ",
+          "url": "https://www.youtube.com/watch?v=j1hc8mnZXt4"
+        },
+        {
+          "id": "masai",
+          "name": "マサイ",
+          "url": "https://www.youtube.com/watch?v=Z_F_MAWJ26Q"
+        },
+        {
+          "id": "tamachan",
+          "name": "TAMAchan",
+          "url": "https://www.youtube.com/watch?v=e05z4ZV-L0M"
+        },
+        {
+          "id": "nobaman",
+          "name": "のばまん",
+          "url": "https://www.youtube.com/watch?v=7mf8AOkbUzQ"
+        },
+        {
+          "id": "sakai-thunder",
+          "name": "さかいさんだー",
+          "url": "https://www.youtube.com/watch?v=LBPO5gmc3K4"
+        },
+        {
+          "id": "putiputi",
+          "name": "ぷちぷち",
+          "url": "https://www.youtube.com/watch?v=gKpuxo2W_yk"
+        },
+        {
+          "id": "hinako",
+          "name": "ひなこ",
+          "url": "https://www.youtube.com/watch?v=kygCiUaN46k"
+        },
+        {
+          "id": "torazo",
+          "name": "トラゾー",
+          "url": "https://www.youtube.com/watch?v=YPE5_fFhPhk"
+        },
+        {
+          "id": "rimokon",
+          "name": "りもこん",
+          "url": "https://www.youtube.com/watch?v=2Be3UJ6RTlA"
+        },
+        {
+          "id": "kazu",
+          "name": "カズ",
+          "url": "https://www.youtube.com/watch?v=9r0BI8jjl1Q"
+        },
+        {
+          "id": "magunii",
+          "name": "まぐにぃ",
+          "url": "https://www.youtube.com/watch?v=AZnAXfI6dck"
+        },
+        {
+          "id": "sirokuru",
+          "name": "しろくる",
+          "url": "https://www.youtube.com/watch?v=NzimF-asfPU"
+        }
+      ]
+    },
+    {
+      "id": "observer",
+      "name": "司会・観戦視点",
+      "color": "#a0a0a0",
+      "kind": "extra",
+      "members": [
+        {
+          "id": "dozle",
+          "name": "ドズル",
+          "url": "https://www.youtube.com/watch?v=mFU2hdm4o7s"
+        },
+        {
+          "id": "higeoyaji",
+          "name": "ひげおやじ",
+          "url": "https://www.youtube.com/watch?v=_lNWpeMBIN0"
+        }
+      ]
+    }
+  ],
+  "status": "archive"
+}

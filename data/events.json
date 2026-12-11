@@ -19,6 +19,60 @@
       "description": "コラボ配信を複数視点で振り返る"
     },
     {
+      "id": "2026-05-06-minecraft-versus",
+      "title": "マイクラバーサス 〜 ハント・アンド・ラン",
+      "subtitle": "2026.05.06（水） 18:00〜",
+      "description": "ハンター・ランナーの視点を選んで観戦"
+    },
+    {
+      "id": "2026-02-22-daitetsusen",
+      "title": "大鉄千大会2026",
+      "subtitle": "2026.02.22（日）",
+      "description": "5チームの視点を選んで観戦"
+    },
+    {
+      "id": "2025-08-23-minecraft-versus",
+      "title": "マイクラバーサス 〜 ハッピーガスト スカイバトル！",
+      "subtitle": "2025.08.23（土） 18:00〜",
+      "description": "4チームの視点を選んで観戦"
+    },
+    {
+      "id": "2024-12-01-daitetsusen",
+      "title": "大鉄千大会",
+      "subtitle": "2024.12.01（日） 21:00〜",
+      "description": "5チームの視点を選んで観戦"
+    },
+    {
+      "id": "2024-08-31-minecraft-versus",
+      "title": "マイクラバーサス 〜 サマーバトル！",
+      "subtitle": "2024.08.31（土） 18:00〜",
+      "description": "4チームの視点を選んで観戦"
+    },
+    {
+      "id": "2023-12-10-minecraft-versus",
+      "title": "マイクラバーサス 〜 スノーアイランドの戦い！",
+      "subtitle": "2023.12.10（日） 18:00〜",
+      "description": "4チームの視点を選んで観戦"
+    },
+    {
+      "id": "2023-03-28-minecraft-versus",
+      "title": "マイクラバーサス 〜 バトル・オブ・ファーマーズ",
+      "subtitle": "2023.03.28（火） 18:00〜",
+      "description": "4チームの視点を選んで観戦"
+    },
+    {
+      "id": "2022-09-04-minecraft-versus",
+      "title": "マイクラバーサス 〜 ディープダークの戦い！",
+      "subtitle": "2022.09.04（日） 18:00〜",
+      "description": "4チームの視点を選んで観戦"
+    },
+    {
+      "id": "2022-04-09-minecraft-versus",
+      "title": "マイクラバーサス 〜 エンダードラゴン対抗戦",
+      "subtitle": "2022.04.09（土） 18:00〜",
+      "description": "4チームの視点を選んで観戦"
+    },
+    {
       "id": "live-check",
       "title": "LIVE CHECK",
       "subtitle": "検証用",

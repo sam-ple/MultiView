@@ -1,0 +1,142 @@
+{
+  "event": "マイクラバーサス 〜 サマーバトル！",
+  "teams": [
+    {
+      "id": "blue",
+      "name": "青チーム",
+      "color": "#65a9ef",
+      "members": [
+        {
+          "id": "hikakin",
+          "name": "HIKAKIN",
+          "url": "https://www.youtube.com/watch?v=LGgBe8gqy7g"
+        },
+        {
+          "id": "darma",
+          "name": "ダーマ・モトキ",
+          "url": "https://www.youtube.com/watch?v=Pl1UAFVNudI"
+        },
+        {
+          "id": "dozle",
+          "name": "ドズル",
+          "url": "https://www.youtube.com/watch?v=bh-O2cp91EY"
+        },
+        {
+          "id": "only",
+          "name": "おんりー",
+          "url": "https://www.youtube.com/watch?v=jK4agOfz4eA"
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "name": "赤チーム",
+      "color": "#f16b73",
+      "members": [
+        {
+          "id": "tomo",
+          "name": "赤髪のとも",
+          "url": "https://www.youtube.com/watch?v=hLOpRt6M84A"
+        },
+        {
+          "id": "torazo",
+          "name": "トラゾー",
+          "url": "https://www.youtube.com/watch?v=UuBh0p6SbNE"
+        },
+        {
+          "id": "smile",
+          "name": "スマイル",
+          "url": ""
+        },
+        {
+          "id": "gutitubo",
+          "name": "ぐちつぼ",
+          "url": "https://www.youtube.com/watch?v=qhqWEOvuvfs"
+        },
+        {
+          "id": "eoheoh",
+          "name": "eoheoh",
+          "url": "https://www.youtube.com/watch?v=9evH4zTBwgA"
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "name": "緑チーム",
+      "color": "#76c887",
+      "members": [
+        {
+          "id": "kazu",
+          "name": "Kazu",
+          "url": "https://www.youtube.com/watch?v=ANxZkT5Xh-4"
+        },
+        {
+          "id": "magunii",
+          "name": "まぐにぃ",
+          "url": "https://www.youtube.com/watch?v=WPnYuPJ00Oc"
+        },
+        {
+          "id": "bon",
+          "name": "ぼんじゅうる",
+          "url": "https://www.youtube.com/watch?v=KYr3KIeeCTc"
+        },
+        {
+          "id": "tettou",
+          "name": "鉄塔",
+          "url": "https://www.youtube.com/watch?v=89AwmSh2LYg"
+        },
+        {
+          "id": "pechanko",
+          "name": "ぺちゃんこ",
+          "url": "https://www.youtube.com/watch?v=OYmlN83Ziyk"
+        }
+      ]
+    },
+    {
+      "id": "yellow",
+      "name": "黄チーム",
+      "color": "#ebc454",
+      "members": [
+        {
+          "id": "polka",
+          "name": "尾丸ポルカ",
+          "url": "https://www.youtube.com/watch?v=Gi38A3vwRS0"
+        },
+        {
+          "id": "matsuri",
+          "name": "夏色まつり",
+          "url": "https://www.youtube.com/watch?v=FPb7srvTtXs"
+        },
+        {
+          "id": "kanade",
+          "name": "音乃瀬奏",
+          "url": "https://www.youtube.com/watch?v=70K8Vaoa040"
+        },
+        {
+          "id": "ririka",
+          "name": "一条莉々華",
+          "url": "https://www.youtube.com/watch?v=t9MJ1yeD-jU"
+        },
+        {
+          "id": "hajime",
+          "name": "轟はじめ",
+          "url": "https://www.youtube.com/watch?v=W_hSAxdMY7w"
+        }
+      ]
+    },
+    {
+      "id": "observer",
+      "name": "司会・観戦視点",
+      "color": "#a0a0a0",
+      "kind": "extra",
+      "members": [
+        {
+          "id": "j-mon",
+          "name": "J-mon",
+          "url": ""
+        }
+      ]
+    }
+  ],
+  "status": "archive"
+}

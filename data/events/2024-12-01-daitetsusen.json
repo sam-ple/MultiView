@@ -1,0 +1,151 @@
+{
+  "event": "大鉄千大会",
+  "teams": [
+    {
+      "id": "red",
+      "name": "赤チーム",
+      "color": "#f16b73",
+      "members": [
+        {
+          "id": "dozle",
+          "name": "ドズル",
+          "url": "https://www.youtube.com/watch?v=b-bklofm-sE"
+        },
+        {
+          "id": "tomo",
+          "name": "赤髪のとも",
+          "url": "https://www.youtube.com/watch?v=gJ8qxPNVVec"
+        },
+        {
+          "id": "mssp-kikkun-eoheoh",
+          "name": "KIKKUN-MK-II・eoheoh",
+          "url": "https://www.youtube.com/watch?v=9ki7XLZD00s"
+        },
+        {
+          "id": "pict",
+          "name": "ぴくと",
+          "url": "https://www.youtube.com/watch?v=HWa961VvlQE"
+        }
+      ]
+    },
+    {
+      "id": "yellow",
+      "name": "黄色チーム",
+      "color": "#ebc454",
+      "members": [
+        {
+          "id": "only",
+          "name": "おんりー",
+          "url": "https://www.youtube.com/watch?v=Y8s-vmsNnuQ"
+        },
+        {
+          "id": "motoki-masai",
+          "name": "モトキ・マサイ",
+          "url": "https://www.youtube.com/watch?v=vQhX58hYvgk"
+        },
+        {
+          "id": "iguchi",
+          "name": "ウエストランド井口",
+          "url": "https://www.youtube.com/watch?v=Pn8IW9jeUMs"
+        },
+        {
+          "id": "kohalon",
+          "name": "コハロン",
+          "url": "https://www.youtube.com/watch?v=J7nWUGThoQM"
+        }
+      ]
+    },
+    {
+      "id": "cyan",
+      "name": "水色チーム",
+      "color": "#55cbe8",
+      "members": [
+        {
+          "id": "oraf",
+          "name": "おらふくん",
+          "url": "https://www.youtube.com/watch?v=VUIBUfPWESE"
+        },
+        {
+          "id": "hikac",
+          "name": "ヒカック",
+          "url": "https://www.youtube.com/watch?v=9_UGWtgZloM"
+        },
+        {
+          "id": "takada",
+          "name": "高田健志",
+          "url": "https://www.youtube.com/watch?v=VgE_PgfnOg0"
+        },
+        {
+          "id": "nanaco",
+          "name": "なな湖",
+          "url": "https://www.youtube.com/watch?v=O5blH7L-XQ4"
+        },
+        {
+          "id": "takeo",
+          "name": "たけぉ",
+          "url": "https://www.youtube.com/watch?v=tIWx0TiWDsg"
+        }
+      ]
+    },
+    {
+      "id": "pink",
+      "name": "ピンクチーム",
+      "color": "#ed92bd",
+      "members": [
+        {
+          "id": "men",
+          "name": "おおはらMEN",
+          "url": "https://www.youtube.com/watch?v=fgQ_UfvwzSM"
+        },
+        {
+          "id": "kome",
+          "name": "米将軍",
+          "url": "https://www.youtube.com/watch?v=MHDbdmn9MxQ"
+        },
+        {
+          "id": "messu",
+          "name": "メッス",
+          "url": "https://www.youtube.com/watch?v=_tzVE1lKKkk"
+        },
+        {
+          "id": "mssp-fb777-aroma",
+          "name": "FB777・あろまほっと",
+          "url": "https://www.youtube.com/watch?v=_aKVI0uq5Q4"
+        }
+      ]
+    },
+    {
+      "id": "purple",
+      "name": "紫チーム",
+      "color": "#b398f3",
+      "members": [
+        {
+          "id": "bon",
+          "name": "ぼんじゅうる",
+          "url": "https://www.youtube.com/watch?v=BX-MzkeAkEY"
+        },
+        {
+          "id": "kazu",
+          "name": "カズ",
+          "url": "https://www.youtube.com/watch?v=tjHeCIdy5KM"
+        },
+        {
+          "id": "donpisha",
+          "name": "ドンピシャ",
+          "url": ""
+        },
+        {
+          "id": "pechanko",
+          "name": "ぺちゃんこ",
+          "url": "https://www.youtube.com/watch?v=PiEV36S6y1I"
+        },
+        {
+          "id": "tettou",
+          "name": "鉄塔",
+          "url": "https://www.youtube.com/watch?v=JQepImXMEpU"
+        }
+      ]
+    }
+  ],
+  "status": "archive"
+}

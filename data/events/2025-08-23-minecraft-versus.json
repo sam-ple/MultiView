@@ -1,0 +1,147 @@
+{
+  "event": "マイクラバーサス 〜 ハッピーガスト スカイバトル！",
+  "teams": [
+    {
+      "id": "blue",
+      "name": "青チーム",
+      "color": "#65a9ef",
+      "members": [
+        {
+          "id": "hikakin",
+          "name": "HIKAKIN",
+          "url": "https://www.youtube.com/watch?v=zjyIKM1FjYo"
+        },
+        {
+          "id": "noa",
+          "name": "のあ",
+          "url": "https://www.youtube.com/watch?v=ds57POecYR0"
+        },
+        {
+          "id": "only",
+          "name": "おんりー",
+          "url": "https://www.youtube.com/watch?v=6Szn2MpVMfQ"
+        },
+        {
+          "id": "bon",
+          "name": "ぼんじゅうる",
+          "url": "https://www.youtube.com/watch?v=NlcuwB8NOnk"
+        },
+        {
+          "id": "kuronoa",
+          "name": "クロノア",
+          "url": "https://www.youtube.com/watch?v=Q0gFeo2ybnM"
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "name": "赤チーム",
+      "color": "#f16b73",
+      "members": [
+        {
+          "id": "tomo",
+          "name": "赤髪のとも",
+          "url": "https://www.youtube.com/watch?v=ytR6OJGpuFQ"
+        },
+        {
+          "id": "peint",
+          "name": "ぺいんと",
+          "url": "https://www.youtube.com/watch?v=kOrwrghFpvI"
+        },
+        {
+          "id": "rada",
+          "name": "らっだぁ",
+          "url": ""
+        },
+        {
+          "id": "gutitubo",
+          "name": "ぐちつぼ",
+          "url": "https://www.youtube.com/watch?v=hm-Zsb88L1c"
+        },
+        {
+          "id": "utu",
+          "name": "鬱先生",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "name": "緑チーム",
+      "color": "#76c887",
+      "members": [
+        {
+          "id": "kazu",
+          "name": "Kazu",
+          "url": "https://www.youtube.com/watch?v=89Jks73xcMI"
+        },
+        {
+          "id": "masuo",
+          "name": "Masuo",
+          "url": ""
+        },
+        {
+          "id": "dasoku",
+          "name": "蛇足",
+          "url": ""
+        },
+        {
+          "id": "men",
+          "name": "おおはらMEN",
+          "url": "https://www.youtube.com/watch?v=FZEPqPmfOR8"
+        },
+        {
+          "id": "oraf",
+          "name": "おらふくん",
+          "url": "https://www.youtube.com/watch?v=vAoItu_RNvs"
+        }
+      ]
+    },
+    {
+      "id": "yellow",
+      "name": "黄チーム",
+      "color": "#ebc454",
+      "members": [
+        {
+          "id": "riona",
+          "name": "響咲リオナ",
+          "url": "https://www.youtube.com/watch?v=CpJVL0GEwr0"
+        },
+        {
+          "id": "niko",
+          "name": "虎金妃笑虎",
+          "url": "https://www.youtube.com/watch?v=o71wDDAxg_Q"
+        },
+        {
+          "id": "su",
+          "name": "水宮枢",
+          "url": "https://www.youtube.com/watch?v=iWqRItVK8-E"
+        },
+        {
+          "id": "chihaya",
+          "name": "輪堂千速",
+          "url": "https://www.youtube.com/watch?v=og9isVtPjbM"
+        },
+        {
+          "id": "vivi",
+          "name": "綺々羅々ヴィヴィ",
+          "url": "https://www.youtube.com/watch?v=QwF5YBFmaUA"
+        }
+      ]
+    },
+    {
+      "id": "observer",
+      "name": "司会・観戦視点",
+      "color": "#a0a0a0",
+      "kind": "extra",
+      "members": [
+        {
+          "id": "dozle",
+          "name": "ドズル・モトキ",
+          "url": "https://www.youtube.com/watch?v=eX0TBYJ6aiQ"
+        }
+      ]
+    }
+  ],
+  "status": "archive"
+}

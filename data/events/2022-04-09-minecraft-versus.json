@@ -1,0 +1,129 @@
+{
+  "event": "マイクラバーサス 〜 エンダードラゴン対抗戦",
+  "teams": [
+    {
+      "id": "blue",
+      "name": "チーム A",
+      "color": "#65a9ef",
+      "members": [
+        {
+          "id": "hikakin",
+          "name": "HIKAKIN",
+          "url": "https://www.youtube.com/watch?v=mlc6UuKcv48"
+        },
+        {
+          "id": "rada",
+          "name": "らっだぁ",
+          "url": ""
+        },
+        {
+          "id": "shaka",
+          "name": "SHAKA",
+          "url": ""
+        },
+        {
+          "id": "stylishnoob",
+          "name": "StylishNoob",
+          "url": ""
+        },
+        {
+          "id": "kaito",
+          "name": "トナカイト",
+          "url": "https://www.youtube.com/watch?v=sJTp_2fdDII"
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "name": "チーム B",
+      "color": "#f16b73",
+      "members": [
+        {
+          "id": "tomo",
+          "name": "赤髪のとも",
+          "url": "https://www.youtube.com/watch?v=KRwCE3d9xSY"
+        },
+        {
+          "id": "utu",
+          "name": "鬱先生",
+          "url": "https://www.youtube.com/watch?v=v2bRDKWpXC8"
+        },
+        {
+          "id": "kiriyan",
+          "name": "きりやん",
+          "url": "https://www.youtube.com/watch?v=JDqupno5yw4"
+        },
+        {
+          "id": "only",
+          "name": "おんりー",
+          "url": "https://www.youtube.com/watch?v=BlLw33AM0Ac"
+        },
+        {
+          "id": "fb777",
+          "name": "FB777",
+          "url": "https://www.youtube.com/watch?v=FoK4__4muOM"
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "name": "チーム C",
+      "color": "#76c887",
+      "members": [
+        {
+          "id": "japapa-naokiri",
+          "name": "じゃぱぱ・なおきり",
+          "url": "https://www.youtube.com/watch?v=Pqm_fNuruos"
+        },
+        {
+          "id": "fuuhaya",
+          "name": "ふうはや",
+          "url": "https://www.youtube.com/watch?v=cXjGDICt_L8"
+        },
+        {
+          "id": "putiputi",
+          "name": "ぷちぷち",
+          "url": "https://www.youtube.com/watch?v=ndNwC8PUgck"
+        },
+        {
+          "id": "hinako",
+          "name": "ひなこ",
+          "url": "https://www.youtube.com/watch?v=OE2SjqiYVMo"
+        }
+      ]
+    },
+    {
+      "id": "yellow",
+      "name": "チーム D",
+      "color": "#ebc454",
+      "members": [
+        {
+          "id": "mayuzumi",
+          "name": "黛灰",
+          "url": "https://www.youtube.com/watch?v=V7eGZLH2mtQ"
+        },
+        {
+          "id": "belmond",
+          "name": "ベルモンド・バンデラス",
+          "url": "https://www.youtube.com/watch?v=p8aZjqBpja4"
+        },
+        {
+          "id": "genzuki",
+          "name": "弦月藤士郎",
+          "url": "https://www.youtube.com/watch?v=uze7IZm1b6Q"
+        },
+        {
+          "id": "ritsuki",
+          "name": "桜凛月",
+          "url": "https://www.youtube.com/watch?v=QfMkxRiNxJg"
+        },
+        {
+          "id": "hisui",
+          "name": "北小路ヒスイ",
+          "url": "https://www.youtube.com/watch?v=pp3k6aKpngw"
+        }
+      ]
+    }
+  ],
+  "status": "archive"
+}

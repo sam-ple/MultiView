@@ -1,0 +1,147 @@
+{
+  "event": "マイクラバーサス 〜 スノーアイランドの戦い！",
+  "teams": [
+    {
+      "id": "blue",
+      "name": "青チーム",
+      "color": "#65a9ef",
+      "members": [
+        {
+          "id": "hikakin",
+          "name": "HIKAKIN",
+          "url": ""
+        },
+        {
+          "id": "shaka",
+          "name": "SHAKA",
+          "url": ""
+        },
+        {
+          "id": "kamito",
+          "name": "Kamito",
+          "url": "https://www.youtube.com/watch?v=uwYIG-QNloY"
+        },
+        {
+          "id": "vodka",
+          "name": "ボドカ",
+          "url": ""
+        },
+        {
+          "id": "kaito",
+          "name": "トナカイト",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "name": "赤チーム",
+      "color": "#f16b73",
+      "members": [
+        {
+          "id": "tomo",
+          "name": "赤髪のとも",
+          "url": "https://www.youtube.com/watch?v=aRBtD1_I7S8"
+        },
+        {
+          "id": "torazo",
+          "name": "トラゾー",
+          "url": ""
+        },
+        {
+          "id": "utu",
+          "name": "鬱先生",
+          "url": ""
+        },
+        {
+          "id": "gutitubo",
+          "name": "ぐちつぼ",
+          "url": "https://www.youtube.com/watch?v=5O5M3EqSjVs"
+        },
+        {
+          "id": "sharken",
+          "name": "シャークん",
+          "url": "https://www.youtube.com/watch?v=WAJWZuSOfGc"
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "name": "緑チーム",
+      "color": "#76c887",
+      "members": [
+        {
+          "id": "kazu",
+          "name": "カズ",
+          "url": "https://www.youtube.com/watch?v=Qnku79ifcZ4"
+        },
+        {
+          "id": "darma",
+          "name": "モトキ・ダーマ",
+          "url": "https://www.youtube.com/watch?v=WNO6fa9zI_8"
+        },
+        {
+          "id": "only",
+          "name": "おんりー",
+          "url": "https://www.youtube.com/watch?v=xuAlPUfl-f4"
+        },
+        {
+          "id": "men",
+          "name": "おおはらMEN",
+          "url": "https://www.youtube.com/watch?v=ZDYe84M08_k"
+        }
+      ]
+    },
+    {
+      "id": "yellow",
+      "name": "黄チーム",
+      "color": "#ebc454",
+      "members": [
+        {
+          "id": "suisei",
+          "name": "星街すいせい",
+          "url": "https://www.youtube.com/watch?v=kw9ywFlhzFU"
+        },
+        {
+          "id": "fubuki",
+          "name": "白上フブキ",
+          "url": "https://www.youtube.com/watch?v=EdBu6Q_AHps"
+        },
+        {
+          "id": "shion",
+          "name": "紫咲シオン",
+          "url": "https://www.youtube.com/watch?v=fCqQAo1hbS4"
+        },
+        {
+          "id": "pekora",
+          "name": "兎田ぺこら",
+          "url": "https://www.youtube.com/watch?v=prL2xUex-rU"
+        },
+        {
+          "id": "towa",
+          "name": "常闇トワ",
+          "url": "https://www.youtube.com/watch?v=yjuAL1kjNl8"
+        }
+      ]
+    },
+    {
+      "id": "observer",
+      "name": "司会・観戦視点",
+      "color": "#a0a0a0",
+      "kind": "extra",
+      "members": [
+        {
+          "id": "masuo",
+          "name": "Masuo",
+          "url": ""
+        },
+        {
+          "id": "magunii",
+          "name": "まぐにぃ",
+          "url": "https://www.youtube.com/watch?v=kUbgdrq8v0g"
+        }
+      ]
+    }
+  ],
+  "status": "archive"
+}

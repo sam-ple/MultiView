@@ -4,7 +4,7 @@
       "id": "dozle",
       "name": "ドズル",
       "youtube1": "https://www.youtube.com/@dozle",
-      "youtube2": "",
+      "youtube2": "https://www.youtube.com/@dozle_sub",
       "twitch": "",
       "x": "https://x.com/kurakurachannel"
     },
@@ -100,7 +100,7 @@
       "id": "torazo",
       "name": "トラゾー",
       "youtube1": "https://www.youtube.com/channel/UC3aT6KnZ_LuewG3WRZn9O-A",
-      "youtube2": "",
+      "youtube2": "https://www.youtube.com/@torazo_studio",
       "twitch": "",
       "x": "https://x.com/torazo52nips79"
     },
@@ -132,7 +132,7 @@
       "id": "utu",
       "name": "鬱先生",
       "youtube1": "https://www.youtube.com/@maziyaba",
-      "youtube2": "",
+      "youtube2": "https://www.youtube.com/@wrwrd",
       "twitch": "https://www.twitch.tv/utu_twich",
       "x": "https://x.com/utu072"
     },
@@ -228,7 +228,7 @@
       "id": "sharken",
       "name": "シャークん",
       "youtube1": "https://www.youtube.com/@sharken_mnps",
-      "youtube2": "",
+      "youtube2": "https://www.youtube.com/@WhiteTails-",
       "twitch": "https://www.twitch.tv/sharkenwt",
       "x": "https://x.com/sharkenwt"
     },
@@ -615,6 +615,542 @@
       "youtube2": "",
       "twitch": "",
       "x": "https://x.com/nijisanji_app"
+    },
+    {
+      "id": "hikakin",
+      "name": "HIKAKIN",
+      "youtube1": "https://www.youtube.com/@HikakinGames",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "japapa",
+      "name": "じゃぱぱ",
+      "youtube1": "https://www.youtube.com/@colorful_peach",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/jpapachannel"
+    },
+    {
+      "id": "akasaka",
+      "name": "あかさか",
+      "youtube1": "https://www.youtube.com/@akasakabox",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/akasaka_box"
+    },
+    {
+      "id": "okan",
+      "name": "おかん",
+      "youtube1": "https://www.youtube.com/@luiaaru",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/luiaaru"
+    },
+    {
+      "id": "iroha",
+      "name": "風真いろは",
+      "youtube1": "https://www.youtube.com/@kazamairoha",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/kazamairohach"
+    },
+    {
+      "id": "mimi",
+      "name": "兎咲ミミ",
+      "youtube1": "https://www.youtube.com/@tosakimimi3369",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/mimi_tosaki"
+    },
+    {
+      "id": "masuo",
+      "name": "Masuo",
+      "youtube1": "https://www.youtube.com/user/MasuoGames",
+      "youtube2": "https://www.youtube.com/@MasuoTV",
+      "twitch": "https://www.twitch.tv/darkmasuotv",
+      "x": "https://x.com/masuotv"
+    },
+    {
+      "id": "amaguri",
+      "name": "雨栗",
+      "youtube1": "https://www.youtube.com/@Amaguri.3chunk",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/_non_smoker_"
+    },
+    {
+      "id": "luzaku",
+      "name": "水月ルザク",
+      "youtube1": "https://www.youtube.com/@Luzakun",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/Luzaku_Sui"
+    },
+    {
+      "id": "darma",
+      "name": "ダーマ",
+      "youtube1": "https://www.youtube.com/@FischersGames",
+      "youtube2": "https://www.youtube.com/@Fischers2",
+      "twitch": "",
+      "x": "https://x.com/M2DAMA"
+    },
+    {
+      "id": "motoki",
+      "name": "モトキ",
+      "youtube1": "https://www.youtube.com/@FischersGames",
+      "youtube2": "https://www.youtube.com/@Fischers2",
+      "twitch": "",
+      "x": "https://x.com/Fs_hasninelives"
+    },
+    {
+      "id": "masai",
+      "name": "マサイ",
+      "youtube1": "https://www.youtube.com/@FischersGames",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/MASAI_Fischers"
+    },
+    {
+      "id": "tamachan",
+      "name": "TAMAchan",
+      "youtube1": "https://www.youtube.com/@tamachan222",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/pearl_live_"
+    },
+    {
+      "id": "nobaman",
+      "name": "のばまん",
+      "youtube1": "https://www.youtube.com/nobamangames",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/nobaman",
+      "x": "https://x.com/nobamangames"
+    },
+    {
+      "id": "sakai-thunder",
+      "name": "さかいさんだー",
+      "youtube1": "https://www.youtube.com/@Sakai_Thunder",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/Sakai_Thunder"
+    },
+    {
+      "id": "putiputi",
+      "name": "ぷちぷち",
+      "youtube1": "https://www.youtube.com/@putiputi_dayo",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/_Puti_Puti"
+    },
+    {
+      "id": "hinako",
+      "name": "ひなこ",
+      "youtube1": "https://www.youtube.com/@hinako_dayo",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/maturihinako03"
+    },
+    {
+      "id": "rimokon",
+      "name": "りもこん",
+      "youtube1": "https://www.youtube.com/@_incOfficial",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/krimocon"
+    },
+    {
+      "id": "kazu",
+      "name": "カズ",
+      "youtube1": "https://www.youtube.com/@kazukura",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/kazuch0924"
+    },
+    {
+      "id": "magunii",
+      "name": "まぐにぃ",
+      "youtube1": "https://www.youtube.com/@ゲームまぐにぃ",
+      "youtube2": "https://www.youtube.com/channel/UCMP7QuS4suoONg47Nbi-wrg",
+      "twitch": "",
+      "x": "https://x.com/maguro29"
+    },
+    {
+      "id": "sirokuru",
+      "name": "しろくる",
+      "youtube1": "https://www.youtube.com/@sirokuru",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/sirokuru_"
+    },
+    {
+      "id": "higeoyaji",
+      "name": "ひげおやじ",
+      "youtube1": "https://www.youtube.com/@gamelive",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "kuronoa",
+      "name": "クロノア",
+      "youtube1": "https://www.youtube.com/@kuronoa",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "peint",
+      "name": "ぺいんと",
+      "youtube1": "https://www.youtube.com/@peintooon",
+      "youtube2": "https://www.youtube.com/@nichijo_hako",
+      "twitch": "https://www.twitch.tv/peintooon",
+      "x": ""
+    },
+    {
+      "id": "dasoku",
+      "name": "蛇足",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/dasoku_aniki",
+      "x": ""
+    },
+    {
+      "id": "riona",
+      "name": "響咲リオナ",
+      "youtube1": "https://www.youtube.com/@IsakiRiona",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "niko",
+      "name": "虎金妃笑虎",
+      "youtube1": "https://www.youtube.com/@KoganeiNiko",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/koganeiniko"
+    },
+    {
+      "id": "su",
+      "name": "水宮枢",
+      "youtube1": "https://www.youtube.com/@MizumiyaSu",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "chihaya",
+      "name": "輪堂千速",
+      "youtube1": "https://www.youtube.com/@RindoChihaya",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "vivi",
+      "name": "綺々羅々ヴィヴィ",
+      "youtube1": "https://www.youtube.com/@KikiraraVivi",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "tettou",
+      "name": "鉄塔",
+      "youtube1": "https://www.youtube.com/channel/UCtmXnwe5EYXUc52pq-S2RAg",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "pechanko",
+      "name": "ぺちゃんこ",
+      "youtube1": "https://www.youtube.com/channel/UCtmXnwe5EYXUc52pq-S2RAg",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "polka",
+      "name": "尾丸ポルカ",
+      "youtube1": "https://www.youtube.com/@OmaruPolka",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "matsuri",
+      "name": "夏色まつり",
+      "youtube1": "https://www.youtube.com/@NatsuiroMatsuri",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "kanade",
+      "name": "音乃瀬奏",
+      "youtube1": "https://www.youtube.com/@OtonoseKanade",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "ririka",
+      "name": "一条莉々華",
+      "youtube1": "https://www.youtube.com/@IchijouRirika",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "hajime",
+      "name": "轟はじめ",
+      "youtube1": "https://www.youtube.com/@TodorokiHajime",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "j-mon",
+      "name": "J-mon",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/jmondmon",
+      "x": ""
+    },
+    {
+      "id": "shaka",
+      "name": "SHAKA",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/fps_shaka",
+      "x": ""
+    },
+    {
+      "id": "kamito",
+      "name": "Kamito",
+      "youtube1": "https://www.youtube.com/@-kamitochannel-2486",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "vodka",
+      "name": "ボドカ",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/vodkavdk",
+      "x": ""
+    },
+    {
+      "id": "kaito",
+      "name": "トナカイト",
+      "youtube1": "https://www.youtube.com/@TONAHENDY",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/tonakaito_hendy",
+      "x": ""
+    },
+    {
+      "id": "suisei",
+      "name": "星街すいせい",
+      "youtube1": "https://www.youtube.com/@HoshimachiSuisei",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "fubuki",
+      "name": "白上フブキ",
+      "youtube1": "https://www.youtube.com/@ShirakamiFubuki",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "shion",
+      "name": "紫咲シオン",
+      "youtube1": "https://www.youtube.com/@MurasakiShion",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "pekora",
+      "name": "兎田ぺこら",
+      "youtube1": "https://www.youtube.com/@usadapekora",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "towa",
+      "name": "常闇トワ",
+      "youtube1": "https://www.youtube.com/@TokoyamiTowa",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "toppy",
+      "name": "とっぴー",
+      "youtube1": "https://www.youtube.com/channel/UCzwae-c-aWb3gTPPSKBgb4Q",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "vanilla",
+      "name": "VanilLa",
+      "youtube1": "https://www.youtube.com/@CR.VanilLa",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "kanata",
+      "name": "天音かなた",
+      "youtube1": "https://www.youtube.com/@AmaneKanata",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "botan",
+      "name": "獅白ぼたん",
+      "youtube1": "https://www.youtube.com/@ShishiroBotan",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "chloe",
+      "name": "沙花叉クロヱ",
+      "youtube1": "https://www.youtube.com/@SakamataChloe",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "laplus",
+      "name": "ラプラス・ダークネス",
+      "youtube1": "https://www.youtube.com/@LaplusDarknesss",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "nephrite",
+      "name": "ネフライト",
+      "youtube1": "https://www.youtube.com/channel/UCFkncXKwLRtA2MFdXOv34yQ",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/Nephrite2"
+    },
+    {
+      "id": "mahito",
+      "name": "まひとくん。",
+      "youtube1": "https://www.youtube.com/channel/UCuxtodWhr9JKsghxxdRO2sw",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/bacuwa"
+    },
+    {
+      "id": "uri",
+      "name": "うり",
+      "youtube1": "https://www.youtube.com/c/URIChannel",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/Aouri_cp"
+    },
+    {
+      "id": "paterson",
+      "name": "レイン・パターソン",
+      "youtube1": "https://www.youtube.com/channel/UCRm6lqtdxs_Qo6HeL-SRQ-w",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/Lain_Paterson"
+    },
+    {
+      "id": "dola",
+      "name": "ドーラ",
+      "youtube1": "https://www.youtube.com/channel/UC53UDnhAAYwvNO7j_2Ju1cQ",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/___Dola"
+    },
+    {
+      "id": "hisui",
+      "name": "北小路ヒスイ",
+      "youtube1": "https://www.youtube.com/channel/UCRqBKoKuX30ruKAq05pCeRQ",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/Hisui_Kitakoji"
+    },
+    {
+      "id": "yotsuha",
+      "name": "海妹四葉",
+      "youtube1": "https://www.youtube.com/channel/UCtHY-tP0dyykhTRMmnfPs_g",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/Yotsuha_Umise"
+    },
+    {
+      "id": "tatsunami",
+      "name": "タツナミシュウイチ",
+      "youtube1": "https://www.youtube.com/c/kazocra236448",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "stylishnoob",
+      "name": "StylishNoob",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/stylishnoob4",
+      "x": ""
+    },
+    {
+      "id": "kiriyan",
+      "name": "きりやん",
+      "youtube1": "https://www.youtube.com/c/WhiteTails-ワイテルズ",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "japapa-naokiri",
+      "name": "じゃぱぱ・なおきり",
+      "youtube1": "https://www.youtube.com/c/JPAPACHANNEL",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/official_clpc"
+    },
+    {
+      "id": "mayuzumi",
+      "name": "黛灰",
+      "youtube1": "https://www.youtube.com/c/MayuzumiX",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/mayuzumi_X"
+    },
+    {
+      "id": "belmond",
+      "name": "ベルモンド・バンデラス",
+      "youtube1": "https://www.youtube.com/channel/UCbc8fwhdUNlqi-J99ISYu4A",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/belmond_b_2434"
+    },
+    {
+      "id": "genzuki",
+      "name": "弦月藤士郎",
+      "youtube1": "https://www.youtube.com/channel/UCGw7lrT-rVZCWHfdG9Frcgg",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/1O46V"
     }
   ]
 }

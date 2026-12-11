@@ -1,0 +1,147 @@
+{
+  "event": "マイクラバーサス 〜 ディープダークの戦い！",
+  "teams": [
+    {
+      "id": "blue",
+      "name": "青チーム",
+      "color": "#65a9ef",
+      "members": [
+        {
+          "id": "hikakin",
+          "name": "HIKAKIN",
+          "url": "https://www.youtube.com/watch?v=J17swBCxsr8"
+        },
+        {
+          "id": "nephrite",
+          "name": "ネフライト",
+          "url": "https://www.youtube.com/watch?v=cgfeJPgORZQ"
+        },
+        {
+          "id": "shaka",
+          "name": "SHAKA",
+          "url": ""
+        },
+        {
+          "id": "masuo",
+          "name": "Masuo",
+          "url": "https://www.youtube.com/watch?v=8-MS3Z5EU7I"
+        },
+        {
+          "id": "only",
+          "name": "おんりー",
+          "url": "https://www.youtube.com/watch?v=YmBzIco2B-A"
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "name": "赤チーム",
+      "color": "#f16b73",
+      "members": [
+        {
+          "id": "tomo",
+          "name": "赤髪のとも",
+          "url": "https://www.youtube.com/watch?v=_l_U0_mYHMM"
+        },
+        {
+          "id": "mahito",
+          "name": "まひとくん。",
+          "url": ""
+        },
+        {
+          "id": "fuuhaya",
+          "name": "ふうはや",
+          "url": "https://www.youtube.com/watch?v=tpJI2z1BLw4"
+        },
+        {
+          "id": "nobaman",
+          "name": "のばまん",
+          "url": "https://www.youtube.com/watch?v=nDPZDz2QP2I"
+        },
+        {
+          "id": "oraf",
+          "name": "おらふくん",
+          "url": "https://www.youtube.com/watch?v=fM3vJVcwZeQ"
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "name": "緑チーム",
+      "color": "#76c887",
+      "members": [
+        {
+          "id": "utu",
+          "name": "鬱先生",
+          "url": "https://www.youtube.com/watch?v=ShqhY8GQlvY"
+        },
+        {
+          "id": "torazo",
+          "name": "トラゾー",
+          "url": ""
+        },
+        {
+          "id": "putiputi",
+          "name": "ぷちぷち",
+          "url": "https://www.youtube.com/watch?v=o3BbsJ79Bk4"
+        },
+        {
+          "id": "rada",
+          "name": "らっだぁ",
+          "url": ""
+        },
+        {
+          "id": "uri",
+          "name": "うり",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "yellow",
+      "name": "黄チーム",
+      "color": "#ebc454",
+      "members": [
+        {
+          "id": "ritsuki",
+          "name": "桜凛月",
+          "url": "https://www.youtube.com/watch?v=CKIFZMOWpB8"
+        },
+        {
+          "id": "paterson",
+          "name": "レイン・パターソン",
+          "url": "https://www.youtube.com/watch?v=Z-JYDtiJf6w"
+        },
+        {
+          "id": "dola",
+          "name": "ドーラ",
+          "url": "https://www.youtube.com/watch?v=r8t9fxMzFGA"
+        },
+        {
+          "id": "hisui",
+          "name": "北小路ヒスイ",
+          "url": "https://www.youtube.com/watch?v=XKA5wnMphNc"
+        },
+        {
+          "id": "yotsuha",
+          "name": "海妹四葉",
+          "url": "https://www.youtube.com/watch?v=MWYIkcmJVBg"
+        }
+      ]
+    },
+    {
+      "id": "observer",
+      "name": "司会・観戦視点",
+      "color": "#a0a0a0",
+      "kind": "extra",
+      "members": [
+        {
+          "id": "tatsunami",
+          "name": "タツナミシュウイチ",
+          "url": ""
+        }
+      ]
+    }
+  ],
+  "status": "archive"
+}
