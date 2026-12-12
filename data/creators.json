@@ -1279,6 +1279,102 @@
       "youtube2": "",
       "twitch": "https://www.twitch.tv/sanninshow_3ns",
       "x": ""
+    },
+    {
+      "id": "rion",
+      "name": "鷹宮リオン",
+      "youtube1": "https://www.youtube.com/@TakamiyaRion",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "syaruru",
+      "name": "しゃるる",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/syaruru3",
+      "x": "https://x.com/syaruruuu"
+    },
+    {
+      "id": "sho",
+      "name": "星導ショウ",
+      "youtube1": "https://www.youtube.com/@HoshirubeSho",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "riri",
+      "name": "夕陽リリ",
+      "youtube1": "https://www.youtube.com/@YuhiRiri",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "raizin",
+      "name": "らいじん",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/alfrea",
+      "x": "https://x.com/Eclair08"
+    },
+    {
+      "id": "onotora",
+      "name": "男虎",
+      "youtube1": "https://www.youtube.com/@Onotora_Y4T4",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "shiina",
+      "name": "椎名唯華",
+      "youtube1": "https://www.youtube.com/@ShiinaYuika",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "ars",
+      "name": "アルス・アルマル",
+      "youtube1": "https://www.youtube.com/@ArsAlmal",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "recap",
+      "name": "Recap",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/recaplol1",
+      "x": "https://x.com/Recaplol1"
+    },
+    {
+      "id": "toru",
+      "name": "小清水透",
+      "youtube1": "https://www.youtube.com/@KoshimizuToru",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "purin",
+      "name": "ぷりん・らら・もーど",
+      "youtube1": "https://www.youtube.com/@PurinLalaMode",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "eugeo",
+      "name": "Eugeo",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "https://www.twitch.tv/eugeoja",
+      "x": "https://x.com/AurEugeo"
     }
   ]
 }

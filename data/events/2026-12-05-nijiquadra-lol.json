@@ -1,0 +1,180 @@
+{
+  "event": "にじさんじ QUADRA BATTLE League of Legends部門",
+  "teams": [
+    {
+      "id": "official",
+      "name": "公式配信",
+      "color": "#aeb9c8",
+      "members": [
+        {
+          "id": "nijisanji-official",
+          "name": "にじさんじ公式",
+          "url": "https://www.youtube.com/watch?v=LYvKzvC2Lmo"
+        }
+      ],
+      "kind": "extra"
+    },
+    {
+      "id": "ibrahim",
+      "name": "TEAM IBRAHIM",
+      "color": "#b39400",
+      "members": [
+        {
+          "id": "ibrahim",
+          "name": "イブラヒム",
+          "url": "https://www.youtube.com/watch?v=jtaZGnYrtLI"
+        },
+        {
+          "id": "rou",
+          "name": "小柳ロウ",
+          "url": "https://www.youtube.com/watch?v=MLFmJAyf-Zc"
+        },
+        {
+          "id": "himawari",
+          "name": "本間ひまわり",
+          "url": "https://www.youtube.com/watch?v=6Nn0oAB_lgA"
+        },
+        {
+          "id": "ayumu",
+          "name": "千凛あゆむ",
+          "url": "https://www.youtube.com/watch?v=drO3FpiG9yY"
+        },
+        {
+          "id": "rion",
+          "name": "鷹宮リオン",
+          "url": "https://www.youtube.com/watch?v=bC8QFeQbEbk"
+        },
+        {
+          "id": "syaruru",
+          "name": "しゃるる（コーチ）",
+          "url": "https://www.twitch.tv/videos/2949606691"
+        }
+      ]
+    },
+    {
+      "id": "kanae",
+      "name": "TEAM KANAE",
+      "color": "#009467",
+      "members": [
+        {
+          "id": "kanae",
+          "name": "叶",
+          "url": "https://www.youtube.com/watch?v=l5JL4w34-F4"
+        },
+        {
+          "id": "eita",
+          "name": "九里詠太",
+          "url": "https://www.youtube.com/watch?v=eSJbY0tCG5U"
+        },
+        {
+          "id": "akari",
+          "name": "獅子堂あかり",
+          "url": "https://www.youtube.com/watch?v=y6PZrflm1pY"
+        },
+        {
+          "id": "sho",
+          "name": "星導ショウ",
+          "url": "https://www.youtube.com/watch?v=sdi2hvbptZQ"
+        },
+        {
+          "id": "riri",
+          "name": "夕陽リリ",
+          "url": "https://www.youtube.com/watch?v=fUYe1OsJt9k"
+        },
+        {
+          "id": "raizin",
+          "name": "らいじん（コーチ）",
+          "url": "https://www.twitch.tv/videos/2949629839"
+        }
+      ]
+    },
+    {
+      "id": "kuzuha",
+      "name": "TEAM KUZUHA",
+      "color": "#1965ce",
+      "members": [
+        {
+          "id": "kuzuha",
+          "name": "葛葉（本戦）",
+          "url": "https://www.youtube.com/watch?v=5563pK7402M"
+        },
+        {
+          "id": "onotora",
+          "name": "男虎",
+          "url": "https://www.youtube.com/watch?v=LscbHXWVWJs"
+        },
+        {
+          "id": "kokoro",
+          "name": "天宮こころ",
+          "url": "https://www.youtube.com/watch?v=GSQOHO1K0eY"
+        },
+        {
+          "id": "shiina",
+          "name": "椎名唯華",
+          "url": "https://www.youtube.com/watch?v=ff0ILIH8tFg"
+        },
+        {
+          "id": "ars",
+          "name": "アルス・アルマル",
+          "url": "https://www.youtube.com/watch?v=CWJ4u9-8u88"
+        },
+        {
+          "id": "recap",
+          "name": "Recap（コーチ）",
+          "url": "https://www.twitch.tv/videos/2949627538"
+        }
+      ]
+    },
+    {
+      "id": "kuzuha-final",
+      "name": "TEAM KUZUHA（決勝戦）",
+      "color": "#1965ce",
+      "members": [
+        {
+          "id": "kuzuha-final",
+          "name": "葛葉（決勝戦）",
+          "url": "https://www.youtube.com/watch?v=kIIUq-nBnDI"
+        }
+      ],
+      "kind": "extra"
+    },
+    {
+      "id": "lauren",
+      "name": "TEAM LAUREN",
+      "color": "#d51b48",
+      "members": [
+        {
+          "id": "lauren",
+          "name": "ローレン・イロアス",
+          "url": "https://www.youtube.com/watch?v=0YyLcytZF6U"
+        },
+        {
+          "id": "toru",
+          "name": "小清水透",
+          "url": "https://www.youtube.com/watch?v=MnkZS7tQ5DQ"
+        },
+        {
+          "id": "purin",
+          "name": "ぷりん・らら・もーど",
+          "url": "https://www.youtube.com/watch?v=LKlYC_TON54"
+        },
+        {
+          "id": "ririmu",
+          "name": "魔界ノりりむ",
+          "url": "https://www.youtube.com/watch?v=5K-5e-Kb8kY"
+        },
+        {
+          "id": "soma",
+          "name": "酒寄颯馬",
+          "url": "https://www.youtube.com/watch?v=Zgk86jTIgxQ"
+        },
+        {
+          "id": "eugeo",
+          "name": "Eugeo（コーチ）",
+          "url": "https://www.twitch.tv/videos/2949626237"
+        }
+      ]
+    }
+  ],
+  "status": "archive"
+}
