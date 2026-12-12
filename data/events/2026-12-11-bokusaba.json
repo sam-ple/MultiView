@@ -1,0 +1,28 @@
+{
+  "event": "【ぼくサバ】全員集合するまで終われません",
+  "teams": [
+    {
+      "id": "participants",
+      "name": "参加者",
+      "color": "#55cbe8",
+      "members": [
+        {
+          "id": "tsuyome-ojisan",
+          "name": "強めのおじさん",
+          "url": "https://www.youtube.com/watch?v=1VZ0PMgx8LY"
+        },
+        {
+          "id": "bokusaba-r",
+          "name": "R",
+          "url": "https://www.youtube.com/watch?v=pdUaC7wvalY"
+        },
+        {
+          "id": "naituchan",
+          "name": "ないとぅちゃん",
+          "url": "https://www.youtube.com/watch?v=LGx6n0XtCN4"
+        }
+      ]
+    }
+  ],
+  "status": "archive"
+}

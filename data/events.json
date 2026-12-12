@@ -13,6 +13,12 @@
       "description": "4チームのVALORANT大会"
     },
     {
+      "id": "2026-12-11-bokusaba",
+      "title": "【ぼくサバ】全員集合するまで終われません",
+      "subtitle": "2026.12.11（金）",
+      "description": "3人の視点で全員集合企画を振り返る"
+    },
+    {
       "id": "2026-12-07-jintatchi",
       "title": "じんたっち",
       "subtitle": "2026.12.07（月）",
@@ -23,6 +29,12 @@
       "title": "にじさんじ QUADRA BATTLE League of Legends部門",
       "subtitle": "2026.12.05（土） 14:00〜",
       "description": "4チームのLeague of Legends大会"
+    },
+    {
+      "id": "2026-11-06-100-to-0-enderdragon",
+      "title": "100→0になったら即死の世界でエンドラ討伐",
+      "subtitle": "2026.11.06（金）",
+      "description": "エンドラ討伐企画を複数視点で振り返る"
     },
     {
       "id": "2026-05-06-minecraft-versus",

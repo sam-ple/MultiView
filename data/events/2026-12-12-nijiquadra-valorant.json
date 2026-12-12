@@ -47,7 +47,7 @@
         {
           "id": "clutch-fi",
           "name": "Clutch_Fi（コーチ）",
-          "url": "https://www.twitch.tv/clutch_fii"
+          "url": ""
         }
       ]
     },
@@ -84,7 +84,7 @@
         {
           "id": "pepper",
           "name": "Pepper（コーチ）",
-          "url": "https://www.twitch.tv/ow_pepper"
+          "url": ""
         }
       ]
     },
@@ -121,7 +121,7 @@
         {
           "id": "tsurugi",
           "name": "柊ツルギ（コーチ）",
-          "url": "https://www.twitch.tv/hiiragitsurugi"
+          "url": "https://www.twitch.tv/videos/2956352758"
         }
       ]
     },
@@ -163,5 +163,5 @@
       ]
     }
   ],
-  "status": "live"
+  "status": "archive"
 }

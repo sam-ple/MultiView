@@ -1375,6 +1375,30 @@
       "youtube2": "",
       "twitch": "https://www.twitch.tv/eugeoja",
       "x": "https://x.com/AurEugeo"
+    },
+    {
+      "id": "tsuyome-ojisan",
+      "name": "強めのおじさん",
+      "youtube1": "https://www.youtube.com/@tuyo_oji",
+      "youtube2": "",
+      "twitch": "",
+      "x": "https://x.com/ojisancraft"
+    },
+    {
+      "id": "bokusaba-r",
+      "name": "R",
+      "youtube1": "https://www.youtube.com/channel/UCgK5rUYyYsLF14VwbOzOmAw",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
+    },
+    {
+      "id": "naituchan",
+      "name": "ないとぅちゃん",
+      "youtube1": "",
+      "youtube2": "",
+      "twitch": "",
+      "x": ""
     }
   ]
 }
