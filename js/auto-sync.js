@@ -26,7 +26,8 @@ function jumped(before, after) {
   return delta < -1.5 || delta > elapsed * Math.max(before.rate, after.rate) + 2;
 }
 export class AutoSync {
-  constructor(onSync = () => {}, onDeferred = () => {}) {
+  constructor(onSync = () => {}, onDeferred = () => {}, mapTarget = (_source, _target, seconds) => seconds) {
+    this.mapTarget = mapTarget;
     this.onSync = onSync;
     this.onDeferred = onDeferred;
     this.deferred = new Map();
@@ -134,7 +135,8 @@ export class AutoSync {
       if (v === p.view) continue;
       // Buffering targets are deferred rather than silently dropped. Other
       // targets are checked by seekView (no autoplay, no live or out-of-range seek).
-      const result = this.request(v, seconds, now);
+      const target = this.mapTarget(p.view, v, seconds);
+      const result = typeof target === 'number' ? this.request(v, target, now) : target;
       if (result === 'requested') requested++;
       else if (result === 'deferred') waiting.push(v);
       else { skipped++; failures.push({view:v, reason:result}); }

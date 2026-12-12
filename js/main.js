@@ -1,6 +1,7 @@
 import { chatTarget, isMobileDevice, chatEnabled, canShowChat } from './players/chat.js';
 import { INITIAL_VOLUME, parseTime, formatTime, manualSeekAvailable } from './seek.js';
 import { AutoSync, AUTO_SYNC_INTERVAL, autoSyncAvailable } from './auto-sync.js';
+import { clockConfig, clockTarget, clockFromView, clockFromInput, viewStart, viewTiming } from './clock-sync.js';
 import { calculateLayout, calculateMainLayout } from './layout.js';
 import { createYouTubeFrame, loadPlayerAPI } from './players/youtube.js';
 import { parseSource, platformName } from './players/source.js';
@@ -22,7 +23,7 @@ try {
  throw error;
 }
 const SCREEN_LIMIT=9, $=id=>document.getElementById(id);
-let MAX=0, currentStatus='';
+let MAX=0, currentStatus='', clock=null, clockMode=false;
 const mobile=isMobileDevice(navigator);
 const app=$('app'), stage=$('stage'), tiles=$('tiles'), teamList=$('team-list');
 const state={selected:[],focused:null,chatOpen:false,mainSize:'medium',columns:0,sidebarOpen:!matchMedia('(max-width:540px)').matches,collapsed:new Set(),query:''};
@@ -69,6 +70,7 @@ function makeTile(id){
  const m=members.get(id),tile=el('article','tile');tile.dataset.id=id;tile.style.setProperty('--team-color',m.color);tile.setAttribute('aria-label',m.name+'の視点');
  const header=el('div','tile-header'),handle=iconButton('grip','ドラッグして位置を入れ替え',null,'drag-handle');handle.draggable=true;
  const index=el('span','tile-index'),label=el('span','tile-name',m.name);label.title=m.name;
+ if(clock){const view={source:parseSource(m.url)}, start=viewStart(clock,view), timing=viewTiming(clock,view);const method={manual:'手動補正',start:'開始記録','end-duration':'終了時刻から逆算'}[timing?.method];label.title+=start===null?(timing?.method==='conflict'?' ／ 時刻記録に不整合':' ／ 配信開始時刻未確認'):` ／ ${method} ${displayClock(start)} JST（試験）`;}
  const controls=el('div','tile-controls'),prev=iconButton('left',`${m.name}を前へ`,()=>move(id,-1)),next=iconButton('right',`${m.name}を後ろへ`,()=>move(id,1)),zoom=iconButton('focus',`${m.name}をメイン視点にする`,()=>focus(id)),close=iconButton('close',`${m.name}を削除`,()=>remove(id));controls.append(prev,next,zoom,close);header.append(handle,index,label,controls);
  const screen=el('div','tile-screen'),placeholder=el('div','placeholder'),play=el('div','placeholder-icon'),source=parseSource(m.url);play.innerHTML=icon('play');placeholder.append(play,el('span','',m.url?'URLを確認してください':'配信URL未設定'));screen.append(placeholder,el('span','team-tag',m.teamName));
  if(source){tile.dataset.platform=source.platform;const service=platformName(source);const badge=el('span','tile-platform',source.platform==='twitch'?'TW':'YT');badge.dataset.platform=source.platform;badge.title=service;header.insertBefore(badge,label);const link=el('a','youtube-link');link.innerHTML=icon('external');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.title=`${service}で開く`;link.setAttribute('aria-label',`${m.name}を${service}で開く`);controls.prepend(link);}
@@ -95,11 +97,27 @@ function renderAudio(v){
 }
 function toggleMute(v){if(!v.ready)return;v.muted=!v.muted;v.pendingUntil=Date.now()+800;v.muted?v.player.mute():v.player.unMute();renderAudio(v);}
 const describeFailures=items=>items.map(({view,reason})=>`${view.name}（${reason}）`).join('、');
+function displayClock(absolute){return absolute===null?'時刻未確認':formatTime(Math.round((absolute-clock.base)/1000));}
 const autoSync=new AutoSync(({view,seconds,requested,waiting,failures})=>{
- announce(`自動同期：${view.name} → ${formatTime(seconds)} ／ 移動指示 ${requested}件${waiting.length?' ／ 読込待ち：'+waiting.map(v=>v.name).join('、'):''}${failures.length?' ／ 対象外：'+describeFailures(failures):''}`);
+ const targetLabel=clockMode?`${displayClock(clockFromView(clock,view,seconds))} (JST・試験)` : formatTime(seconds);
+ announce(`自動同期：${view.name} → ${targetLabel} ／ 移動指示 ${requested}件${waiting.length?' ／ 読込待ち：'+waiting.map(v=>v.name).join('、'):''}${failures.length?' ／ 対象外：'+describeFailures(failures):''}`);
 },({completed,failed,remaining})=>{
  announce(`同期の再試行${completed.length?' ／ 移動指示：'+completed.map(v=>v.name).join('、'):''}${failed.length?' ／ 対象外：'+describeFailures(failed):''}${remaining?` ／ 読込待ち ${remaining}件`:''}`);
-});
+},(source,target,seconds)=>clockMode?clockTarget(clock,target,clockFromView(clock,source,seconds)):seconds);
+function setClockMode(on){
+ clockMode=!!clock&&on;
+ autoSync.reset(tileViews.values());
+ const button=$('clock-sync');button.hidden=!clock;button.setAttribute('aria-pressed',String(clockMode));
+ button.textContent=clockMode?'配信時刻（試験）':'経過時間';
+ const input=$('seek-time');input.value='';input.removeAttribute('aria-invalid');
+ input.placeholder=clockMode?'19:00:00':'1:30:00';
+ const label=clockMode?'配信時刻（JST）':'再生時間';
+ $('seek-label').textContent=label;input.setAttribute('aria-label',label+'（時:分:秒）');
+ input.title=clockMode?'大会当日の日本時間。翌日は24時以降で指定。開始時刻未確認の動画は対象外。':'時:分:秒。各動画を一度再生してから操作してください';
+ $('seek-all').title=clockMode?'指定した配信時刻へ移動（開始時刻が分かる視点のみ）':'選択中の全動画を指定した経過時間へ移動';
+ if(clockMode)announce('配信時刻同期（試験）：開始時刻を確認できる視点のみ。不整合のある視点は除外。記録の精度・配信遅延によりずれる場合があります。');
+ else if(clock)announce('経過時間同期');
+}
 function setAutoSync(enabled){
  const on=autoSyncAvailable(currentStatus)&&enabled;
  autoSync.setEnabled(on,tileViews.values());
@@ -116,13 +134,14 @@ function seekAll(event){
  let requested=0;const waiting=[],skipped=[];
  for(const v of tileViews.values()){
   
-  const result=autoSync.request(v,seconds,performance.now());
+  const target=clockMode?clockTarget(clock,v,clockFromInput(clock,seconds)):seconds;
+  const result=typeof target==='number'?autoSync.request(v,target,performance.now()):target;
   if(result==='requested')requested++;
   else if(result==='deferred')waiting.push(v);
   else skipped.push({view:v,reason:result});
  }
  const details=describeFailures(skipped);
- announce(`${formatTime(seconds)}：移動指示 ${requested}件${waiting.length?' ／ 読込待ち：'+waiting.map(v=>v.name).join('、'):''}${details?' ／ 対象外：'+details:''}`);
+ announce(`${formatTime(seconds)}${clockMode?' (JST・試験)':''}：移動指示 ${requested}件${waiting.length?' ／ 読込待ち：'+waiting.map(v=>v.name).join('、'):''}${details?' ／ 対象外：'+details:''}`);
 }
 function muteAll(){for(const v of tileViews.values()){v.muted=true;if(v.ready){v.pendingUntil=Date.now()+800;v.player.mute();renderAudio(v);}}announce('すべての音声をミュートしました');}
 function syncAudio(v){if(!v.ready||Date.now()<v.pendingUntil)return;try{const vol=v.player.getVolume(),muted=v.player.isMuted();if(Number.isFinite(vol))v.volume=vol;if(typeof muted==='boolean')v.muted=muted;renderAudio(v);}catch{}}
@@ -203,6 +222,7 @@ function updateLayout(){
 }
 function refresh(message){updateSidebar();updateTiles();if(message)announce(message);}
 $('chat-toggle').addEventListener('click',()=>setChat(!state.chatOpen));$('chat-close').addEventListener('click',()=>{setChat(false);$('chat-toggle').focus();});
+$('clock-sync').addEventListener('click',()=>setClockMode(!clockMode));
 $('auto-sync').addEventListener('click',()=>{setAutoSync(!autoSync.enabled);announce(`自動同期 ${autoSync.enabled?'ON':'OFF'}`);});
 $('seek-form').addEventListener('submit',seekAll);$('seek-time').addEventListener('input',e=>e.target.removeAttribute('aria-invalid'));
 $('toggle-sidebar').addEventListener('click',()=>setSidebar(!state.sidebarOpen));$('empty-menu').addEventListener('click',()=>{setSidebar(true);});$('clear').addEventListener('click',clear);$('mute-all').addEventListener('click',muteAll);$('restore').addEventListener('click',restore);$('search').addEventListener('input',e=>{state.query=e.target.value;updateSidebar();});
@@ -222,6 +242,7 @@ try{
  // The catalogue controls discovery only. A valid event JSON can also be shared directly.
  if(!id)throw Error('企画が指定されていません');
  const data=await loadEvent(id);currentStatus=data.status||'';
+ clock=clockConfig(data);setClockMode(false);
  setAutoSync(true);
  $('seek-form').hidden=!manualSeekAvailable(currentStatus);
  for(const node of document.querySelectorAll('.manual-seek-guide'))node.hidden=!manualSeekAvailable(currentStatus);

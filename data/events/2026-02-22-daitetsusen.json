@@ -152,5 +152,77 @@
       ]
     }
   ],
-  "status": "archive"
+  "status": "archive",
+  "clockSync": {
+    "dayStart": "2026-02-22T00:00:00+09:00",
+    "starts": {
+      "SpzhnPqvn0g": {
+        "startedAt": "2026-02-22T18:15:00+09:00",
+        "precision": "minute",
+        "source": "https://yutura.net/channel/3601/video/SpzhnPqvn0g/",
+        "durationSeconds": 9487,
+        "fieldSources": {
+          "durationSeconds": "https://yutura.net/channel/3601/video/SpzhnPqvn0g/",
+          "startedAt": "https://yutura.net/channel/3601/video/SpzhnPqvn0g/"
+        }
+      },
+      "tjjCIln_OW4": {
+        "startedAt": "2026-02-22T18:15:00+09:00",
+        "precision": "minute",
+        "source": "https://yutura.net/channel/39195/video/tjjCIln_OW4/",
+        "durationSeconds": 10570,
+        "fieldSources": {
+          "durationSeconds": "https://yutura.net/channel/39195/video/tjjCIln_OW4/",
+          "startedAt": "https://yutura.net/channel/39195/video/tjjCIln_OW4/"
+        }
+      },
+      "ZEbYZy2zl6k": {
+        "startedAt": "2026-02-22T18:15:00+09:00",
+        "precision": "minute",
+        "source": "https://yutura.net/channel/42983/video/ZEbYZy2zl6k/",
+        "durationSeconds": 9093,
+        "fieldSources": {
+          "durationSeconds": "https://yutura.net/channel/42983/video/ZEbYZy2zl6k/",
+          "startedAt": "https://yutura.net/channel/42983/video/ZEbYZy2zl6k/"
+        }
+      },
+      "kq8qfO2Tt7g": {
+        "startedAt": "2026-02-22T18:15:00+09:00",
+        "precision": "minute",
+        "source": "https://yutura.net/channel/544/video/kq8qfO2Tt7g/",
+        "durationSeconds": 9717,
+        "fieldSources": {
+          "durationSeconds": "https://yutura.net/channel/544/video/kq8qfO2Tt7g/",
+          "startedAt": "https://yutura.net/channel/544/video/kq8qfO2Tt7g/"
+        }
+      },
+      "e5wJ_WycXeY": {
+        "durationSeconds": 8936,
+        "fieldSources": {
+          "durationSeconds": "https://www.tubetre.com/videos/view/e5wJ_WycXeY"
+        },
+        "note": "公開時刻20:53は終了時刻と確認できないため同期には使用しない。"
+      },
+      "YkBp0EnOLaI": {
+        "durationSeconds": 9306,
+        "fieldSources": {
+          "durationSeconds": "https://yutura.net/channel/9/video/YkBp0EnOLaI/"
+        },
+        "note": "公開日時20:58は配信終了時刻とは未確認。"
+      },
+      "Rh-19Or1PBE": {
+        "durationSeconds": 9066,
+        "fieldSources": {
+          "durationSeconds": "https://yutura.net/channel/7379/video/Rh-19Or1PBE/"
+        },
+        "note": "公開日時17:47は配信開始時刻とは未確認。概要欄に競技開始27:05の記録あり。"
+      },
+      "vzx7dJ3RqEU": {
+        "durationSeconds": 8909,
+        "fieldSources": {
+          "durationSeconds": "https://www.dozle-antenna.com/performers/704"
+        }
+      }
+    }
+  }
 }
