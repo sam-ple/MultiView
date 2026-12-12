@@ -37,7 +37,7 @@
         {
           "id": "ririmu",
           "name": "魔界ノりりむ",
-          "url": ""
+          "url": "https://www.youtube.com/watch?v=Wz3ypcGEk5c"
         },
         {
           "id": "hibari",
@@ -47,7 +47,7 @@
         {
           "id": "clutch-fi",
           "name": "Clutch_Fi（コーチ）",
-          "url": ""
+          "url": "https://www.twitch.tv/clutch_fii"
         }
       ]
     },
@@ -64,12 +64,12 @@
         {
           "id": "rai",
           "name": "伊波ライ",
-          "url": ""
+          "url": "https://www.youtube.com/watch?v=RDRh6tNDa10"
         },
         {
           "id": "sophia",
           "name": "ソフィア・ヴァレンタイン",
-          "url": ""
+          "url": "https://www.youtube.com/watch?v=Marwe6M8wzc"
         },
         {
           "id": "kanato",
@@ -79,12 +79,12 @@
         {
           "id": "rei7",
           "name": "Rei7",
-          "url": ""
+          "url": "https://www.youtube.com/watch?v=wyH7og528hI"
         },
         {
           "id": "pepper",
           "name": "Pepper（コーチ）",
-          "url": ""
+          "url": "https://www.twitch.tv/ow_pepper"
         }
       ]
     },
@@ -101,7 +101,7 @@
         {
           "id": "wen",
           "name": "赤城ウェン",
-          "url": ""
+          "url": "https://www.youtube.com/watch?v=6wDoBZazcrc"
         },
         {
           "id": "eita",
@@ -121,7 +121,7 @@
         {
           "id": "tsurugi",
           "name": "柊ツルギ（コーチ）",
-          "url": ""
+          "url": "https://www.twitch.tv/hiiragitsurugi"
         }
       ]
     },
@@ -138,7 +138,7 @@
         {
           "id": "kokoro",
           "name": "天宮こころ",
-          "url": ""
+          "url": "https://www.youtube.com/watch?v=F8RDfH5tBtc"
         },
         {
           "id": "soma",
@@ -148,20 +148,20 @@
         {
           "id": "ayumu",
           "name": "千凛あゆむ",
-          "url": ""
+          "url": "https://www.youtube.com/watch?v=eBAxt5UBFLk"
         },
         {
           "id": "tsubasa",
           "name": "花籠つばさ",
-          "url": ""
+          "url": "https://www.youtube.com/watch?v=Lco4AuMHVRs"
         },
         {
           "id": "shino",
           "name": "麻倉シノ（コーチ）",
-          "url": ""
+          "url": "https://www.twitch.tv/asakura_shino"
         }
       ]
     }
   ],
-  "status": "upcoming"
+  "status": "live"
 }
